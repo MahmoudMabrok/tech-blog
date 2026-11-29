@@ -1,5 +1,1016 @@
 [
   {
+    "title": "إصدار Kotlin Toolchain 0.14: نشر تطبيق iOS على TestFlight بأمر واحد وإعداد جاهز للـ agents",
+    "date": "2026-11-29T16:50:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Kotlin Toolchain",
+      "KMP",
+      "iOS"
+    ],
+    "content": "لو جرّبت تنشر تطبيق KMP على TestFlight أول مرة، فإنت عارف إن الخطوات دي ممكن تاخد يوم كامل بين Xcode والشهادات و App Store Connect. والإصدار 0.14 من Kotlin Toolchain بيحاول يختصر الرحلة دي لأمر واحد 🚀\n\nفريق JetBrains بيقدّم في الإصدار ده أمر kotlin publish testflight، اللي بيمشّيك في خطوات النشر لأول مرة، وبعدها بينشر التحديثات أوتوماتيك بنفس الأمر. الأمر بيطلب App Store Connect access token، ومش بيحفظ الـ private key ولا بيطلب Apple ID. ولو محتاج signing يدوي أو إعدادات متقدمة، مشروع Xcode لسه موجود وتقدر تشتغل منه.\n\nتخيّل إنك مطوّر Android لوحدك وعايز تطلّع نسخة iOS للـ testers. بدل ما تتعلم archive و upload في Xcode، بتجهّز الـ token مرة واحدة، وتشغّل الأمر من الـ terminal أو من الـ CI، وكل نسخة جديدة بتروح TestFlight بنفس الطريقة.\n\nوفي ناحية الـ agents، الـ CLI wizard بقى بيولّد ملفات للمشروع زي إعدادات MCP server وملف AGENTS . md فيه توصيات للـ agent. واتضافت Kotlin Toolchain skills لمجموعة Kotlin agent skills، و JetBrains بتقول إن الـ evals بتاعتهم بيّنت إنها بتقلل استهلاك الـ tokens. وكمان بقى فيه دعم مباشر لـ core library desugaring بسطر desugaring: enabled في ملف module . yaml، وروابط تحميل الأدوات الخارجية بقت قابلة للتغيير بـ environment variables عشان تعدّي من mirror داخلي، وأول import للمشروع من غير cache بقى أسرع من ٣ مرات في الـ benchmark بتاعهم.\n\nخد بالك إن الأداة لسه قبل الإصدار 1.0، فالأفضل تجربها الأول على مشروع جانبي أو branch منفصل. وعشان تستخدم المميزات من الـ IDE محتاج IntelliJ IDEA 2026.2.4 أو Android Studio Rabbit 1 أو أحدث، مع آخر نسخة من الـ plugin. ورقم الـ ٣ مرات ده جاي من benchmark الفريق على مشروعه هو، فقيس على مشروعك.\n\nإيه أكتر خطوة بتضايقك في نشر تطبيق iOS من مشروع KMP؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #iOS #KotlinToolchain #mo3talogy",
+    "summary_ar": "لو جرّبت تنشر تطبيق KMP على TestFlight أول مرة، فإنت عارف إن الخطوات دي ممكن تاخد يوم كامل بين Xcode والشهادات و App Store Connect. والإصدار 0.14 من Kotlin Toolchain بيحاول يختصر الرحلة دي لأمر واحد 🚀\n\nفريق JetBrains بيقدّم في الإصدار ده أمر kotlin publish testflight، اللي بيمشّيك في خطوات النشر لأول مرة، وبعدها بينشر التحديثات أوتوماتيك بنفس الأمر. الأمر بيطلب App Store Connect access token، ومش بيحفظ الـ private key ولا بيطلب Apple ID. ولو محتاج signing يدوي أو إعدادات متقدمة، مشروع Xcode لسه موجود وتقدر تشتغل منه.\n\nتخيّل إنك مطوّر Android لوحدك وعايز تطلّع نسخة iOS للـ testers. بدل ما تتعلم archive و upload في Xcode، بتجهّز الـ token مرة واحدة، وتشغّل الأمر من الـ terminal أو من الـ CI، وكل نسخة جديدة بتروح TestFlight بنفس الطريقة.\n\nخد بالك إن الأداة لسه قبل الإصدار 1.0، فالأفضل تجربها الأول على مشروع جانبي أو branch منفصل. وعشان تستخدم المميزات من الـ IDE محتاج IntelliJ IDEA 2026.2.4 أو Android Studio Rabbit 1 أو أحدث، مع آخر نسخة من الـ plugin. ورقم الـ ٣ مرات ده جاي من benchmark الفريق على مشروعه هو، فقيس على مشروعك.\n\nإيه أكتر خطوة بتضايقك في نشر تطبيق iOS من مشروع KMP؟",
+    "summary_en": "Kotlin Toolchain 0.14 adds kotlin publish testflight, a guided flow that publishes an iOS app to TestFlight with an App Store Connect access token (no Apple ID, no stored private key) and ships later updates with the same command. The CLI wizard now generates MCP server config and an AGENTS . md file, Kotlin Toolchain skills join the Kotlin agent skills, Android core library desugaring is one line in module . yaml, external tool download URLs can be overridden for internal mirrors, and the first import without caches is over 3x faster in JetBrains' benchmark.",
+    "url": "https://blog.jetbrains.com/kotlin/2026/11/kotlin-toolchain-0-14-agentic-development-and-ios-publishing/",
+    "image": "assets/images/articles/kw538-aw754-kotlin-toolchain-0-14-testflight-publishing-in-one-command-and-agent-ready-projects.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-kotlin-toolchain-0-14-testflight-publishing-in-one-command-and-agent-ready-projects.svg"
+    ],
+    "explainers": [
+      {
+        "term": "TestFlight",
+        "explanation": "خدمة Apple لتوزيع نسخ تجريبية من تطبيق iOS على testers قبل النشر في App Store."
+      },
+      {
+        "term": "App Store Connect access token",
+        "explanation": "مفتاح API من Apple بيسمح لأداة إنها تنشر تطبيقات باسمك من غير كلمة سر الـ Apple ID."
+      },
+      {
+        "term": "AGENTS . md",
+        "explanation": "ملف في المشروع فيه تعليمات وتوصيات بيقراها الـ AI agent قبل ما يشتغل على الكود."
+      },
+      {
+        "term": "MCP server",
+        "explanation": "خادم بيعرض أدوات وبيانات للـ AI agent بطريقة موحدة عن طريق Model Context Protocol."
+      },
+      {
+        "term": "desugaring",
+        "explanation": "تحويل APIs حديثة من Java 8 وما بعده لكود بيشتغل على إصدارات Android القديمة."
+      },
+      {
+        "term": "mirror",
+        "explanation": "نسخة داخلية من مستودع الـ dependencies بتحمّل منها بدل المصدر العام."
+      }
+    ],
+    "linkedin_body": "لو جرّبت تنشر تطبيق KMP على TestFlight أول مرة، فإنت عارف إن الخطوات دي ممكن تاخد يوم كامل بين Xcode والشهادات و App Store Connect. والإصدار 0.14 من Kotlin Toolchain بيحاول يختصر الرحلة دي لأمر واحد 🚀\n\nفريق JetBrains بيقدّم في الإصدار ده أمر kotlin publish testflight، اللي بيمشّيك في خطوات النشر لأول مرة، وبعدها بينشر التحديثات أوتوماتيك بنفس الأمر. الأمر بيطلب App Store Connect access token، ومش بيحفظ الـ private key ولا بيطلب Apple ID. ولو محتاج signing يدوي أو إعدادات متقدمة، مشروع Xcode لسه موجود وتقدر تشتغل منه.\n\nتخيّل إنك مطوّر Android لوحدك وعايز تطلّع نسخة iOS للـ testers. بدل ما تتعلم archive و upload في Xcode، بتجهّز الـ token مرة واحدة، وتشغّل الأمر من الـ terminal أو من الـ CI، وكل نسخة جديدة بتروح TestFlight بنفس الطريقة.\n\nوفي ناحية الـ agents، الـ CLI wizard بقى بيولّد ملفات للمشروع زي إعدادات MCP server وملف AGENTS . md فيه توصيات للـ agent. واتضافت Kotlin Toolchain skills لمجموعة Kotlin agent skills، و JetBrains بتقول إن الـ evals بتاعتهم بيّنت إنها بتقلل استهلاك الـ tokens. وكمان بقى فيه دعم مباشر لـ core library desugaring بسطر desugaring: enabled في ملف module . yaml، وروابط تحميل الأدوات الخارجية بقت قابلة للتغيير بـ environment variables عشان تعدّي من mirror داخلي، وأول import للمشروع من غير cache بقى أسرع من ٣ مرات في الـ benchmark بتاعهم.\n\nخد بالك إن الأداة لسه قبل الإصدار 1.0، فالأفضل تجربها الأول على مشروع جانبي أو branch منفصل. وعشان تستخدم المميزات من الـ IDE محتاج IntelliJ IDEA 2026.2.4 أو Android Studio Rabbit 1 أو أحدث، مع آخر نسخة من الـ plugin. ورقم الـ ٣ مرات ده جاي من benchmark الفريق على مشروعه هو، فقيس على مشروعك.\n\nلو عندك مشروع KMP، اعمل branch النهارده وشغّل kotlin publish testflight على نسخة تجريبية، وسجّل كام خطوة يدوية اتشالت من عندك. ولو شغال في شركة ورا proxy، راجع متغيرات روابط التحميل الجديدة عشان الـ CI يحمّل الأدوات من الـ mirror الداخلي بدل Maven Central.\n\nإيه أكتر خطوة بتضايقك في نشر تطبيق iOS من مشروع KMP؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #iOS #KotlinToolchain #mo3talogy"
+  },
+  {
+    "title": "بث ردود Bedrock من Kotlin Lambda كـ Server-Sent Events: ليه كل الـ tokens بتوصل مرة واحدة؟",
+    "date": "2026-11-29T16:49:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Backend",
+    "tags": [
+      "AWS Lambda",
+      "SSE",
+      "Kotlin"
+    ],
+    "content": "عملت endpoint بيبعت رد الـ LLM token ورا token بـ Server-Sent Events، وعملت flush بعد كل event، ومع ذلك العميل بيستلم الرد كله مرة واحدة في الآخر؟ المشكلة مش في كودك، المشكلة في الـ runtime نفسه ⏳\n\nالكاتبة Elena van Engelen - Maslova بتشرح إن الـ OutputStream اللي بيوصل لـ RequestStreamHandler في الـ managed Java runtime على Lambda هو ByteArrayOutputStream، يعني buffer في الذاكرة بيتبعت كله بعد ما الـ handler يخلص. وقاست ده فعلًا بربط توقيتات الـ handler بالـ access log بتاع API Gateway، ولقت إن أول content بيوصل بعد ما الـ handler يرجع بـ ٢٦ لـ ٢٠٤ ملّي ثانية، مهما كان حجم اللي اتكتب.\n\nوده معناه إن الحل المنتشر بتاع إنك تملا كل event بـ padding كبير عشان تفتح الـ buffer مش بينفع هنا. هي جرّبته بحوالي ١٠ ميجا padding، وأول byte وصل بعد ٧٠٪ من الوقت الكلي، والعميل نزّل ١٨ ميجا على الفاضي. والـ test بتاعها كان بينجح طول الوقت، لأنه كان بيبدأ يحسب الوقت من أول سطر يقراه.\n\nالحل اللي وصلت له إن الـ handler يبعت الرد بنفسه للـ Runtime API على عنوان AWS_LAMBDA_RUNTIME_API بطلب POST معمول بـ chunked streaming، وبنفس الـ content type اللي Node بيستخدمه للـ streaming. ولأن الـ runtime هيحاول يبعت رد تاني لنفس الـ request ويقع، عملت Java agent بيعدّل method واحدة في الـ runtime client عشان تتخطى الإرسال لو الرد اتبعت خلاص. والنتيجة مكتبة streaming-sse بتضيفها كـ dependency، ومعاها flag الـ javaagent في JAVA_TOOL_OPTIONS، والـ runtime بيفضل java25، و SnapStart و CRaC priming بيفضلوا شغالين.\n\nخد بالك إن تعديل class داخلية في runtime بتاع AWS مش feature موثّقة، وأي تحديث للـ runtime ممكن يغيّر الـ method دي. الكاتبة عاملة حماية، فلو الـ patch ما اتطبقش المكتبة بترمي error واضح بدل ما كل request يفشل. وكمان لازم ResponseTransferMode تبقى RESPONSE_STREAM بالظبط، واستخدم regional endpoint، لأن الـ edge optimized رجّع الرد buffered في تجربتها.\n\nإنت بتقيس الـ streaming عندك من أول byte عند العميل، ولا من أول event في الـ test؟\n\nزكاة العلم نشره.\n\n#Kotlin #AWS #Lambda #Serverless #mo3talogy",
+    "summary_ar": "عملت endpoint بيبعت رد الـ LLM token ورا token بـ Server-Sent Events، وعملت flush بعد كل event، ومع ذلك العميل بيستلم الرد كله مرة واحدة في الآخر؟ المشكلة مش في كودك، المشكلة في الـ runtime نفسه ⏳\n\nالكاتبة Elena van Engelen - Maslova بتشرح إن الـ OutputStream اللي بيوصل لـ RequestStreamHandler في الـ managed Java runtime على Lambda هو ByteArrayOutputStream، يعني buffer في الذاكرة بيتبعت كله بعد ما الـ handler يخلص. وقاست ده فعلًا بربط توقيتات الـ handler بالـ access log بتاع API Gateway، ولقت إن أول content بيوصل بعد ما الـ handler يرجع بـ ٢٦ لـ ٢٠٤ ملّي ثانية، مهما كان حجم اللي اتكتب.\n\nوده معناه إن الحل المنتشر بتاع إنك تملا كل event بـ padding كبير عشان تفتح الـ buffer مش بينفع هنا. هي جرّبته بحوالي ١٠ ميجا padding، وأول byte وصل بعد ٧٠٪ من الوقت الكلي، والعميل نزّل ١٨ ميجا على الفاضي. والـ test بتاعها كان بينجح طول الوقت، لأنه كان بيبدأ يحسب الوقت من أول سطر يقراه.\n\nخد بالك إن تعديل class داخلية في runtime بتاع AWS مش feature موثّقة، وأي تحديث للـ runtime ممكن يغيّر الـ method دي. الكاتبة عاملة حماية، فلو الـ patch ما اتطبقش المكتبة بترمي error واضح بدل ما كل request يفشل. وكمان لازم ResponseTransferMode تبقى RESPONSE_STREAM بالظبط، واستخدم regional endpoint، لأن الـ edge optimized رجّع الرد buffered في تجربتها.\n\nإنت بتقيس الـ streaming عندك من أول byte عند العميل، ولا من أول event في الـ test؟",
+    "summary_en": "On the managed JVM Lambda runtime, the OutputStream handed to a RequestStreamHandler is a ByteArrayOutputStream that is sent only after the handler returns, so SSE events from Bedrock arrive in one burst and padding tricks only inflate the download. Elena van Engelen-Maslova posts the response herself to the Lambda Runtime API with chunked streaming and uses a small Java agent so the runtime skips its own second response. Her streaming-sse library keeps the java25 runtime, SnapStart and CRaC priming; it patches an undocumented internal method and fails with a clear error if the patch does not apply.",
+    "url": "https://builder.aws.com/content/3ME91M9Y0K4I4fBAI42byIA5PaF/streaming-amazon-bedrock-tokens-from-a-kotlin-lambda-as-server-sent-events",
+    "image": "assets/images/articles/kw538-aw754-streaming-amazon-bedrock-tokens-from-a-kotlin-lambda-as-server-sent-events.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-streaming-amazon-bedrock-tokens-from-a-kotlin-lambda-as-server-sent-events.svg"
+    ],
+    "explainers": [
+      {
+        "term": "Server-Sent Events",
+        "explanation": "طريقة بيبعت بيها السيرفر events نصية للعميل على نفس الاتصال أول بأول."
+      },
+      {
+        "term": "RequestStreamHandler",
+        "explanation": "الـ interface اللي بيستقبل بيه الـ handler في Java Lambda الطلب كـ stream ويكتب الرد في stream."
+      },
+      {
+        "term": "Runtime API",
+        "explanation": "الـ HTTP API الداخلي في بيئة Lambda اللي الـ runtime بياخد منه الطلبات ويبعت عليه الردود."
+      },
+      {
+        "term": "Java agent",
+        "explanation": "كود بيتحمّل قبل البرنامج بـ flag الـ javaagent وبيقدر يعدّل الـ bytecode وقت التحميل."
+      },
+      {
+        "term": "SnapStart",
+        "explanation": "ميزة في Lambda بتحفظ snapshot للـ JVM بعد التهيئة عشان الـ cold start يبقى أسرع."
+      },
+      {
+        "term": "time to first byte",
+        "explanation": "الوقت من إرسال الطلب لحد ما أول byte من الرد يوصل للعميل."
+      }
+    ],
+    "linkedin_body": "عملت endpoint بيبعت رد الـ LLM token ورا token بـ Server-Sent Events، وعملت flush بعد كل event، ومع ذلك العميل بيستلم الرد كله مرة واحدة في الآخر؟ المشكلة مش في كودك، المشكلة في الـ runtime نفسه ⏳\n\nالكاتبة Elena van Engelen - Maslova بتشرح إن الـ OutputStream اللي بيوصل لـ RequestStreamHandler في الـ managed Java runtime على Lambda هو ByteArrayOutputStream، يعني buffer في الذاكرة بيتبعت كله بعد ما الـ handler يخلص. وقاست ده فعلًا بربط توقيتات الـ handler بالـ access log بتاع API Gateway، ولقت إن أول content بيوصل بعد ما الـ handler يرجع بـ ٢٦ لـ ٢٠٤ ملّي ثانية، مهما كان حجم اللي اتكتب.\n\nوده معناه إن الحل المنتشر بتاع إنك تملا كل event بـ padding كبير عشان تفتح الـ buffer مش بينفع هنا. هي جرّبته بحوالي ١٠ ميجا padding، وأول byte وصل بعد ٧٠٪ من الوقت الكلي، والعميل نزّل ١٨ ميجا على الفاضي. والـ test بتاعها كان بينجح طول الوقت، لأنه كان بيبدأ يحسب الوقت من أول سطر يقراه.\n\nالحل اللي وصلت له إن الـ handler يبعت الرد بنفسه للـ Runtime API على عنوان AWS_LAMBDA_RUNTIME_API بطلب POST معمول بـ chunked streaming، وبنفس الـ content type اللي Node بيستخدمه للـ streaming. ولأن الـ runtime هيحاول يبعت رد تاني لنفس الـ request ويقع، عملت Java agent بيعدّل method واحدة في الـ runtime client عشان تتخطى الإرسال لو الرد اتبعت خلاص. والنتيجة مكتبة streaming-sse بتضيفها كـ dependency، ومعاها flag الـ javaagent في JAVA_TOOL_OPTIONS، والـ runtime بيفضل java25، و SnapStart و CRaC priming بيفضلوا شغالين.\n\nخد بالك إن تعديل class داخلية في runtime بتاع AWS مش feature موثّقة، وأي تحديث للـ runtime ممكن يغيّر الـ method دي. الكاتبة عاملة حماية، فلو الـ patch ما اتطبقش المكتبة بترمي error واضح بدل ما كل request يفشل. وكمان لازم ResponseTransferMode تبقى RESPONSE_STREAM بالظبط، واستخدم regional endpoint، لأن الـ edge optimized رجّع الرد buffered في تجربتها.\n\nلو عندك endpoint بيعمل streaming، اقيس الـ time to first byte الحقيقي من عند العميل بـ curl، وقارن time_starttransfer بـ time_total، مش من أول سطر الـ test بيقراه. ولو أول byte بيوصل قرب نهاية الطلب، يبقى إنت مش بتعمل streaming أصلًا، حتى لو الشكل في الـ UI بيقول غير كده.\n\nإنت بتقيس الـ streaming عندك من أول byte عند العميل، ولا من أول event في الـ test؟\n\nزكاة العلم نشره.\n\n#Kotlin #AWS #Lambda #Serverless #mo3talogy"
+  },
+  {
+    "title": "مكتبة Inara من غير سحر: اقرا الكود اللي الـ KSP بيكتبه للـ DI بتاعك",
+    "date": "2026-11-29T16:48:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "DI",
+      "KSP",
+      "KMP"
+    ],
+    "content": "إمتى آخر مرة عملت Cmd+click على حاجة جاية من DI framework وفهمت اللي بيحصل من أول نظرة؟ في أغلب المكتبات بتلاقي lookup table ضخم بيدوّر بالـ type، ومكتبة Inara قايمة على عكس الفكرة دي 🔍\n\nالكاتب Salomon Brys، صاحب Kodein، بيفتح الكود اللي Inara بتولّده بالـ KSP. الـ module عندك interface، زي NetworkModule فيه baseUrl و httpClient. والـ processor بيكتب class اسمه InaraNetworkModule بيعمل implement للـ interface، وفيه field لكل member، يعني لما تنادي httpClient إنت بتقرا field، من غير map ولا بحث بالـ type.\n\nوجنبه بيتولّد builder function فيها parameter لكل member من غير default values. فلو نسيت تربط httpClient، الكود مش هيعمل compile، والرسالة هي رسالة Kotlin العادية بتاعة No value passed for parameter. يعني الـ compiler نفسه هو اللي بيتأكد إن الـ graph كامل، من غير أي خوارزمية resolution.\n\nوالـ Binding نفسه object صغير فيه دالة get، والـ single بيستخدم field من نوع Volatile مع double-checked lock، وده كود غالبًا كتبته بإيدك قبل كده. والـ runtime كله حوالي ٤٢٠ سطر على كل المنصات. والمكان الوحيد اللي فيه resolution بالـ type هو DIFactory، اللي بيبني business class من module، وحتى هنا الكود المتولّد مقروء، ولو فيه تعارض بين اتنين members أو dependency ناقصة الكود مش بيعمل compile.\n\nخد بالك إن الأسلوب ده بيخلّيك تكتب الـ bindings بشكل صريح أكتر من Koin أو Hilt، وده تمن الوضوح. والكاتب نفسه بينصحك تقرا الكود المتولّد في مشروعك إنت، مش تصدّق المقال وخلاص، فجرّبها على module صغير الأول.\n\nإنت بتفضّل DI بيحل الـ dependencies بالـ type أوتوماتيك، ولا توصيل صريح الـ compiler يراجعه؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #KSP #DependencyInjection #mo3talogy",
+    "summary_ar": "إمتى آخر مرة عملت Cmd+click على حاجة جاية من DI framework وفهمت اللي بيحصل من أول نظرة؟ في أغلب المكتبات بتلاقي lookup table ضخم بيدوّر بالـ type، ومكتبة Inara قايمة على عكس الفكرة دي 🔍\n\nالكاتب Salomon Brys، صاحب Kodein، بيفتح الكود اللي Inara بتولّده بالـ KSP. الـ module عندك interface، زي NetworkModule فيه baseUrl و httpClient. والـ processor بيكتب class اسمه InaraNetworkModule بيعمل implement للـ interface، وفيه field لكل member، يعني لما تنادي httpClient إنت بتقرا field، من غير map ولا بحث بالـ type.\n\nوجنبه بيتولّد builder function فيها parameter لكل member من غير default values. فلو نسيت تربط httpClient، الكود مش هيعمل compile، والرسالة هي رسالة Kotlin العادية بتاعة No value passed for parameter. يعني الـ compiler نفسه هو اللي بيتأكد إن الـ graph كامل، من غير أي خوارزمية resolution.\n\nخد بالك إن الأسلوب ده بيخلّيك تكتب الـ bindings بشكل صريح أكتر من Koin أو Hilt، وده تمن الوضوح. والكاتب نفسه بينصحك تقرا الكود المتولّد في مشروعك إنت، مش تصدّق المقال وخلاص، فجرّبها على module صغير الأول.\n\nإنت بتفضّل DI بيحل الـ dependencies بالـ type أوتوماتيك، ولا توصيل صريح الـ compiler يراجعه؟",
+    "summary_en": "Salomon Brys shows the code that Inara's KSP processor generates. A module is an interface, and Inara writes a class implementing it with one Binding field per member, so calling httpClient() reads a field instead of looking up a type. The generated builder takes one parameter per member with no defaults, so a missing binding is a plain Kotlin compile error. Binding . single is a volatile field with a double-checked lock, the whole runtime is about 420 lines, and DIFactory, the one place that matches by type, generates readable code and fails at compile time on ambiguity or a missing dependency.",
+    "url": "https://kodein-koders.com/en/blog/inara-has-no-magic-read-the-code-it-writes/",
+    "image": "assets/images/articles/kw538-aw754-inara-has-no-magic-read-the-code-it-generates-for-your-modules.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-inara-has-no-magic-read-the-code-it-generates-for-your-modules.svg"
+    ],
+    "explainers": [
+      {
+        "term": "KSP",
+        "explanation": "أداة Kotlin Symbol Processing اللي بتقرا الكود وقت الـ compile وبتولّد كود جديد."
+      },
+      {
+        "term": "binding",
+        "explanation": "تعريف بيقول القيمة دي بتتعمل إزاي، قيمة ثابتة أو provider أو single."
+      },
+      {
+        "term": "builder function",
+        "explanation": "دالة متولّدة بتبني الـ module وبتاخد binding لكل member فيه."
+      },
+      {
+        "term": "double-checked locking",
+        "explanation": "طريقة بتتأكد إن القيمة بتتعمل مرة واحدة بس حتى لو أكتر من thread طلبها في نفس الوقت."
+      },
+      {
+        "term": "DIFactory",
+        "explanation": "علامة annotation في Inara بتولّد دالة تبني business class من members موجودة في module."
+      },
+      {
+        "term": "dependency graph",
+        "explanation": "شبكة العلاقات بين الحاجات اللي التطبيق محتاجها ومين بيوفّر كل واحدة."
+      }
+    ],
+    "linkedin_body": "إمتى آخر مرة عملت Cmd+click على حاجة جاية من DI framework وفهمت اللي بيحصل من أول نظرة؟ في أغلب المكتبات بتلاقي lookup table ضخم بيدوّر بالـ type، ومكتبة Inara قايمة على عكس الفكرة دي 🔍\n\nالكاتب Salomon Brys، صاحب Kodein، بيفتح الكود اللي Inara بتولّده بالـ KSP. الـ module عندك interface، زي NetworkModule فيه baseUrl و httpClient. والـ processor بيكتب class اسمه InaraNetworkModule بيعمل implement للـ interface، وفيه field لكل member، يعني لما تنادي httpClient إنت بتقرا field، من غير map ولا بحث بالـ type.\n\nوجنبه بيتولّد builder function فيها parameter لكل member من غير default values. فلو نسيت تربط httpClient، الكود مش هيعمل compile، والرسالة هي رسالة Kotlin العادية بتاعة No value passed for parameter. يعني الـ compiler نفسه هو اللي بيتأكد إن الـ graph كامل، من غير أي خوارزمية resolution.\n\nوالـ Binding نفسه object صغير فيه دالة get، والـ single بيستخدم field من نوع Volatile مع double-checked lock، وده كود غالبًا كتبته بإيدك قبل كده. والـ runtime كله حوالي ٤٢٠ سطر على كل المنصات. والمكان الوحيد اللي فيه resolution بالـ type هو DIFactory، اللي بيبني business class من module، وحتى هنا الكود المتولّد مقروء، ولو فيه تعارض بين اتنين members أو dependency ناقصة الكود مش بيعمل compile.\n\nخد بالك إن الأسلوب ده بيخلّيك تكتب الـ bindings بشكل صريح أكتر من Koin أو Hilt، وده تمن الوضوح. والكاتب نفسه بينصحك تقرا الكود المتولّد في مشروعك إنت، مش تصدّق المقال وخلاص، فجرّبها على module صغير الأول.\n\nلو بتقيّم DI لمشروع KMP جديد، خد module واحد من مشروعك واعمله بـ Inara، وافتح الكود المتولّد واقراه. لو قدرت تشرحه لزميلك في دقيقتين، يبقى الوعد اتحقق. وجرّب تشيل binding وتتأكد إن الخطأ بيظهر وقت الـ compile فعلًا.\n\nإنت بتفضّل DI بيحل الـ dependencies بالـ type أوتوماتيك، ولا توصيل صريح الـ compiler يراجعه؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #KSP #DependencyInjection #mo3talogy"
+  },
+  {
+    "title": "أداة jdx: خلّي الـ AI agent يقرا الـ jars اللي بتعتمد عليها زي الـ IDE",
+    "date": "2026-11-29T16:47:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "أدوات المطورين",
+    "tags": [
+      "AI Agents",
+      "MCP",
+      "JVM"
+    ],
+    "content": "اسأل الـ agent عن method في library بتستخدمها، وراقب بيعمل إيه: بيفك الـ jar، ويشغّل javap، ويعمل grep، ويقرا ملف كامل في الـ context، وفي الآخر بيخمّن. وأداة jdx بتديله الإجابات اللي الـ IDE بيديهالك 🧰\n\nالكاتب Mohammad Mostafa Dastjerdi عمل jdx كـ CLI و MCP server، ومحتاجة Java 21 أو أحدث. بتسألها عن class أو method بالـ Maven coordinate، وهي بتجيب الكود من الـ sources jar لو موجود، ولو مش موجود بتعمل decompile بـ Vineflower وتعلّم الناتج إنه reconstructed، عشان الـ agent يعرف إنه بيقرا نسخة متعادة مش الكود الأصلي.\n\nتخيّل إنك بتسأل الـ agent عن toJson في Gson، وهي ليها ٨ overloads. الأداة مش هتختار واحدة وتكمّل، هترجع exit code ٢ ومعاها الـ ٨ references جاهزة للنسخ، فالـ agent يختار من غير ما يحلل كلام. وكل الـ outputs محدودة الحجم، وفي آخرها سطر بيقول إيه اللي اتقص وإزاي تجيبه، وسطر بيقول الإجابة جاية منين.\n\nوفيه أوامر للتنقل زي hierarchy و callers، مع depth لمتابعة الـ call graph. والأهم في الشغل اليومي أمر diff بين نسختين من library، اللي بيصنّف كل تغيير لـ breaking أو suspicious أو info، ومع fail-on breaking يبقى gate في الـ CI قبل ما ترقّي dependency. وجوه مشروع Gradle أو Maven غالبًا مش محتاج إعداد، لأنها بتلاقي الـ sources والـ jars من الـ caches من غير ما تشغّل الـ build.\n\nخد بالك إن الـ releases مش موقّعة، فـ macOS و Windows هيحذّروك أول تشغيل، وده سبب كويس تراجع الـ install script قبل ما تشغّله بـ curl. والأداة جديدة ومن مطوّر واحد، فجرّبها الأول على مشروع جانبي قبل ما تديها للـ agent في شغل حقيقي.\n\nالـ agent بتاعك بيقرا كود الـ libraries إزاي دلوقتي، ولا بيخمّن من الاسم؟\n\nزكاة العلم نشره.\n\n#Kotlin #Java #AIAgents #MCP #mo3talogy",
+    "summary_ar": "اسأل الـ agent عن method في library بتستخدمها، وراقب بيعمل إيه: بيفك الـ jar، ويشغّل javap، ويعمل grep، ويقرا ملف كامل في الـ context، وفي الآخر بيخمّن. وأداة jdx بتديله الإجابات اللي الـ IDE بيديهالك 🧰\n\nالكاتب Mohammad Mostafa Dastjerdi عمل jdx كـ CLI و MCP server، ومحتاجة Java 21 أو أحدث. بتسألها عن class أو method بالـ Maven coordinate، وهي بتجيب الكود من الـ sources jar لو موجود، ولو مش موجود بتعمل decompile بـ Vineflower وتعلّم الناتج إنه reconstructed، عشان الـ agent يعرف إنه بيقرا نسخة متعادة مش الكود الأصلي.\n\nتخيّل إنك بتسأل الـ agent عن toJson في Gson، وهي ليها ٨ overloads. الأداة مش هتختار واحدة وتكمّل، هترجع exit code ٢ ومعاها الـ ٨ references جاهزة للنسخ، فالـ agent يختار من غير ما يحلل كلام. وكل الـ outputs محدودة الحجم، وفي آخرها سطر بيقول إيه اللي اتقص وإزاي تجيبه، وسطر بيقول الإجابة جاية منين.\n\nخد بالك إن الـ releases مش موقّعة، فـ macOS و Windows هيحذّروك أول تشغيل، وده سبب كويس تراجع الـ install script قبل ما تشغّله بـ curl. والأداة جديدة ومن مطوّر واحد، فجرّبها الأول على مشروع جانبي قبل ما تديها للـ agent في شغل حقيقي.\n\nالـ agent بتاعك بيقرا كود الـ libraries إزاي دلوقتي، ولا بيخمّن من الاسم؟",
+    "summary_en": "jdx is an open-source CLI and MCP server (Java 21+) that gives coding agents IDE-style answers about JVM jars: members, a single method body from the sources jar or a Vineflower decompile marked as reconstructed, hierarchy, callers and usages. Output is bounded and says what was cut, ambiguous references return exit code 2 with paste-ready candidates, and jdx diff classifies API changes between library versions as breaking, suspicious or info, so it can gate CI. Inside Gradle or Maven projects it finds jars from local caches. Releases are unsigned.",
+    "url": "https://dev.to/mohammadmd1383/give-your-ai-coding-agent-an-ide-for-java-and-kotlin-jars-with-jdx-39h",
+    "image": "assets/images/articles/kw538-aw754-jdx-give-your-ai-coding-agent-an-ide-for-java-and-kotlin-jars.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-jdx-give-your-ai-coding-agent-an-ide-for-java-and-kotlin-jars.svg"
+    ],
+    "explainers": [
+      {
+        "term": "MCP server",
+        "explanation": "خادم بيعرض أدوات للـ AI agent بطريقة موحدة عن طريق Model Context Protocol."
+      },
+      {
+        "term": "Maven coordinate",
+        "explanation": "العنوان الكامل لمكتبة، وهو الـ group والاسم والنسخة."
+      },
+      {
+        "term": "decompile",
+        "explanation": "تحويل الـ bytecode المترجم لكود مقروء تقريبي لما الكود الأصلي مش متاح."
+      },
+      {
+        "term": "overload",
+        "explanation": "أكتر من دالة بنفس الاسم بس بـ parameters مختلفة."
+      },
+      {
+        "term": "exit code",
+        "explanation": "رقم بيرجّعه البرنامج لما يخلص، بيقول نجح ولا فشل وإيه نوع الفشل."
+      },
+      {
+        "term": "API diff",
+        "explanation": "مقارنة الـ public API بين نسختين من مكتبة لاكتشاف التغييرات اللي بتكسر الكود."
+      }
+    ],
+    "linkedin_body": "اسأل الـ agent عن method في library بتستخدمها، وراقب بيعمل إيه: بيفك الـ jar، ويشغّل javap، ويعمل grep، ويقرا ملف كامل في الـ context، وفي الآخر بيخمّن. وأداة jdx بتديله الإجابات اللي الـ IDE بيديهالك 🧰\n\nالكاتب Mohammad Mostafa Dastjerdi عمل jdx كـ CLI و MCP server، ومحتاجة Java 21 أو أحدث. بتسألها عن class أو method بالـ Maven coordinate، وهي بتجيب الكود من الـ sources jar لو موجود، ولو مش موجود بتعمل decompile بـ Vineflower وتعلّم الناتج إنه reconstructed، عشان الـ agent يعرف إنه بيقرا نسخة متعادة مش الكود الأصلي.\n\nتخيّل إنك بتسأل الـ agent عن toJson في Gson، وهي ليها ٨ overloads. الأداة مش هتختار واحدة وتكمّل، هترجع exit code ٢ ومعاها الـ ٨ references جاهزة للنسخ، فالـ agent يختار من غير ما يحلل كلام. وكل الـ outputs محدودة الحجم، وفي آخرها سطر بيقول إيه اللي اتقص وإزاي تجيبه، وسطر بيقول الإجابة جاية منين.\n\nوفيه أوامر للتنقل زي hierarchy و callers، مع depth لمتابعة الـ call graph. والأهم في الشغل اليومي أمر diff بين نسختين من library، اللي بيصنّف كل تغيير لـ breaking أو suspicious أو info، ومع fail-on breaking يبقى gate في الـ CI قبل ما ترقّي dependency. وجوه مشروع Gradle أو Maven غالبًا مش محتاج إعداد، لأنها بتلاقي الـ sources والـ jars من الـ caches من غير ما تشغّل الـ build.\n\nخد بالك إن الـ releases مش موقّعة، فـ macOS و Windows هيحذّروك أول تشغيل، وده سبب كويس تراجع الـ install script قبل ما تشغّله بـ curl. والأداة جديدة ومن مطوّر واحد، فجرّبها الأول على مشروع جانبي قبل ما تديها للـ agent في شغل حقيقي.\n\nجرّبها قبل ترقية الـ dependency الجاية في مشروعك: شغّل jdx diff بين النسخة الحالية والجديدة، وشوف هل فيه حاجة breaking زي KOTLIN_NULLABILITY_CHANGED. لو التقرير نضيف رقّي وإنت مطمّن، ولو فيه تغييرات يبقى عرفت تراجع فين قبل ما الـ build يقع.\n\nالـ agent بتاعك بيقرا كود الـ libraries إزاي دلوقتي، ولا بيخمّن من الاسم؟\n\nزكاة العلم نشره.\n\n#Kotlin #Java #AIAgents #MCP #mo3talogy"
+  },
+  {
+    "title": "تصدير Kotlin لـ Swift في KMP بـ Swift export: إيه اللي بيتغير عند حدود الـ API؟",
+    "date": "2026-11-29T16:46:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "KMP",
+      "Swift Export",
+      "iOS"
+    ],
+    "content": "مطوّر iOS في فريقك بيشتكي إن الـ API اللي جاي من الـ shared module شكله غريب: أسماء متولّدة، و wrappers للـ nullability، و suspend functions محتاجة callbacks؟ ده مش عيب في Kotlin، ده تمن الـ Objective-C bridge القديم 🍎\n\nالكاتب Ravi Rawal بيشرح إن Swift export بيحوّل الـ Kotlin declarations لـ Swift modules مباشرة بدل Objective-C. فالـ modules بتطلع منفصلة والـ packages بتتحفظ، والـ nullable primitives بتفضل nullable من غير wrapper، والـ overloads والـ type aliases بتعدّي زي ما هي، والـ enums بتبقى Swift enums حقيقية.\n\nوالفرق الأكبر في الـ concurrency، فالـ suspend function بتبقى async في Swift وتتنادي بـ try await، والـ Flow بيتقري كـ AsyncSequence بـ for try await. ومن Kotlin 2.4.20 الـ sealed hierarchies بتتمثل كـ Swift enums بتدعم exhaustive switch، فلو ضفت حالة جديدة لنوع النتيجة في Kotlin، كود Swift هيطلب منك تتعامل معاها بدل ما يعدّي على default.\n\nوفي الإعداد، على Kotlin 2.4 بتستخدم بلوك swiftExport فيه moduleName و flattenPackage، وبتغيّر الـ Run Script في Xcode من embedAndSignAppleFrameworkForXcode لـ embedSwiftExportForXcode. أما Kotlin 2.5.0-RC فغيّر الـ DSL لبلوك export جواه swift و rootPackage، فما تنسخش مثال من إصدار غير اللي عندك.\n\nخد بالك من حاجات بتفاجئ: الـ Int في Kotlin بيبقى Int32 في Swift مش Int، والـ object بيبقى class فيه shared. والـ generics لسه محدودة وممكن تتمسح لأقرب upper bound، والأنواع اللي بتورث من List أو Map عليها قيود. وتحويل Flow لـ AsyncSequence مش معناه إن الـ cancellation والـ completion بيتصرفوا بنفس الطريقة، فاكتب integration tests ليهم.\n\nفريق iOS عندك بيستخدم الـ shared module إزاي دلوقتي، ومستعد تجرّب Swift export؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #iOS #Swift #mo3talogy",
+    "summary_ar": "مطوّر iOS في فريقك بيشتكي إن الـ API اللي جاي من الـ shared module شكله غريب: أسماء متولّدة، و wrappers للـ nullability، و suspend functions محتاجة callbacks؟ ده مش عيب في Kotlin، ده تمن الـ Objective-C bridge القديم 🍎\n\nالكاتب Ravi Rawal بيشرح إن Swift export بيحوّل الـ Kotlin declarations لـ Swift modules مباشرة بدل Objective-C. فالـ modules بتطلع منفصلة والـ packages بتتحفظ، والـ nullable primitives بتفضل nullable من غير wrapper، والـ overloads والـ type aliases بتعدّي زي ما هي، والـ enums بتبقى Swift enums حقيقية.\n\nوالفرق الأكبر في الـ concurrency، فالـ suspend function بتبقى async في Swift وتتنادي بـ try await، والـ Flow بيتقري كـ AsyncSequence بـ for try await. ومن Kotlin 2.4.20 الـ sealed hierarchies بتتمثل كـ Swift enums بتدعم exhaustive switch، فلو ضفت حالة جديدة لنوع النتيجة في Kotlin، كود Swift هيطلب منك تتعامل معاها بدل ما يعدّي على default.\n\nخد بالك من حاجات بتفاجئ: الـ Int في Kotlin بيبقى Int32 في Swift مش Int، والـ object بيبقى class فيه shared. والـ generics لسه محدودة وممكن تتمسح لأقرب upper bound، والأنواع اللي بتورث من List أو Map عليها قيود. وتحويل Flow لـ AsyncSequence مش معناه إن الـ cancellation والـ completion بيتصرفوا بنفس الطريقة، فاكتب integration tests ليهم.\n\nفريق iOS عندك بيستخدم الـ shared module إزاي دلوقتي، ومستعد تجرّب Swift export؟",
+    "summary_en": "Swift export maps Kotlin declarations to Swift modules instead of an Objective-C framework: packages are preserved, nullable primitives need no wrappers, overloads and type aliases survive, enums become Swift enums, suspend functions become async and Flow can be consumed as AsyncSequence. Since Kotlin 2.4.20, sealed hierarchies map to Swift enums with exhaustive switch. Ravi Rawal covers the swiftExport block and the embedSwiftExportForXcode script on 2.4, the new export/swift DSL in 2.5.0-RC, Int mapping to Int32, and the remaining limits on generics and collection inheritance.",
+    "url": "https://medium.com/@ravirawal13/kotlin-swift-export-multiplatform-9ffb4dccc23a",
+    "image": "assets/images/articles/kw538-aw754-swift-export-in-kotlin-multiplatform-what-changes-at-the-swift-boundary.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-swift-export-in-kotlin-multiplatform-what-changes-at-the-swift-boundary.svg"
+    ],
+    "explainers": [
+      {
+        "term": "Swift export",
+        "explanation": "طريقة جديدة في KMP بتصدّر كود Kotlin كـ Swift modules مباشرة بدل Objective-C."
+      },
+      {
+        "term": "Objective-C bridge",
+        "explanation": "الطريقة القديمة اللي Kotlin/Native بيعرض بيها الكود لـ Swift عن طريق Objective-C."
+      },
+      {
+        "term": "AsyncSequence",
+        "explanation": "نوع في Swift بيمثّل سلسلة قيم بتيجي بشكل async وبتتقري بـ for await."
+      },
+      {
+        "term": "sealed hierarchy",
+        "explanation": "مجموعة أنواع مقفولة معروفة كلها وقت الـ compile، زي حالات نتيجة عملية."
+      },
+      {
+        "term": "exhaustive switch",
+        "explanation": "جملة switch لازم تغطي كل الحالات، والـ compiler بيعترض لو فيه حالة ناقصة."
+      },
+      {
+        "term": "flattenPackage",
+        "explanation": "إعداد بيشيل prefix الـ package من أسماء الـ API المتولّد في Swift."
+      }
+    ],
+    "linkedin_body": "مطوّر iOS في فريقك بيشتكي إن الـ API اللي جاي من الـ shared module شكله غريب: أسماء متولّدة، و wrappers للـ nullability، و suspend functions محتاجة callbacks؟ ده مش عيب في Kotlin، ده تمن الـ Objective-C bridge القديم 🍎\n\nالكاتب Ravi Rawal بيشرح إن Swift export بيحوّل الـ Kotlin declarations لـ Swift modules مباشرة بدل Objective-C. فالـ modules بتطلع منفصلة والـ packages بتتحفظ، والـ nullable primitives بتفضل nullable من غير wrapper، والـ overloads والـ type aliases بتعدّي زي ما هي، والـ enums بتبقى Swift enums حقيقية.\n\nوالفرق الأكبر في الـ concurrency، فالـ suspend function بتبقى async في Swift وتتنادي بـ try await، والـ Flow بيتقري كـ AsyncSequence بـ for try await. ومن Kotlin 2.4.20 الـ sealed hierarchies بتتمثل كـ Swift enums بتدعم exhaustive switch، فلو ضفت حالة جديدة لنوع النتيجة في Kotlin، كود Swift هيطلب منك تتعامل معاها بدل ما يعدّي على default.\n\nوفي الإعداد، على Kotlin 2.4 بتستخدم بلوك swiftExport فيه moduleName و flattenPackage، وبتغيّر الـ Run Script في Xcode من embedAndSignAppleFrameworkForXcode لـ embedSwiftExportForXcode. أما Kotlin 2.5.0-RC فغيّر الـ DSL لبلوك export جواه swift و rootPackage، فما تنسخش مثال من إصدار غير اللي عندك.\n\nخد بالك من حاجات بتفاجئ: الـ Int في Kotlin بيبقى Int32 في Swift مش Int، والـ object بيبقى class فيه shared. والـ generics لسه محدودة وممكن تتمسح لأقرب upper bound، والأنواع اللي بتورث من List أو Map عليها قيود. وتحويل Flow لـ AsyncSequence مش معناه إن الـ cancellation والـ completion بيتصرفوا بنفس الطريقة، فاكتب integration tests ليهم.\n\nاقتراح الكاتب عملي: ابدأ بـ module واحد ممثّل لمشروعك، فيه suspend function و Flow و sealed result وموديلات الـ domain اللي تطبيق iOS محتاجها فعلًا. جرّب الـ API المتولّد من Xcode، وبعد ما تطمن انقل باقي الـ modules.\n\nفريق iOS عندك بيستخدم الـ shared module إزاي دلوقتي، ومستعد تجرّب Swift export؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #iOS #Swift #mo3talogy"
+  },
+  {
+    "title": "زرار FAB بيتحوّل لـ dialog في Compose Multiplatform: إزاي MorphingFab بيعمل الحركة دي؟",
+    "date": "2026-11-29T16:45:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Compose Multiplatform",
+      "Animation",
+      "Material 3"
+    ],
+    "content": "في أغلب التطبيقات، لما تدوس FAB يظهر dialog في نص الشاشة كأنه حاجة تانية خالص، وعين المستخدم بتنط من الركن للنص. والفكرة هنا إن الزرار نفسه هو اللي يكبر ويتحرك ويبقى الـ dialog، وبعدين يرجع زي ما كان ✨\n\nالكاتب Joe Birch بيبني MorphingFab، مكتبة صغيرة لـ Compose Multiplatform استخدمها في تطبيقه Sleevd، لما المستخدم المجاني يوصل للحد المسموح ويظهرله عرض الاشتراك. والسر إن الـ FAB والـ dialog مش اتنين components بيتبدّلوا، دول Surface واحد، وقيمة progress واحدة من صفر لواحد بتتحكم في كل حاجة عن طريق Animatable.\n\nمن القيمة دي بيتحسب كل شيء بـ linear interpolation: المكان والحجم من مكان الزرار لنص الشاشة، والـ corner radius من ١٦ dp بتاع الـ FAB لـ ٢٨ dp بتاع الـ dialog في Material 3، واللون من primary لـ surfaceContainerHigh. والـ dialog الافتراضي مقاسه ٣٢٠ في ٢٨٠ dp، مع هامش ٢٤ dp على الأقل من حواف الشاشة.\n\nوالتفصيلة الذكية في المحتوى: الأيقونة بتختفي خلال أول تلت الحركة، ومحتوى الـ dialog مش بيبدأ يظهر غير بعد ٥٥٪، فمفيش لحظة الاتنين فيها فوق بعض. والمحتوى بيتقاس دايمًا بحجمه النهائي بـ requiredSize، فالنص مش بيعمل wrap من جديد في كل frame وهو بيكبر. ولو المستخدم داس برا في نص الحركة، الـ animateTo بتكمّل من القيمة الحالية وترجع بالعكس.\n\nخد بالك إن المكوّن ما بيغيّرش حالة expanded بنفسه، فالضغطة بتنادي onFabClick بس، وإنت اللي تقرر تفتح الـ dialog ولا لأ، وده بيسيبلك مكان لأي check قبلها. ولو المستخدم مفعّل reduced motion، مرّر snap بدل الـ tween الافتراضي اللي مدته ٣٥٠ ملّي ثانية، عشان الـ dialog يظهر على طول.\n\nعندك مكان في تطبيقك ينفع زرار فيه يتحوّل للشاشة اللي بيفتحها بدل ما تظهر من العدم؟\n\nزكاة العلم نشره.\n\n#Android #Compose #ComposeMultiplatform #KMP #mo3talogy",
+    "summary_ar": "في أغلب التطبيقات، لما تدوس FAB يظهر dialog في نص الشاشة كأنه حاجة تانية خالص، وعين المستخدم بتنط من الركن للنص. والفكرة هنا إن الزرار نفسه هو اللي يكبر ويتحرك ويبقى الـ dialog، وبعدين يرجع زي ما كان ✨\n\nالكاتب Joe Birch بيبني MorphingFab، مكتبة صغيرة لـ Compose Multiplatform استخدمها في تطبيقه Sleevd، لما المستخدم المجاني يوصل للحد المسموح ويظهرله عرض الاشتراك. والسر إن الـ FAB والـ dialog مش اتنين components بيتبدّلوا، دول Surface واحد، وقيمة progress واحدة من صفر لواحد بتتحكم في كل حاجة عن طريق Animatable.\n\nمن القيمة دي بيتحسب كل شيء بـ linear interpolation: المكان والحجم من مكان الزرار لنص الشاشة، والـ corner radius من ١٦ dp بتاع الـ FAB لـ ٢٨ dp بتاع الـ dialog في Material 3، واللون من primary لـ surfaceContainerHigh. والـ dialog الافتراضي مقاسه ٣٢٠ في ٢٨٠ dp، مع هامش ٢٤ dp على الأقل من حواف الشاشة.\n\nخد بالك إن المكوّن ما بيغيّرش حالة expanded بنفسه، فالضغطة بتنادي onFabClick بس، وإنت اللي تقرر تفتح الـ dialog ولا لأ، وده بيسيبلك مكان لأي check قبلها. ولو المستخدم مفعّل reduced motion، مرّر snap بدل الـ tween الافتراضي اللي مدته ٣٥٠ ملّي ثانية، عشان الـ dialog يظهر على طول.\n\nعندك مكان في تطبيقك ينفع زرار فيه يتحوّل للشاشة اللي بيفتحها بدل ما تظهر من العدم؟",
+    "summary_en": "Joe Birch builds MorphingFab, a Compose Multiplatform component in which the FAB grows into the alert dialog it opens and shrinks back on dismiss. One Animatable progress value from 0 to 1 drives a single Surface: position and size are interpolated from the FAB bounds to a centred 320x280 dp dialog, the corner radius goes from 16 dp to 28 dp and the colour blends from primary to surfaceContainerHigh. The icon fades out in the first third, the dialog content fades in after 55% and is laid out at its final size with requiredSize. The caller owns the expanded state, and snap() supports reduced motion.",
+    "url": "https://joebirch.co/uncategorized/morphing-a-floating-action-button-into-a-dialog-in-compose-multiplatform/",
+    "image": "assets/images/articles/kw538-aw754-morphing-a-floating-action-button-into-a-dialog-in-compose-multiplatform.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-morphing-a-floating-action-button-into-a-dialog-in-compose-multiplatform.svg"
+    ],
+    "explainers": [
+      {
+        "term": "FAB",
+        "explanation": "زرار عائم في ركن الشاشة للإجراء الأساسي فيها."
+      },
+      {
+        "term": "Animatable",
+        "explanation": "قيمة في Compose بتقدر تحرّكها لهدف معيّن وتكمّل من مكانها لو الهدف اتغير."
+      },
+      {
+        "term": "linear interpolation",
+        "explanation": "حساب قيمة بين بداية ونهاية حسب نسبة التقدم من صفر لواحد."
+      },
+      {
+        "term": "requiredSize",
+        "explanation": "دالة modifier بتقيس العنصر بمقاس ثابت حتى لو الـ parent أصغر منه."
+      },
+      {
+        "term": "scrim",
+        "explanation": "طبقة غامقة نص شفافة بتغطي الشاشة ورا الـ dialog."
+      },
+      {
+        "term": "reduced motion",
+        "explanation": "إعداد في النظام بيطلب تقليل الحركات للمستخدمين اللي بتضايقهم."
+      }
+    ],
+    "linkedin_body": "في أغلب التطبيقات، لما تدوس FAB يظهر dialog في نص الشاشة كأنه حاجة تانية خالص، وعين المستخدم بتنط من الركن للنص. والفكرة هنا إن الزرار نفسه هو اللي يكبر ويتحرك ويبقى الـ dialog، وبعدين يرجع زي ما كان ✨\n\nالكاتب Joe Birch بيبني MorphingFab، مكتبة صغيرة لـ Compose Multiplatform استخدمها في تطبيقه Sleevd، لما المستخدم المجاني يوصل للحد المسموح ويظهرله عرض الاشتراك. والسر إن الـ FAB والـ dialog مش اتنين components بيتبدّلوا، دول Surface واحد، وقيمة progress واحدة من صفر لواحد بتتحكم في كل حاجة عن طريق Animatable.\n\nمن القيمة دي بيتحسب كل شيء بـ linear interpolation: المكان والحجم من مكان الزرار لنص الشاشة، والـ corner radius من ١٦ dp بتاع الـ FAB لـ ٢٨ dp بتاع الـ dialog في Material 3، واللون من primary لـ surfaceContainerHigh. والـ dialog الافتراضي مقاسه ٣٢٠ في ٢٨٠ dp، مع هامش ٢٤ dp على الأقل من حواف الشاشة.\n\nوالتفصيلة الذكية في المحتوى: الأيقونة بتختفي خلال أول تلت الحركة، ومحتوى الـ dialog مش بيبدأ يظهر غير بعد ٥٥٪، فمفيش لحظة الاتنين فيها فوق بعض. والمحتوى بيتقاس دايمًا بحجمه النهائي بـ requiredSize، فالنص مش بيعمل wrap من جديد في كل frame وهو بيكبر. ولو المستخدم داس برا في نص الحركة، الـ animateTo بتكمّل من القيمة الحالية وترجع بالعكس.\n\nخد بالك إن المكوّن ما بيغيّرش حالة expanded بنفسه، فالضغطة بتنادي onFabClick بس، وإنت اللي تقرر تفتح الـ dialog ولا لأ، وده بيسيبلك مكان لأي check قبلها. ولو المستخدم مفعّل reduced motion، مرّر snap بدل الـ tween الافتراضي اللي مدته ٣٥٠ ملّي ثانية، عشان الـ dialog يظهر على طول.\n\nجرّب الفكرة على شاشة عندك فيها FAB بيفتح تأكيد أو عرض ترقية. ابدأ بقيمة progress واحدة، وحرّك المكان والحجم بس، وبعدين ضيف الـ corner واللون، وفي الآخر ظبّط توقيت ظهور المحتوى. الترتيب ده بيسهّل تتبّع أي مشكلة في الحركة.\n\nعندك مكان في تطبيقك ينفع زرار فيه يتحوّل للشاشة اللي بيفتحها بدل ما تظهر من العدم؟\n\nزكاة العلم نشره.\n\n#Android #Compose #ComposeMultiplatform #KMP #mo3talogy"
+  },
+  {
+    "title": "تطبيق Compose Multiplatform بيهنّج في المتصفح؟ إزاي تعمل profiling للـ Wasm وترجّع أسماء الدوال",
+    "date": "2026-11-29T16:44:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Compose Multiplatform",
+      "Wasm",
+      "Performance"
+    ],
+    "content": "تطبيقك المعمول بـ Compose Multiplatform شغال حلو على الموبايل، وعلى الويب فيه frames بتقع. فتحت Performance tab في المتصفح ولقيت أسماء الدوال كلها أرقام مالهاش معنى؟ المقال ده بيحل النقطة دي بالظبط 🔬\n\nالكاتب Konstantin Tskhovrebov بيبدأ بالأساسيات: قيس على release build دايمًا، لأن وضع التطوير بيتخطى optimizations كتير. وبعدين بص على كودك بنفسك قبل أي أداة، يمكن بتعمل parse لـ JSON كبير أو query على الـ UI thread. وبعدها راجع الـ stability بتاعة الـ composables، بس من غير premature optimization، لأن Compose سريع لوحده في أغلب الحالات.\n\nلو المشكلة لسه موجودة، شغّل التطبيق بمهمة wasmJsBrowserProductionRun، وافتح Performance tab، وسجّل وإنت بتكرر المشكلة. الـ frames اللي خدت وقت أكتر من اللازم بتظهر بالأصفر، وتقدر تكبّر عليها وتفتح Bottom-up عشان تشوف الدوال. وفي مثاله، frame واحد طوّل لما شغّل animation وقلب الـ theme من فاتح لغامق.\n\nالمشكلة إن الـ release build بيشيل أسماء الدوال، والحل إنك تضيف flag اسمه g لمهام BinaryenExec في ملف build . gradle . kts الرئيسي، فترجع أسماء الـ composables بتاعتك وبتاعة الـ libraries. ولو عايز تشوف جوه Skiko كمان، ضيف maven repository خاص بـ JetBrains في ملف settings . gradle . kts، وغيّر نسخة artifacts الـ Skiko للـ js والـ wasm لنفس النسخة ومعاها لاحقة profiling.\n\nخد بالك إن الإعدادات دي للـ profiling بس، فما تسيبهاش في الـ build اللي بتنشره، لأنها بتزوّد حجم الملفات وبتكشف الأسماء. والكاتب بيقول إن الويب بيكشف المشاكل أكتر من غيره بسبب إن المتصفح single-threaded، فلو حليت المشكلة هناك غالبًا التطبيق هيبقى أحسن على باقي المنصات كمان.\n\nآخر مرة عملت profiling لنسخة الويب من تطبيقك، كنت بتشوف أسماء الدوال ولا أرقام؟\n\nزكاة العلم نشره.\n\n#Kotlin #ComposeMultiplatform #KMP #Wasm #mo3talogy",
+    "summary_ar": "تطبيقك المعمول بـ Compose Multiplatform شغال حلو على الموبايل، وعلى الويب فيه frames بتقع. فتحت Performance tab في المتصفح ولقيت أسماء الدوال كلها أرقام مالهاش معنى؟ المقال ده بيحل النقطة دي بالظبط 🔬\n\nالكاتب Konstantin Tskhovrebov بيبدأ بالأساسيات: قيس على release build دايمًا، لأن وضع التطوير بيتخطى optimizations كتير. وبعدين بص على كودك بنفسك قبل أي أداة، يمكن بتعمل parse لـ JSON كبير أو query على الـ UI thread. وبعدها راجع الـ stability بتاعة الـ composables، بس من غير premature optimization، لأن Compose سريع لوحده في أغلب الحالات.\n\nلو المشكلة لسه موجودة، شغّل التطبيق بمهمة wasmJsBrowserProductionRun، وافتح Performance tab، وسجّل وإنت بتكرر المشكلة. الـ frames اللي خدت وقت أكتر من اللازم بتظهر بالأصفر، وتقدر تكبّر عليها وتفتح Bottom-up عشان تشوف الدوال. وفي مثاله، frame واحد طوّل لما شغّل animation وقلب الـ theme من فاتح لغامق.\n\nخد بالك إن الإعدادات دي للـ profiling بس، فما تسيبهاش في الـ build اللي بتنشره، لأنها بتزوّد حجم الملفات وبتكشف الأسماء. والكاتب بيقول إن الويب بيكشف المشاكل أكتر من غيره بسبب إن المتصفح single-threaded، فلو حليت المشكلة هناك غالبًا التطبيق هيبقى أحسن على باقي المنصات كمان.\n\nآخر مرة عملت profiling لنسخة الويب من تطبيقك، كنت بتشوف أسماء الدوال ولا أرقام؟",
+    "summary_en": "Konstantin Tskhovrebov walks through profiling a Compose Multiplatform Wasm app in the browser: measure a production build (wasmJsBrowserProductionRun), check your own code and composable stability first, then record in the Performance tab and inspect long frames with Bottom-up. Release builds strip Wasm function names; adding -g to the BinaryenExec tasks in the root build . gradle . kts restores them, and swapping the Skiko js and wasm artifacts for +profiling versions from JetBrains' dev Maven repository shows names inside Skiko as well.",
+    "url": "https://terrablog.pages.dev/blog/profiling-compose-multiplatform-app-in-browser/",
+    "image": "assets/images/articles/kw538-aw754-profiling-a-compose-multiplatform-app-in-the-browser.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-profiling-a-compose-multiplatform-app-in-the-browser.svg"
+    ],
+    "explainers": [
+      {
+        "term": "Wasm",
+        "explanation": "صيغة WebAssembly اللي بتخلّي كود Kotlin يشتغل في المتصفح بسرعة قريبة من الـ native."
+      },
+      {
+        "term": "release build",
+        "explanation": "نسخة الـ build المحسّنة اللي بتنشرها، ومن غيرها القياس مالوش معنى."
+      },
+      {
+        "term": "Bottom-up",
+        "explanation": "عرض في أدوات المتصفح بيرتّب الدوال حسب الوقت اللي خدته جوه task معيّن."
+      },
+      {
+        "term": "Binaryen",
+        "explanation": "أداة بتعمل optimization لملفات Wasm، وهي اللي بتشيل الأسماء في الـ release."
+      },
+      {
+        "term": "Skiko",
+        "explanation": "مكتبة الرسم اللي Compose Multiplatform بيستخدمها، مبنية على Skia."
+      },
+      {
+        "term": "composable stability",
+        "explanation": "قدرة Compose إنه يعرف إن مدخلات الـ composable ما اتغيرتش فيتخطى إعادة رسمه."
+      }
+    ],
+    "linkedin_body": "تطبيقك المعمول بـ Compose Multiplatform شغال حلو على الموبايل، وعلى الويب فيه frames بتقع. فتحت Performance tab في المتصفح ولقيت أسماء الدوال كلها أرقام مالهاش معنى؟ المقال ده بيحل النقطة دي بالظبط 🔬\n\nالكاتب Konstantin Tskhovrebov بيبدأ بالأساسيات: قيس على release build دايمًا، لأن وضع التطوير بيتخطى optimizations كتير. وبعدين بص على كودك بنفسك قبل أي أداة، يمكن بتعمل parse لـ JSON كبير أو query على الـ UI thread. وبعدها راجع الـ stability بتاعة الـ composables، بس من غير premature optimization، لأن Compose سريع لوحده في أغلب الحالات.\n\nلو المشكلة لسه موجودة، شغّل التطبيق بمهمة wasmJsBrowserProductionRun، وافتح Performance tab، وسجّل وإنت بتكرر المشكلة. الـ frames اللي خدت وقت أكتر من اللازم بتظهر بالأصفر، وتقدر تكبّر عليها وتفتح Bottom-up عشان تشوف الدوال. وفي مثاله، frame واحد طوّل لما شغّل animation وقلب الـ theme من فاتح لغامق.\n\nالمشكلة إن الـ release build بيشيل أسماء الدوال، والحل إنك تضيف flag اسمه g لمهام BinaryenExec في ملف build . gradle . kts الرئيسي، فترجع أسماء الـ composables بتاعتك وبتاعة الـ libraries. ولو عايز تشوف جوه Skiko كمان، ضيف maven repository خاص بـ JetBrains في ملف settings . gradle . kts، وغيّر نسخة artifacts الـ Skiko للـ js والـ wasm لنفس النسخة ومعاها لاحقة profiling.\n\nخد بالك إن الإعدادات دي للـ profiling بس، فما تسيبهاش في الـ build اللي بتنشره، لأنها بتزوّد حجم الملفات وبتكشف الأسماء. والكاتب بيقول إن الويب بيكشف المشاكل أكتر من غيره بسبب إن المتصفح single-threaded، فلو حليت المشكلة هناك غالبًا التطبيق هيبقى أحسن على باقي المنصات كمان.\n\nلو عندك نسخة ويب من تطبيق Compose Multiplatform، خصّص نص ساعة: ضيف الإعداد ده في branch، وسجّل trace لأتقل شاشة عندك، واحفظ الملف. وحتى لو مفيش مشكلة واضحة دلوقتي، هيبقى عندك baseline تقارن بيه بعد أي تغيير كبير.\n\nآخر مرة عملت profiling لنسخة الويب من تطبيقك، كنت بتشوف أسماء الدوال ولا أرقام؟\n\nزكاة العلم نشره.\n\n#Kotlin #ComposeMultiplatform #KMP #Wasm #mo3talogy"
+  },
+  {
+    "title": "الزجاج كـ material في تطبيق Heron: نظام تصميم واحد لـ Android و iOS بـ Compose Multiplatform",
+    "date": "2026-11-29T16:43:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Compose Multiplatform",
+      "Design",
+      "Material Design"
+    ],
+    "content": "إزاي تعمل تطبيق شكله مميز وبيحمل هويتك، ومع ذلك المستخدم يحسّ إنه native على Android و iOS؟ تطبيق Heron جاوب بطريقة غير متوقعة، وخلّى الزجاج هو الـ material 🪟\n\nالكاتب TJ Dahunsi بيحكي عن تطبيقه Heron، وهو client لـ AT Protocol شغال بـ Compose Multiplatform على Android و iOS. اختار تلت أنواع زجاج لتلت طبقات: Matte غير شفاف للمحتوى، و Satin نص شفاف للـ headers والـ app bars وبيتصرف بنفس الشكل على المنصتين، و Float للـ navigation والـ FAB وبيستخدم component المنصة نفسها.\n\nفي الـ timeline كل عنصر قاعد على card بدل القوائم المسطحة اللي في أغلب تطبيقات الـ micro-blogging، وده بيسمح للـ timeline يتحول لـ grid على الشاشات الكبيرة. والـ avatars ليها شكل بيتشد ناحية خط الردود كأن الخط عنده جاذبية، وكان معمول بمكتبة graphics-shapes، ومع Compose 1.13.0-beta01 نقله لـ PolygonShape في PR واحد وشال كود الـ morphing بتاعه.\n\nوالـ Satin كان أصعب جزء، لأنه في الحقيقة progressive blur على Android، ونسخة منقولة من Skia على iOS، مع scrim غامق، وكل ده بيتغير حسب الـ scroll. ومع الـ shared element transitions العنصر بيترسم في overlay فوق كل حاجة، فمفيش حاجة تحته يعملها blur، والحل إنه في الرجوع يرسم الـ scrim بس، وبعد الانتقال يدخّل الـ blur تدريجيًا في ٨٠٠ ملّي ثانية. وعلى iOS استخدم UITabBar مع خاصية placedAsOverlay في UIKitInteropProperties، فالـ liquid glass الأصلي بيترسم فوق محتوى Compose.\n\nخد بالك إن فيه حاجات لسه ما اتحلتش، زي الـ Satin على iOS مع الفيديو، لأن الفيديو بيترسم في overlay خاص بالمنصة و Compose مش قادر يقراه. والدرس الأهم إن التصميم هنا معمول جوه حدود الـ Compose API عن قصد، مش ضدها.\n\nفي تطبيقك، إيه الجزء اللي تسيبه للمنصة، وإيه اللي لازم يبقى بهويتك إنت؟\n\nزكاة العلم نشره.\n\n#Android #Compose #ComposeMultiplatform #KMP #Design #mo3talogy",
+    "summary_ar": "إزاي تعمل تطبيق شكله مميز وبيحمل هويتك، ومع ذلك المستخدم يحسّ إنه native على Android و iOS؟ تطبيق Heron جاوب بطريقة غير متوقعة، وخلّى الزجاج هو الـ material 🪟\n\nالكاتب TJ Dahunsi بيحكي عن تطبيقه Heron، وهو client لـ AT Protocol شغال بـ Compose Multiplatform على Android و iOS. اختار تلت أنواع زجاج لتلت طبقات: Matte غير شفاف للمحتوى، و Satin نص شفاف للـ headers والـ app bars وبيتصرف بنفس الشكل على المنصتين، و Float للـ navigation والـ FAB وبيستخدم component المنصة نفسها.\n\nفي الـ timeline كل عنصر قاعد على card بدل القوائم المسطحة اللي في أغلب تطبيقات الـ micro-blogging، وده بيسمح للـ timeline يتحول لـ grid على الشاشات الكبيرة. والـ avatars ليها شكل بيتشد ناحية خط الردود كأن الخط عنده جاذبية، وكان معمول بمكتبة graphics-shapes، ومع Compose 1.13.0-beta01 نقله لـ PolygonShape في PR واحد وشال كود الـ morphing بتاعه.\n\nخد بالك إن فيه حاجات لسه ما اتحلتش، زي الـ Satin على iOS مع الفيديو، لأن الفيديو بيترسم في overlay خاص بالمنصة و Compose مش قادر يقراه. والدرس الأهم إن التصميم هنا معمول جوه حدود الـ Compose API عن قصد، مش ضدها.\n\nفي تطبيقك، إيه الجزء اللي تسيبه للمنصة، وإيه اللي لازم يبقى بهويتك إنت؟",
+    "summary_en": "TJ Dahunsi explains the design of Heron, an AT Protocol client built with Compose Multiplatform, where glass is the material: matte glass (Material cards) for content, satin glass for headers and app bars, drawn by the app with progressive blur on Android and a Skia port on iOS, and float glass that uses each platform's native navigation, including a UITabBar with placedAsOverlay for iOS liquid glass. He migrated the warped avatar shapes to PolygonShape in Compose 1.13.0-beta01 and hides the shared element transition blur gap by feathering the blur in over 800 ms.",
+    "url": "https://www.tunjid.com/articles/material-is-the-metaphor-pushing-the-limits-of-building-with-material-design-cross-platform-with-jetpack-compose-6acf75b3c23999c5f99f8d5b",
+    "image": "assets/images/articles/kw538-aw754-material-is-the-metaphor-glass-as-the-material-in-a-compose-multiplatform-app.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-material-is-the-metaphor-glass-as-the-material-in-a-compose-multiplatform-app.svg"
+    ],
+    "explainers": [
+      {
+        "term": "Material Design",
+        "explanation": "نظام التصميم بتاع Google، والفكرة فيه إن الواجهة معمولة من أسطح ليها خصائص مادية."
+      },
+      {
+        "term": "progressive blur",
+        "explanation": "تمويه blur بيزيد تدريجيًا من منطقة واضحة لمنطقة مموّهة."
+      },
+      {
+        "term": "shared element transition",
+        "explanation": "حركة بتنقل عنصر واحد من شاشة للتانية كأنه نفس العنصر."
+      },
+      {
+        "term": "UIKit interop",
+        "explanation": "طريقة لعرض components أصلية من iOS جوه شاشة Compose Multiplatform."
+      },
+      {
+        "term": "liquid glass",
+        "explanation": "شكل الزجاج الجديد في iOS للـ navigation والـ toolbars."
+      },
+      {
+        "term": "PolygonShape",
+        "explanation": "شكل shape جديد في Compose 1.13 لرسم مضلعات بزوايا مدوّرة ونجوم."
+      }
+    ],
+    "linkedin_body": "إزاي تعمل تطبيق شكله مميز وبيحمل هويتك، ومع ذلك المستخدم يحسّ إنه native على Android و iOS؟ تطبيق Heron جاوب بطريقة غير متوقعة، وخلّى الزجاج هو الـ material 🪟\n\nالكاتب TJ Dahunsi بيحكي عن تطبيقه Heron، وهو client لـ AT Protocol شغال بـ Compose Multiplatform على Android و iOS. اختار تلت أنواع زجاج لتلت طبقات: Matte غير شفاف للمحتوى، و Satin نص شفاف للـ headers والـ app bars وبيتصرف بنفس الشكل على المنصتين، و Float للـ navigation والـ FAB وبيستخدم component المنصة نفسها.\n\nفي الـ timeline كل عنصر قاعد على card بدل القوائم المسطحة اللي في أغلب تطبيقات الـ micro-blogging، وده بيسمح للـ timeline يتحول لـ grid على الشاشات الكبيرة. والـ avatars ليها شكل بيتشد ناحية خط الردود كأن الخط عنده جاذبية، وكان معمول بمكتبة graphics-shapes، ومع Compose 1.13.0-beta01 نقله لـ PolygonShape في PR واحد وشال كود الـ morphing بتاعه.\n\nوالـ Satin كان أصعب جزء، لأنه في الحقيقة progressive blur على Android، ونسخة منقولة من Skia على iOS، مع scrim غامق، وكل ده بيتغير حسب الـ scroll. ومع الـ shared element transitions العنصر بيترسم في overlay فوق كل حاجة، فمفيش حاجة تحته يعملها blur، والحل إنه في الرجوع يرسم الـ scrim بس، وبعد الانتقال يدخّل الـ blur تدريجيًا في ٨٠٠ ملّي ثانية. وعلى iOS استخدم UITabBar مع خاصية placedAsOverlay في UIKitInteropProperties، فالـ liquid glass الأصلي بيترسم فوق محتوى Compose.\n\nخد بالك إن فيه حاجات لسه ما اتحلتش، زي الـ Satin على iOS مع الفيديو، لأن الفيديو بيترسم في overlay خاص بالمنصة و Compose مش قادر يقراه. والدرس الأهم إن التصميم هنا معمول جوه حدود الـ Compose API عن قصد، مش ضدها.\n\nلو بتبني تطبيق Compose Multiplatform، اكتب قايمة بطبقات الـ UI عندك: إيه اللي محتواه ملكك، وإيه اللي من الأفضل تسيبه للمنصة زي الـ navigation. القرار ده لوحده بيحدد فين هتصرف مجهودك، وفين المستخدم هيحسّ إن التطبيق native.\n\nفي تطبيقك، إيه الجزء اللي تسيبه للمنصة، وإيه اللي لازم يبقى بهويتك إنت؟\n\nزكاة العلم نشره.\n\n#Android #Compose #ComposeMultiplatform #KMP #Design #mo3talogy"
+  },
+  {
+    "title": "مكتبة Meniscus: bottom navigation في Compose التاب فيها بتنفصل زي نقطة سايلة",
+    "date": "2026-11-29T16:42:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Compose",
+      "AGSL",
+      "Navigation Bar"
+    ],
+    "content": "أغلب الـ bottom navigation bars بتحرّك indicator من مكان لمكان وخلاص. مكتبة Meniscus بتعمل حاجة مختلفة، فالتاب المختار بيتمط ويبعد عن جيرانه، والرقبة السايلة بينهم بتخف لحد ما تتقطع، والتاب القديم يرجع يندمج في المجموعة 💧\n\nالمطوّر Zain Shaikh عمل المكتبة دي لـ Jetpack Compose، والشكل مش animation جاهز، ده بيتحسب كل frame من spring physics وبيترسم بـ AGSL shader واحد. والرقبة بين التابات معمولة من أقواس دايرية مماسّة للطرفين، وده الشكل الحقيقي لجسر سايل بين نقطتين، فبتخف أسرع قبل ما تتقطع بالظبط.\n\nوالحركة مستقلة عن الـ frame rate، لأن الـ springs بتتحسب بخطوة ثابتة ٥٠٠ هرتز، فشكلها واحد على شاشات ٦٠ و٩٠ و١٢٠ هرتز. ولو المستخدم داس تاب تاني في نص الحركة، بتكمّل من مكانها بنفس السرعة. والأيقونات والـ labels عبارة عن composables عادية فوق الشكل، فبتفضل حادة، مش زي حيلة الـ blur والـ threshold اللي بتبوّظ الحواف.\n\nوالمكتبة واخدة بالها من الـ accessibility، فالـ TalkBack بيقرا التابات كـ tabs، والـ RTL بيعكس الـ bar، وبتحترم إعداد animation scale في النظام، ولو قيمته صفر بتروح للحالة النهائية على طول. وحجمها حوالي ٤٦ كيلوبايت، ومعتمدة على Compose UI و Foundation و Material 3 بس، ومستخدمة في تطبيقين من أكتوبر ٢٠٢٦.\n\nخد بالك إن أقل إصدار مدعوم هو Android 13، يعني API 33، بسبب الـ AGSL، ومفيش دعم لـ Compose Multiplatform ولا للـ badges. والـ README نفسه بيقولك تختار مكتبة تانية لو محتاج حاجة من دول، وده تصرف أمين يستاهل التقدير.\n\nإنت شايف الحركات دي بتفرق في تجربة المستخدم، ولا الأبسط أحسن في الـ navigation؟\n\nزكاة العلم نشره.\n\n#Android #Compose #JetpackCompose #AGSL #mo3talogy",
+    "summary_ar": "أغلب الـ bottom navigation bars بتحرّك indicator من مكان لمكان وخلاص. مكتبة Meniscus بتعمل حاجة مختلفة، فالتاب المختار بيتمط ويبعد عن جيرانه، والرقبة السايلة بينهم بتخف لحد ما تتقطع، والتاب القديم يرجع يندمج في المجموعة 💧\n\nالمطوّر Zain Shaikh عمل المكتبة دي لـ Jetpack Compose، والشكل مش animation جاهز، ده بيتحسب كل frame من spring physics وبيترسم بـ AGSL shader واحد. والرقبة بين التابات معمولة من أقواس دايرية مماسّة للطرفين، وده الشكل الحقيقي لجسر سايل بين نقطتين، فبتخف أسرع قبل ما تتقطع بالظبط.\n\nوالحركة مستقلة عن الـ frame rate، لأن الـ springs بتتحسب بخطوة ثابتة ٥٠٠ هرتز، فشكلها واحد على شاشات ٦٠ و٩٠ و١٢٠ هرتز. ولو المستخدم داس تاب تاني في نص الحركة، بتكمّل من مكانها بنفس السرعة. والأيقونات والـ labels عبارة عن composables عادية فوق الشكل، فبتفضل حادة، مش زي حيلة الـ blur والـ threshold اللي بتبوّظ الحواف.\n\nخد بالك إن أقل إصدار مدعوم هو Android 13، يعني API 33، بسبب الـ AGSL، ومفيش دعم لـ Compose Multiplatform ولا للـ badges. والـ README نفسه بيقولك تختار مكتبة تانية لو محتاج حاجة من دول، وده تصرف أمين يستاهل التقدير.\n\nإنت شايف الحركات دي بتفرق في تجربة المستخدم، ولا الأبسط أحسن في الـ navigation؟",
+    "summary_en": "Meniscus by Zain Shaikh is a Jetpack Compose bottom navigation bar where the selected tab pinches off from the group like a liquid drop. The shape is computed every frame from damped springs on a fixed 500 Hz step, so motion matches on 60, 90 and 120 Hz screens and continues smoothly when interrupted, and it is drawn by one AGSL signed-distance shader with circular fillet necks. Icons stay as normal composables, TalkBack, RTL and the animator duration scale are respected, the AAR is about 46 KB, and it needs API 33 or newer.",
+    "url": "https://github.com/zainbits/meniscus",
+    "image": "assets/images/articles/kw538-aw754-meniscus-a-compose-bottom-bar-where-the-selected-tab-pinches-off-like-a-liquid-drop.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-meniscus-a-compose-bottom-bar-where-the-selected-tab-pinches-off-like-a-liquid-drop.svg"
+    ],
+    "explainers": [
+      {
+        "term": "AGSL",
+        "explanation": "لغة shaders في Android بترسم كل pixel على الـ GPU، ومتاحة من Android 13."
+      },
+      {
+        "term": "spring physics",
+        "explanation": "حساب الحركة كأنها spring حقيقية ليها شد وتخميد بدل مدة ثابتة."
+      },
+      {
+        "term": "frame rate",
+        "explanation": "عدد الـ frames اللي الشاشة بتعرضها في الثانية، زي ٦٠ أو ١٢٠."
+      },
+      {
+        "term": "signed distance",
+        "explanation": "طريقة رسم بتحسب لكل pixel بعده عن حافة الشكل، فالحواف تطلع ناعمة."
+      },
+      {
+        "term": "TalkBack",
+        "explanation": "قارئ الشاشة في Android للمستخدمين اللي عندهم إعاقة بصرية."
+      },
+      {
+        "term": "RTL",
+        "explanation": "اتجاه الكتابة من اليمين للشمال زي العربي، والواجهة لازم تنعكس معاه."
+      }
+    ],
+    "linkedin_body": "أغلب الـ bottom navigation bars بتحرّك indicator من مكان لمكان وخلاص. مكتبة Meniscus بتعمل حاجة مختلفة، فالتاب المختار بيتمط ويبعد عن جيرانه، والرقبة السايلة بينهم بتخف لحد ما تتقطع، والتاب القديم يرجع يندمج في المجموعة 💧\n\nالمطوّر Zain Shaikh عمل المكتبة دي لـ Jetpack Compose، والشكل مش animation جاهز، ده بيتحسب كل frame من spring physics وبيترسم بـ AGSL shader واحد. والرقبة بين التابات معمولة من أقواس دايرية مماسّة للطرفين، وده الشكل الحقيقي لجسر سايل بين نقطتين، فبتخف أسرع قبل ما تتقطع بالظبط.\n\nوالحركة مستقلة عن الـ frame rate، لأن الـ springs بتتحسب بخطوة ثابتة ٥٠٠ هرتز، فشكلها واحد على شاشات ٦٠ و٩٠ و١٢٠ هرتز. ولو المستخدم داس تاب تاني في نص الحركة، بتكمّل من مكانها بنفس السرعة. والأيقونات والـ labels عبارة عن composables عادية فوق الشكل، فبتفضل حادة، مش زي حيلة الـ blur والـ threshold اللي بتبوّظ الحواف.\n\nوالمكتبة واخدة بالها من الـ accessibility، فالـ TalkBack بيقرا التابات كـ tabs، والـ RTL بيعكس الـ bar، وبتحترم إعداد animation scale في النظام، ولو قيمته صفر بتروح للحالة النهائية على طول. وحجمها حوالي ٤٦ كيلوبايت، ومعتمدة على Compose UI و Foundation و Material 3 بس، ومستخدمة في تطبيقين من أكتوبر ٢٠٢٦.\n\nخد بالك إن أقل إصدار مدعوم هو Android 13، يعني API 33، بسبب الـ AGSL، ومفيش دعم لـ Compose Multiplatform ولا للـ badges. والـ README نفسه بيقولك تختار مكتبة تانية لو محتاج حاجة من دول، وده تصرف أمين يستاهل التقدير.\n\nلو بتفكر تستخدمها، بص الأول على نسبة مستخدمينك على Android 12 أو أقدم. لو النسبة كبيرة، ممكن تعرض Meniscus على الأجهزة الأحدث وتسيب الـ NavigationBar العادي للباقي، بس ساعتها اختبر الشكلين عشان التجربة تفضل متسقة.\n\nإنت شايف الحركات دي بتفرق في تجربة المستخدم، ولا الأبسط أحسن في الـ navigation؟\n\nزكاة العلم نشره.\n\n#Android #Compose #JetpackCompose #AGSL #mo3talogy"
+  },
+  {
+    "title": "مكتبة Prosa . kt: ولّد كود Kotlin بـ API تصريحي مكتوب بـ Kotlin نفسها",
+    "date": "2026-11-29T16:41:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Code Generation",
+      "KMP",
+      "DSL"
+    ],
+    "content": "لو كتبت قبل كده KSP processor أو Gradle plugin بيولّد كود، فإنت عارف إن بناء الكود كـ strings بيبقى هش: import ناقص، أو مسافة غلط، أو اسم متعارض. ومكتبة Prosa . kt بتديك طريقة تصريحية بدل كده 🧩\n\nالمطوّر Alex Styl عمل Prosa . kt كـ API تصريحي لتوليد كود Kotlin، ومكتوب بـ Kotlin. نقطة البداية ktFile، وجواها packageName و ktFunction و parameter و returns و body، والناتج String فيه الكود. ومع return type غير Unit، المكتبة بترجّع آخر expression في الـ body أوتوماتيك.\n\nومثال الـ docs بيوضح الفكرة: بتعرّف دالة greeting بتاخد name من نوع String وبترجّع String، وفي الـ body بتكتب literal بقيمة Hello، وجواه plus فيه reference للـ parameter. والناتج دالة Kotlin عادية بترجّع Hello ومعاها الاسم، من غير ما تكتب ولا علامة تنصيص بإيدك.\n\nوالمكتبة بتجمع الـ imports وترتبها وتشيل المكرر، ولو فيه رموز متعارضة بتستخدم الاسم الكامل. وبتنزل لـ JVM و JavaScript و WebAssembly و Kotlin/Native، فينفع تحطها في commonMain لو الـ generator بتاعك multiplatform.\n\nخد بالك إن المكتبة لسه في الإصدار 0.1.1، وإنها بترجّع نص بس، يعني مش بتعمل compile، ولا بتكتب ملفات، ولا بتسجّل الـ generated sources في Gradle، ودي خطوات عليك إنت. ولو بتستخدم KotlinPoet ومرتاح، قارن الاتنين على generator صغير قبل ما تنقل.\n\nإنت بتولّد كود Kotlin بإيه دلوقتي: string templates ولا KotlinPoet ولا حاجة تانية؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #CodeGeneration #mo3talogy",
+    "summary_ar": "لو كتبت قبل كده KSP processor أو Gradle plugin بيولّد كود، فإنت عارف إن بناء الكود كـ strings بيبقى هش: import ناقص، أو مسافة غلط، أو اسم متعارض. ومكتبة Prosa . kt بتديك طريقة تصريحية بدل كده 🧩\n\nالمطوّر Alex Styl عمل Prosa . kt كـ API تصريحي لتوليد كود Kotlin، ومكتوب بـ Kotlin. نقطة البداية ktFile، وجواها packageName و ktFunction و parameter و returns و body، والناتج String فيه الكود. ومع return type غير Unit، المكتبة بترجّع آخر expression في الـ body أوتوماتيك.\n\nومثال الـ docs بيوضح الفكرة: بتعرّف دالة greeting بتاخد name من نوع String وبترجّع String، وفي الـ body بتكتب literal بقيمة Hello، وجواه plus فيه reference للـ parameter. والناتج دالة Kotlin عادية بترجّع Hello ومعاها الاسم، من غير ما تكتب ولا علامة تنصيص بإيدك.\n\nخد بالك إن المكتبة لسه في الإصدار 0.1.1، وإنها بترجّع نص بس، يعني مش بتعمل compile، ولا بتكتب ملفات، ولا بتسجّل الـ generated sources في Gradle، ودي خطوات عليك إنت. ولو بتستخدم KotlinPoet ومرتاح، قارن الاتنين على generator صغير قبل ما تنقل.\n\nإنت بتولّد كود Kotlin بإيه دلوقتي: string templates ولا KotlinPoet ولا حاجة تانية؟",
+    "summary_en": "Prosa . kt by Alex Styl is a declarative API, written in Kotlin, for generating Kotlin source. You start with ktFile { }, add packageName, ktFunction, parameter, returns and body, and get the source back as a String; with a non-Unit return type the last body expression is returned automatically. It collects, sorts and deduplicates imports and uses qualified names on collisions, and it publishes JVM, JS, Wasm and Native variants. Version 0.1.1 only returns text: compiling, writing files and registering generated sources are up to your generator.",
+    "url": "https://github.com/alexstyl/ProsaKt",
+    "image": "assets/images/articles/kw538-aw754-prosa-kt-a-declarative-api-for-generating-kotlin-source-code.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-prosa-kt-a-declarative-api-for-generating-kotlin-source-code.svg"
+    ],
+    "explainers": [
+      {
+        "term": "code generation",
+        "explanation": "كتابة برنامج بيطلّع كود، بدل ما تكتب الكود المتكرر بإيدك."
+      },
+      {
+        "term": "declarative API",
+        "explanation": "واجهة API بتوصف فيها الناتج اللي عايزه بدل خطوات بنائه حرف حرف."
+      },
+      {
+        "term": "KotlinPoet",
+        "explanation": "مكتبة مشهورة من Square لتوليد كود Kotlin بـ builders."
+      },
+      {
+        "term": "commonMain",
+        "explanation": "الـ source set المشترك في مشروع Kotlin Multiplatform."
+      },
+      {
+        "term": "import",
+        "explanation": "سطر في أول ملف Kotlin بيجيب أسماء من packages تانية."
+      },
+      {
+        "term": "KSP processor",
+        "explanation": "برنامج بيشتغل وقت الـ compile بيقرا الـ annotations ويولّد كود."
+      }
+    ],
+    "linkedin_body": "لو كتبت قبل كده KSP processor أو Gradle plugin بيولّد كود، فإنت عارف إن بناء الكود كـ strings بيبقى هش: import ناقص، أو مسافة غلط، أو اسم متعارض. ومكتبة Prosa . kt بتديك طريقة تصريحية بدل كده 🧩\n\nالمطوّر Alex Styl عمل Prosa . kt كـ API تصريحي لتوليد كود Kotlin، ومكتوب بـ Kotlin. نقطة البداية ktFile، وجواها packageName و ktFunction و parameter و returns و body، والناتج String فيه الكود. ومع return type غير Unit، المكتبة بترجّع آخر expression في الـ body أوتوماتيك.\n\nومثال الـ docs بيوضح الفكرة: بتعرّف دالة greeting بتاخد name من نوع String وبترجّع String، وفي الـ body بتكتب literal بقيمة Hello، وجواه plus فيه reference للـ parameter. والناتج دالة Kotlin عادية بترجّع Hello ومعاها الاسم، من غير ما تكتب ولا علامة تنصيص بإيدك.\n\nوالمكتبة بتجمع الـ imports وترتبها وتشيل المكرر، ولو فيه رموز متعارضة بتستخدم الاسم الكامل. وبتنزل لـ JVM و JavaScript و WebAssembly و Kotlin/Native، فينفع تحطها في commonMain لو الـ generator بتاعك multiplatform.\n\nخد بالك إن المكتبة لسه في الإصدار 0.1.1، وإنها بترجّع نص بس، يعني مش بتعمل compile، ولا بتكتب ملفات، ولا بتسجّل الـ generated sources في Gradle، ودي خطوات عليك إنت. ولو بتستخدم KotlinPoet ومرتاح، قارن الاتنين على generator صغير قبل ما تنقل.\n\nلو عندك script أو plugin بيولّد كود بـ string templates، خد دالة واحدة منه واكتبها بـ Prosa . kt، وقارن الناتج والقراية والـ imports. لو الكود بقى أوضح والـ diff أصغر، يبقى يستاهل تكمّل.\n\nإنت بتولّد كود Kotlin بإيه دلوقتي: string templates ولا KotlinPoet ولا حاجة تانية؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #CodeGeneration #mo3talogy"
+  },
+  {
+    "title": "إزاي تجيب dependencies من Koin في Swift: ليه get بالـ interface مش بيشتغل؟",
+    "date": "2026-11-29T16:40:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "KMP",
+      "Koin",
+      "Swift"
+    ],
+    "content": "في مشروع KMP، أول حاجة بتفكر فيها كمطوّر Android إنك تنادي Koin من Swift زي ما بتعمل في Kotlin. الكود بيعمل compile، وبعدين التطبيق يقع بـ NoDefinitionFoundException، ومش قادر تمسك الخطأ كمان 💥\n\nالكاتب Daniel Bertoldi من Touchlab بيشرح السبب. الـ get في Koin محتاج KClass، و Swift مش بيعرف يعمله، فبتعمل helper في iosMain بيحوّل ObjCClass لـ KClass. بس لو سجّلت single من نوع UserRepository، الـ key هو الـ interface مش UserRepositoryImpl، فطلب الـ Impl بيفشل. ولو طلبت الـ interface، Swift مش هيعمل compile أصلًا، لأن الـ interfaces بتتصدّر كـ protocols مش classes.\n\nالحل البسيط إنك تحل الـ dependency في Kotlin، اللي فيها get عارف النوع بالظبط، وتدّي Swift دالة typed. يعني object اسمه KoinDependencies فيه getUserRepository، وتناديه من Swift عن طريق KoinDependencies . shared . getUserRepository. وده مناسب لو عندك dependencies قليلة، بس كل interface جديد محتاج تعدّل الملف ده.\n\nولو عايز resolver واحد لكل حاجة، الكاتب بيعمل SharedDependencyResolver فيه overload لـ ObjCClass وواحد لـ ObjCProtocol، وكل واحد بيرجّع الـ KClass بـ getOriginalKotlinClass ويطلبه من Koin بـ getOrNull. وفي Swift دالة resolve من نوع generic بتختار الـ overload الصح، وبتدوّر على الـ protocol باسمه بـ NSProtocolFromString، وبترجّع nil بدل الـ crash. وكمان بيضيف دعم للـ parameters بـ parametersOf.\n\nخد بالك إن الـ resolver ده ليه تمن. الـ runCatching بيخلّي أي خطأ في بناء الـ object يبقى nil، فمش هتفرق بين parameter ناقص و bug حقيقي. والـ Int في Swift بيوصل Long في Kotlin، فلازم تبعت Int32 أو KotlinInt. والأخطاء اللي كانت بتظهر وقت الـ compile بقت تظهر وقت التشغيل، والـ qualifiers مش بتعدّي، عشان كده الكاتب بينصح بـ test بيعمل checkModules.\n\nإنت بتوصّل dependencies الـ shared module لكود Swift إزاي في مشروعك؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #Koin #iOS #mo3talogy",
+    "summary_ar": "في مشروع KMP، أول حاجة بتفكر فيها كمطوّر Android إنك تنادي Koin من Swift زي ما بتعمل في Kotlin. الكود بيعمل compile، وبعدين التطبيق يقع بـ NoDefinitionFoundException، ومش قادر تمسك الخطأ كمان 💥\n\nالكاتب Daniel Bertoldi من Touchlab بيشرح السبب. الـ get في Koin محتاج KClass، و Swift مش بيعرف يعمله، فبتعمل helper في iosMain بيحوّل ObjCClass لـ KClass. بس لو سجّلت single من نوع UserRepository، الـ key هو الـ interface مش UserRepositoryImpl، فطلب الـ Impl بيفشل. ولو طلبت الـ interface، Swift مش هيعمل compile أصلًا، لأن الـ interfaces بتتصدّر كـ protocols مش classes.\n\nالحل البسيط إنك تحل الـ dependency في Kotlin، اللي فيها get عارف النوع بالظبط، وتدّي Swift دالة typed. يعني object اسمه KoinDependencies فيه getUserRepository، وتناديه من Swift عن طريق KoinDependencies . shared . getUserRepository. وده مناسب لو عندك dependencies قليلة، بس كل interface جديد محتاج تعدّل الملف ده.\n\nخد بالك إن الـ resolver ده ليه تمن. الـ runCatching بيخلّي أي خطأ في بناء الـ object يبقى nil، فمش هتفرق بين parameter ناقص و bug حقيقي. والـ Int في Swift بيوصل Long في Kotlin، فلازم تبعت Int32 أو KotlinInt. والأخطاء اللي كانت بتظهر وقت الـ compile بقت تظهر وقت التشغيل، والـ qualifiers مش بتعدّي، عشان كده الكاتب بينصح بـ test بيعمل checkModules.\n\nإنت بتوصّل dependencies الـ shared module لكود Swift إزاي في مشروعك؟",
+    "summary_en": "Daniel Bertoldi explains why asking Koin for a type from Swift fails: a helper converting ObjCClass to KClass crashes with NoDefinitionFoundException when the definition is keyed by the interface, and Kotlin interfaces export as Obj-C protocols, which are not classes. The simple fix is typed getters in an iosMain KoinDependencies object. For many dependencies he builds a SharedDependencyResolver with ObjCClass and ObjCProtocol overloads plus a generic Swift resolve helper, and lists the trade-offs: swallowed construction errors, Swift Int arriving as Long, protocol lookup by name, no qualifiers, and errors moving from compile time to runtime, mitigated with a checkModules test.",
+    "url": "https://touchlab.co/resolving-koin-dependencies-from-swift",
+    "image": "assets/images/articles/kw538-aw754-resolving-koin-dependencies-from-swift.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-resolving-koin-dependencies-from-swift.svg"
+    ],
+    "explainers": [
+      {
+        "term": "Koin",
+        "explanation": "مكتبة dependency injection خفيفة لـ Kotlin بتتعرّف بـ DSL."
+      },
+      {
+        "term": "KClass",
+        "explanation": "تمثيل Kotlin لنوع class وقت التشغيل، و Koin بيستخدمه كـ key."
+      },
+      {
+        "term": "protocol",
+        "explanation": "المقابل في Swift و Objective-C للـ interface في Kotlin."
+      },
+      {
+        "term": "iosMain",
+        "explanation": "الـ source set الخاص بـ iOS في مشروع Kotlin Multiplatform."
+      },
+      {
+        "term": "getOriginalKotlinClass",
+        "explanation": "دالة بترجّع الـ KClass الأصلي من نوع Objective-C جاي من Swift."
+      },
+      {
+        "term": "checkModules",
+        "explanation": "اختبار test في Koin بيتأكد إن كل الـ definitions تقدر تتبني."
+      }
+    ],
+    "linkedin_body": "في مشروع KMP، أول حاجة بتفكر فيها كمطوّر Android إنك تنادي Koin من Swift زي ما بتعمل في Kotlin. الكود بيعمل compile، وبعدين التطبيق يقع بـ NoDefinitionFoundException، ومش قادر تمسك الخطأ كمان 💥\n\nالكاتب Daniel Bertoldi من Touchlab بيشرح السبب. الـ get في Koin محتاج KClass، و Swift مش بيعرف يعمله، فبتعمل helper في iosMain بيحوّل ObjCClass لـ KClass. بس لو سجّلت single من نوع UserRepository، الـ key هو الـ interface مش UserRepositoryImpl، فطلب الـ Impl بيفشل. ولو طلبت الـ interface، Swift مش هيعمل compile أصلًا، لأن الـ interfaces بتتصدّر كـ protocols مش classes.\n\nالحل البسيط إنك تحل الـ dependency في Kotlin، اللي فيها get عارف النوع بالظبط، وتدّي Swift دالة typed. يعني object اسمه KoinDependencies فيه getUserRepository، وتناديه من Swift عن طريق KoinDependencies . shared . getUserRepository. وده مناسب لو عندك dependencies قليلة، بس كل interface جديد محتاج تعدّل الملف ده.\n\nولو عايز resolver واحد لكل حاجة، الكاتب بيعمل SharedDependencyResolver فيه overload لـ ObjCClass وواحد لـ ObjCProtocol، وكل واحد بيرجّع الـ KClass بـ getOriginalKotlinClass ويطلبه من Koin بـ getOrNull. وفي Swift دالة resolve من نوع generic بتختار الـ overload الصح، وبتدوّر على الـ protocol باسمه بـ NSProtocolFromString، وبترجّع nil بدل الـ crash. وكمان بيضيف دعم للـ parameters بـ parametersOf.\n\nخد بالك إن الـ resolver ده ليه تمن. الـ runCatching بيخلّي أي خطأ في بناء الـ object يبقى nil، فمش هتفرق بين parameter ناقص و bug حقيقي. والـ Int في Swift بيوصل Long في Kotlin، فلازم تبعت Int32 أو KotlinInt. والأخطاء اللي كانت بتظهر وقت الـ compile بقت تظهر وقت التشغيل، والـ qualifiers مش بتعدّي، عشان كده الكاتب بينصح بـ test بيعمل checkModules.\n\nلو عندك مشروع KMP بيستخدم Koin، عدّ الـ dependencies اللي iOS محتاجها فعلًا. لو أقل من عشرة، الـ typed functions أوضح وأأمن. ولو أكتر، استخدم الـ resolver، بس ضيف test في iosTest بيتأكد إن كل definition بيتبني، عشان الأخطاء ما تستخباش ورا nil.\n\nإنت بتوصّل dependencies الـ shared module لكود Swift إزاي في مشروعك؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #Koin #iOS #mo3talogy"
+  },
+  {
+    "title": "كتير parameters في composable واحد مع Navigation 3؟ ليه CompositionLocal مش الحل",
+    "date": "2026-11-29T16:39:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Compose",
+      "Navigation 3",
+      "CompositionLocal"
+    ],
+    "content": "لو مشيت على دليل Navigation 3 الرسمي، كل شاشة بتاخد callback لكل وجهة ممكن تروحها. وشاشة رئيسية فيها ٨ وجهات معناها ٨ parameters، وده بيبان كتير. فإيه الحل؟ 🚇\n\nالكاتب Kai Zhu بيرد على سؤال من متابع، وبيبدأ بالحل اللي ناس كتير بتفكر فيه: تحوّل كل callback لـ CompositionLocal زي LocalOnChatClick، وتعمل provide ليهم عند الـ entry في NavDisplay، وتقراهم بـ current جوه الشاشة. والـ signature بتبقى نضيفة، والشاشة بتاخد قايمة المحادثات بس.\n\nبس الكاتب بيقول إن ده مش حل، ده إخفاء. الشاشة لسه بتروح ٨ أماكن، بس مش هتعرف ده من الـ signature، ولازم تقرا الـ body كله. والـ ٨ callbacks لسه موجودين في مكان الـ provide، وكل واحد بقى ليه declaration كمان. والأخطر إن لو حد نسي يعمل provide لواحد منهم، هيعرف من crash وقت التشغيل بدل compile error.\n\nوبيشبّهها بمحطة مترو فيها ٨ مخارج، فالمحطة مش معقدة لأن تصميمها وحش، المنطقة حواليها هي اللي فيها حاجات كتير. ولو قفلت المخارج وحطيت كلمة سر لكل واحد، المحطة هتبان نضيفة بس المخارج لسه موجودة ومستخبية. والخلاصة إن الشاشة اللي ليها وجهات كتير معقدة بطبيعتها، وده مش مشكلة محتاجة حل.\n\nخد بالك إن الكاتب مش ضد CompositionLocal، بالعكس هو شايفه مفيد جدًا، بس مش للـ navigation callbacks. والـ callbacks الصريحة بتخلّي الـ previews والـ tests أسهل، لأنك بتمرر lambdas فاضية أو fakes من غير ما تجهّز providers.\n\nإنت بتسيب الـ navigation callbacks كـ parameters صريحة، ولا جمعتهم في حاجة واحدة؟\n\nزكاة العلم نشره.\n\n#Android #Compose #JetpackCompose #Navigation3 #mo3talogy",
+    "summary_ar": "لو مشيت على دليل Navigation 3 الرسمي، كل شاشة بتاخد callback لكل وجهة ممكن تروحها. وشاشة رئيسية فيها ٨ وجهات معناها ٨ parameters، وده بيبان كتير. فإيه الحل؟ 🚇\n\nالكاتب Kai Zhu بيرد على سؤال من متابع، وبيبدأ بالحل اللي ناس كتير بتفكر فيه: تحوّل كل callback لـ CompositionLocal زي LocalOnChatClick، وتعمل provide ليهم عند الـ entry في NavDisplay، وتقراهم بـ current جوه الشاشة. والـ signature بتبقى نضيفة، والشاشة بتاخد قايمة المحادثات بس.\n\nبس الكاتب بيقول إن ده مش حل، ده إخفاء. الشاشة لسه بتروح ٨ أماكن، بس مش هتعرف ده من الـ signature، ولازم تقرا الـ body كله. والـ ٨ callbacks لسه موجودين في مكان الـ provide، وكل واحد بقى ليه declaration كمان. والأخطر إن لو حد نسي يعمل provide لواحد منهم، هيعرف من crash وقت التشغيل بدل compile error.\n\nخد بالك إن الكاتب مش ضد CompositionLocal، بالعكس هو شايفه مفيد جدًا، بس مش للـ navigation callbacks. والـ callbacks الصريحة بتخلّي الـ previews والـ tests أسهل، لأنك بتمرر lambdas فاضية أو fakes من غير ما تجهّز providers.\n\nإنت بتسيب الـ navigation callbacks كـ parameters صريحة، ولا جمعتهم في حاجة واحدة؟",
+    "summary_en": "Kai Zhu answers whether a Navigation 3 screen with one callback parameter per destination has too many parameters. Turning each callback into a CompositionLocal makes the signature look clean, but the screen still leads to the same destinations, each callback gains a declaration and a provider, and a missing provider becomes a runtime crash instead of a compile error. His conclusion: a screen with many destinations is complex by nature, so keep the explicit callback parameters the official guidance recommends, and save CompositionLocal for the cases it actually fits.",
+    "url": "https://rengwuxian.com/blog/nav-3-multi-out-en/",
+    "image": "assets/images/articles/kw538-aw754-too-many-parameters-in-one-composable-navigation-3-callbacks-and-compositionlocal.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-too-many-parameters-in-one-composable-navigation-3-callbacks-and-compositionlocal.svg"
+    ],
+    "explainers": [
+      {
+        "term": "Navigation 3",
+        "explanation": "مكتبة الـ navigation الجديدة لـ Compose، والـ back stack فيها list إنت اللي بتتحكم فيها."
+      },
+      {
+        "term": "CompositionLocal",
+        "explanation": "طريقة في Compose لتمرير قيمة لكل الـ composables اللي تحت من غير parameters."
+      },
+      {
+        "term": "callback",
+        "explanation": "دالة بتتباصى للـ composable عشان تتنادي لما يحصل حدث زي ضغطة."
+      },
+      {
+        "term": "NavDisplay",
+        "explanation": "الـ composable في Navigation 3 اللي بيعرض الشاشة الحالية من الـ back stack."
+      },
+      {
+        "term": "signature",
+        "explanation": "تعريف الدالة: اسمها والـ parameters ونوع اللي بترجّعه."
+      },
+      {
+        "term": "compile error",
+        "explanation": "خطأ بيظهر وقت بناء الكود قبل ما التطبيق يشتغل."
+      }
+    ],
+    "linkedin_body": "لو مشيت على دليل Navigation 3 الرسمي، كل شاشة بتاخد callback لكل وجهة ممكن تروحها. وشاشة رئيسية فيها ٨ وجهات معناها ٨ parameters، وده بيبان كتير. فإيه الحل؟ 🚇\n\nالكاتب Kai Zhu بيرد على سؤال من متابع، وبيبدأ بالحل اللي ناس كتير بتفكر فيه: تحوّل كل callback لـ CompositionLocal زي LocalOnChatClick، وتعمل provide ليهم عند الـ entry في NavDisplay، وتقراهم بـ current جوه الشاشة. والـ signature بتبقى نضيفة، والشاشة بتاخد قايمة المحادثات بس.\n\nبس الكاتب بيقول إن ده مش حل، ده إخفاء. الشاشة لسه بتروح ٨ أماكن، بس مش هتعرف ده من الـ signature، ولازم تقرا الـ body كله. والـ ٨ callbacks لسه موجودين في مكان الـ provide، وكل واحد بقى ليه declaration كمان. والأخطر إن لو حد نسي يعمل provide لواحد منهم، هيعرف من crash وقت التشغيل بدل compile error.\n\nوبيشبّهها بمحطة مترو فيها ٨ مخارج، فالمحطة مش معقدة لأن تصميمها وحش، المنطقة حواليها هي اللي فيها حاجات كتير. ولو قفلت المخارج وحطيت كلمة سر لكل واحد، المحطة هتبان نضيفة بس المخارج لسه موجودة ومستخبية. والخلاصة إن الشاشة اللي ليها وجهات كتير معقدة بطبيعتها، وده مش مشكلة محتاجة حل.\n\nخد بالك إن الكاتب مش ضد CompositionLocal، بالعكس هو شايفه مفيد جدًا، بس مش للـ navigation callbacks. والـ callbacks الصريحة بتخلّي الـ previews والـ tests أسهل، لأنك بتمرر lambdas فاضية أو fakes من غير ما تجهّز providers.\n\nراجع أكبر شاشة عندك في المشروع: لو فيها callbacks مستخبية في CompositionLocals أو في object كبير بيتباصى، جرّب ترجّعهم parameters صريحة. هتلاقي الـ preview بقى أسهل تكتبه، وأي وجهة ناقصة بقت تظهر للـ compiler.\n\nإنت بتسيب الـ navigation callbacks كـ parameters صريحة، ولا جمعتهم في حاجة واحدة؟\n\nزكاة العلم نشره.\n\n#Android #Compose #JetpackCompose #Navigation3 #mo3talogy"
+  },
+  {
+    "title": "قواعد keep أضيق في الـ libraries: إزاي تسيب R8 يحسّن كود التطبيقات اللي بتستخدمك",
+    "date": "2026-11-29T16:38:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "R8",
+      "Libraries",
+      "Performance"
+    ],
+    "content": "لو عندك SDK أو library، فيه احتمال إنك من غير ما تقصد بتمنع كل تطبيق بيستخدمك إنه يتعمله optimization كويس. والسبب ممكن يبقى سطر واحد في الـ consumer keep rules بيحفظ package كامل 📦\n\nالكاتبة Breana Tate من Google بتشرح إن الـ consumer keep rules بتتحط جوه الـ library، وبتأثر على R8 وقت ما يعمل optimization للتطبيق كله. و Google Play أعلنت حدود جديدة لـ DEX code optimization، والأرقام اللي المطوّر بيشوفها في Play Console بتجمع تأثير قواعده هو وقواعد كل الـ libraries اللي بيستخدمها.\n\nوالمثال المشهور قاعدة بتحفظ كل الـ classes في com . google . android . gms بكل محتواها. لو التطبيق بيستخدم library تانية من GMS وكاتب قواعد ضيقة، القاعدة الواسعة دي بتلغي مجهوده، والتطبيق بيكبر من غير داعي، والـ startup والـ ANRs بيتأثروا.\n\nوالحلول اللي بتقترحها: استخدم codegen بدل reflection لما ينفع، زي ما Hilt بيعمل. ولو لازم reflection، احفظ الـ entry points بس، و R8 هيتتبع الباقي. وفي الـ ad mediation استخدم conditional keep rules بحيث ما تتحفظش غير لو الـ adapter موجود، أو استخدم Jetpack Keep annotations اللي لسه alpha عشان تولّد القواعد من الكود. وحط القواعد في الـ consumer rules مش في الـ documentation، واختبر بـ sample app فيه R8 شغال، وشغّل R8 Configuration Analyzer وأمر analyze في Android CLI عشان تقارن بين الإصدارات.\n\nخد بالك من keepnames اللي بتتحط عشان الـ stack traces تبقى مقروءة، لأنها بتمنع الـ renaming في التطبيق. وإنت مش محتاجها، لأن Crashlytics و Play Console و Logcat بيعملوا deobfuscate، ولو رفعت الـ mapping file على SDK Console هتشوف الـ stack traces مقروءة هناك.\n\nآخر مرة راجعت فيها الـ consumer keep rules في library بتصونها أو بتستخدمها كانت إمتى؟\n\nزكاة العلم نشره.\n\n#Android #R8 #Performance #AndroidDev #mo3talogy",
+    "summary_ar": "لو عندك SDK أو library، فيه احتمال إنك من غير ما تقصد بتمنع كل تطبيق بيستخدمك إنه يتعمله optimization كويس. والسبب ممكن يبقى سطر واحد في الـ consumer keep rules بيحفظ package كامل 📦\n\nالكاتبة Breana Tate من Google بتشرح إن الـ consumer keep rules بتتحط جوه الـ library، وبتأثر على R8 وقت ما يعمل optimization للتطبيق كله. و Google Play أعلنت حدود جديدة لـ DEX code optimization، والأرقام اللي المطوّر بيشوفها في Play Console بتجمع تأثير قواعده هو وقواعد كل الـ libraries اللي بيستخدمها.\n\nوالمثال المشهور قاعدة بتحفظ كل الـ classes في com . google . android . gms بكل محتواها. لو التطبيق بيستخدم library تانية من GMS وكاتب قواعد ضيقة، القاعدة الواسعة دي بتلغي مجهوده، والتطبيق بيكبر من غير داعي، والـ startup والـ ANRs بيتأثروا.\n\nخد بالك من keepnames اللي بتتحط عشان الـ stack traces تبقى مقروءة، لأنها بتمنع الـ renaming في التطبيق. وإنت مش محتاجها، لأن Crashlytics و Play Console و Logcat بيعملوا deobfuscate، ولو رفعت الـ mapping file على SDK Console هتشوف الـ stack traces مقروءة هناك.\n\nآخر مرة راجعت فيها الـ consumer keep rules في library بتصونها أو بتستخدمها كانت إمتى؟",
+    "summary_en": "Breana Tate explains how library authors can ship narrow consumer keep rules so apps meet Google Play's new DEX optimization thresholds. Package-wide rules such as -keep public class com . google . android . gms . ** { *; } override apps' narrower rules and keep unused code. Prefer codegen over reflection, keep only reflection entry points, use conditional rules or Jetpack Keep annotations for mediation adapters, ship rules inside the AAR rather than in docs, and test with a sample app, the R8 Configuration Analyzer and Android CLI analyze. Avoid keepnames for readable stack traces; upload mapping files to SDK Console instead.",
+    "url": "https://developer.android.com/blog/posts/ship-smarter-keep-rules-unblock-dex-optimization",
+    "image": "assets/images/articles/kw538-aw754-ship-smarter-keep-rules-how-library-providers-can-unblock-app-level-dex-optimization.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-ship-smarter-keep-rules-how-library-providers-can-unblock-app-level-dex-optimization.svg"
+    ],
+    "explainers": [
+      {
+        "term": "R8",
+        "explanation": "الأداة اللي بتصغّر كود تطبيق Android وتعمله optimization و obfuscation وقت الـ build."
+      },
+      {
+        "term": "consumer keep rules",
+        "explanation": "قواعد جوه الـ library بتتطبق على التطبيق اللي بيستخدمها وقت الـ optimization."
+      },
+      {
+        "term": "reflection",
+        "explanation": "الوصول لـ classes و methods وقت التشغيل بالاسم، و R8 مش بيقدر يشوفه."
+      },
+      {
+        "term": "codegen",
+        "explanation": "توليد الكود وقت الـ build بدل reflection، فـ R8 يشوف كل الاستخدامات."
+      },
+      {
+        "term": "conditional keep rule",
+        "explanation": "قاعدة بتحفظ كود بشرط إن class معيّن موجود في التطبيق."
+      },
+      {
+        "term": "mapping file",
+        "explanation": "ملف بيربط الأسماء المختصرة بعد الـ obfuscation بالأسماء الأصلية."
+      }
+    ],
+    "linkedin_body": "لو عندك SDK أو library، فيه احتمال إنك من غير ما تقصد بتمنع كل تطبيق بيستخدمك إنه يتعمله optimization كويس. والسبب ممكن يبقى سطر واحد في الـ consumer keep rules بيحفظ package كامل 📦\n\nالكاتبة Breana Tate من Google بتشرح إن الـ consumer keep rules بتتحط جوه الـ library، وبتأثر على R8 وقت ما يعمل optimization للتطبيق كله. و Google Play أعلنت حدود جديدة لـ DEX code optimization، والأرقام اللي المطوّر بيشوفها في Play Console بتجمع تأثير قواعده هو وقواعد كل الـ libraries اللي بيستخدمها.\n\nوالمثال المشهور قاعدة بتحفظ كل الـ classes في com . google . android . gms بكل محتواها. لو التطبيق بيستخدم library تانية من GMS وكاتب قواعد ضيقة، القاعدة الواسعة دي بتلغي مجهوده، والتطبيق بيكبر من غير داعي، والـ startup والـ ANRs بيتأثروا.\n\nوالحلول اللي بتقترحها: استخدم codegen بدل reflection لما ينفع، زي ما Hilt بيعمل. ولو لازم reflection، احفظ الـ entry points بس، و R8 هيتتبع الباقي. وفي الـ ad mediation استخدم conditional keep rules بحيث ما تتحفظش غير لو الـ adapter موجود، أو استخدم Jetpack Keep annotations اللي لسه alpha عشان تولّد القواعد من الكود. وحط القواعد في الـ consumer rules مش في الـ documentation، واختبر بـ sample app فيه R8 شغال، وشغّل R8 Configuration Analyzer وأمر analyze في Android CLI عشان تقارن بين الإصدارات.\n\nخد بالك من keepnames اللي بتتحط عشان الـ stack traces تبقى مقروءة، لأنها بتمنع الـ renaming في التطبيق. وإنت مش محتاجها، لأن Crashlytics و Play Console و Logcat بيعملوا deobfuscate، ولو رفعت الـ mapping file على SDK Console هتشوف الـ stack traces مقروءة هناك.\n\nلو بتصون library، افتح ملف الـ consumer rules النهارده ودوّر على أي قاعدة فيها نجمتين بعد اسم package. وعن كل واحدة اسأل: إحنا بنعمل reflection على إيه بالظبط؟ وغيّرها لقاعدة على الـ entry point بس، واختبر على sample app فيه R8.\n\nآخر مرة راجعت فيها الـ consumer keep rules في library بتصونها أو بتستخدمها كانت إمتى؟\n\nزكاة العلم نشره.\n\n#Android #R8 #Performance #AndroidDev #mo3talogy"
+  },
+  {
+    "title": "وكيل AI على الجهاز لتطبيق BikeShare: الـ ML Kit GenAI agent API مع AppFunctions",
+    "date": "2026-11-29T16:37:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "AI",
+      "ML Kit",
+      "AppFunctions"
+    ],
+    "content": "تخيّل تكتب في تطبيق دراجات «فين أقرب محطة فيها أماكن فاضية جنب Tower Bridge؟» وتاخد إجابة من بيانات حقيقية، والموديل شغال على الموبايل نفسه من غير سيرفر. ده اللي اتعمل في تطبيق BikeShare 🚲\n\nالكاتب John O'Reilly كان مضيف قبل كده AppFunctions لتطبيق BikeShare، وهي تلات دوال: listNetworks و listStations و findNearbyStations. ومع الـ ML Kit GenAI agent API الجديد، اللي بيشغّل agent على الجهاز بـ Gemini Nano، الدوال دي بقت هي الـ tools بتاعته. وإنشاء الـ agent سطور قليلة: builder فيه اسم وتعليمات و enableAppFunctions بقيمة true و setMaxTurns بـ ٨.\n\nالتعليمات معظمها عن إمتى ينادي أنهي tool، ومنها إنه ما يخترعش محطات ولا أرقام. وفي التجربة، لما الموديل خد اسم مكان بس، كان بيخمّن الإحداثيات، وحط Tower Bridge على بعد حوالي ٣٫٥ كيلو في وسط لندن. فالكاتب خلّى findNearbyStations تاخد اسم المكان، والتطبيق نفسه يدوّر عليه بـ Geocoder في منطقة الشبكة، ولو مش لاقيه يرجّع error بدل نتايج لمدينة غلط.\n\nوالـ agent بيشتغل من ViewModel بـ AgentRunner و AgentSession اللي بيحفظ تاريخ المحادثة، و runAsync بيرجّع flow من الأحداث: FunctionCall و FunctionResponse و TextMessage، والـ UI بيعرض chip لكل tool اتنادت. وقبل كل ده التطبيق بيتأكد إن Gemini Nano متاح، وزرار Ask مش بيظهر غير لو الموديل جاهز، فعلى الأجهزة اللي مش بتدعمه التطبيق بيفضل زي ما هو.\n\nخد بالك إن الـ API لسه 1.0.0-alpha1، والـ AppFunctions على alpha13، فتوقّع تغييرات. ونصيحة عملية من المقال: لأن الـ tools عبارة عن AppFunctions، تقدر تناديها مباشرة بـ adb وتقارن ناتجها بإجابة الـ agent، وده أسهل طريقة تتأكد بيها إنه مش بيألّف.\n\nلو هتضيف agent على الجهاز لتطبيقك، أنهي functions هتديهاله الأول؟\n\nزكاة العلم نشره.\n\n#Android #AI #GeminiNano #AppFunctions #mo3talogy",
+    "summary_ar": "تخيّل تكتب في تطبيق دراجات «فين أقرب محطة فيها أماكن فاضية جنب Tower Bridge؟» وتاخد إجابة من بيانات حقيقية، والموديل شغال على الموبايل نفسه من غير سيرفر. ده اللي اتعمل في تطبيق BikeShare 🚲\n\nالكاتب John O'Reilly كان مضيف قبل كده AppFunctions لتطبيق BikeShare، وهي تلات دوال: listNetworks و listStations و findNearbyStations. ومع الـ ML Kit GenAI agent API الجديد، اللي بيشغّل agent على الجهاز بـ Gemini Nano، الدوال دي بقت هي الـ tools بتاعته. وإنشاء الـ agent سطور قليلة: builder فيه اسم وتعليمات و enableAppFunctions بقيمة true و setMaxTurns بـ ٨.\n\nالتعليمات معظمها عن إمتى ينادي أنهي tool، ومنها إنه ما يخترعش محطات ولا أرقام. وفي التجربة، لما الموديل خد اسم مكان بس، كان بيخمّن الإحداثيات، وحط Tower Bridge على بعد حوالي ٣٫٥ كيلو في وسط لندن. فالكاتب خلّى findNearbyStations تاخد اسم المكان، والتطبيق نفسه يدوّر عليه بـ Geocoder في منطقة الشبكة، ولو مش لاقيه يرجّع error بدل نتايج لمدينة غلط.\n\nخد بالك إن الـ API لسه 1.0.0-alpha1، والـ AppFunctions على alpha13، فتوقّع تغييرات. ونصيحة عملية من المقال: لأن الـ tools عبارة عن AppFunctions، تقدر تناديها مباشرة بـ adb وتقارن ناتجها بإجابة الـ agent، وده أسهل طريقة تتأكد بيها إنه مش بيألّف.\n\nلو هتضيف agent على الجهاز لتطبيقك، أنهي functions هتديهاله الأول؟",
+    "summary_en": "John O'Reilly adds an Ask BikeShare chat to his Android sample with the new ML Kit GenAI agent API, which runs an on-device agent on Gemini Nano and uses the app's AppFunctions (listNetworks, listStations, findNearbyStations) as tools through enableAppFunctions(true). Because Nano guessed coordinates and put Tower Bridge about 3.5 km away, findNearbyStations takes a place name and geocodes it within the network area. An AgentRunner and AgentSession stream FunctionCall, FunctionResponse and TextMessage events to the UI, the Ask button appears only when Nano is available, and the same tools can be checked directly with adb.",
+    "url": "https://johnoreilly.dev/posts/bikeshare-mlkit-agent/",
+    "image": "assets/images/articles/kw538-aw754-an-on-device-agent-for-bikeshare-using-the-ml-kit-genai-agent-api-and-appfunctions.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-an-on-device-agent-for-bikeshare-using-the-ml-kit-genai-agent-api-and-appfunctions.svg"
+    ],
+    "explainers": [
+      {
+        "term": "Gemini Nano",
+        "explanation": "موديل Google الصغير اللي بيشتغل على الموبايل نفسه من غير إنترنت."
+      },
+      {
+        "term": "AppFunctions",
+        "explanation": "طريقة في Android بيعرض بيها التطبيق دوال يقدر الـ AI agent يناديها."
+      },
+      {
+        "term": "ML Kit GenAI agent API",
+        "explanation": "واجهة API جديدة من ML Kit لتشغيل agent على الجهاز بيستخدم دوال التطبيق كـ tools."
+      },
+      {
+        "term": "Geocoder",
+        "explanation": "خدمة في Android بتحوّل اسم مكان لإحداثيات."
+      },
+      {
+        "term": "AgentSession",
+        "explanation": "جلسة بتحفظ تاريخ المحادثة مع الـ agent بين الرسايل."
+      },
+      {
+        "term": "adb",
+        "explanation": "أداة سطر الأوامر للتعامل مع جهاز Android من الكمبيوتر."
+      }
+    ],
+    "linkedin_body": "تخيّل تكتب في تطبيق دراجات «فين أقرب محطة فيها أماكن فاضية جنب Tower Bridge؟» وتاخد إجابة من بيانات حقيقية، والموديل شغال على الموبايل نفسه من غير سيرفر. ده اللي اتعمل في تطبيق BikeShare 🚲\n\nالكاتب John O'Reilly كان مضيف قبل كده AppFunctions لتطبيق BikeShare، وهي تلات دوال: listNetworks و listStations و findNearbyStations. ومع الـ ML Kit GenAI agent API الجديد، اللي بيشغّل agent على الجهاز بـ Gemini Nano، الدوال دي بقت هي الـ tools بتاعته. وإنشاء الـ agent سطور قليلة: builder فيه اسم وتعليمات و enableAppFunctions بقيمة true و setMaxTurns بـ ٨.\n\nالتعليمات معظمها عن إمتى ينادي أنهي tool، ومنها إنه ما يخترعش محطات ولا أرقام. وفي التجربة، لما الموديل خد اسم مكان بس، كان بيخمّن الإحداثيات، وحط Tower Bridge على بعد حوالي ٣٫٥ كيلو في وسط لندن. فالكاتب خلّى findNearbyStations تاخد اسم المكان، والتطبيق نفسه يدوّر عليه بـ Geocoder في منطقة الشبكة، ولو مش لاقيه يرجّع error بدل نتايج لمدينة غلط.\n\nوالـ agent بيشتغل من ViewModel بـ AgentRunner و AgentSession اللي بيحفظ تاريخ المحادثة، و runAsync بيرجّع flow من الأحداث: FunctionCall و FunctionResponse و TextMessage، والـ UI بيعرض chip لكل tool اتنادت. وقبل كل ده التطبيق بيتأكد إن Gemini Nano متاح، وزرار Ask مش بيظهر غير لو الموديل جاهز، فعلى الأجهزة اللي مش بتدعمه التطبيق بيفضل زي ما هو.\n\nخد بالك إن الـ API لسه 1.0.0-alpha1، والـ AppFunctions على alpha13، فتوقّع تغييرات. ونصيحة عملية من المقال: لأن الـ tools عبارة عن AppFunctions، تقدر تناديها مباشرة بـ adb وتقارن ناتجها بإجابة الـ agent، وده أسهل طريقة تتأكد بيها إنه مش بيألّف.\n\nلو تطبيقك فيه AppFunctions أو بتفكر تضيفها، اكتب لكل function أمر adb بيناديها ببيانات حقيقية، واحفظ الناتج. ولما تضيف agent بعد كده، هيبقى عندك مرجع تقارن بيه إجاباته، وتعرف بسرعة إمتى بيخمّن بدل ما ينادي الـ tool.\n\nلو هتضيف agent على الجهاز لتطبيقك، أنهي functions هتديهاله الأول؟\n\nزكاة العلم نشره.\n\n#Android #AI #GeminiNano #AppFunctions #mo3talogy"
+  },
+  {
+    "title": "تحريك الزوايا في Compose من غير اللفة الطويلة: دالة animateDegreeAsState",
+    "date": "2026-11-29T16:36:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Compose",
+      "Animation"
+    ],
+    "content": "عندك dial أو عقرب بيلف، والمستخدم بيحرّكه من ٣٥٠ درجة لـ ١٠ درجات. المسافة الحقيقية ٢٠ درجة بس، لكن animateFloatAsState بيلف ٣٤٠ درجة في الاتجاه التاني، والنتيجة لفة سريعة مزعجة 🌀\n\nالكاتب sinasamaki بيبني دالة animateDegreeAsState بنفس signature بتاعة animateFloatAsState، عشان تبدّلها مكانها على طول. والفكرة إنه بيحتفظ بـ state اسمها totalRotation فيها الزاوية الخام من غير حدود، ومع كل target جديد بيضيف عليها أقصر فرق بيوصّل لنفس الزاوية في الشكل.\n\nالفرق ده بيتحسب بدالة degreeDelta، اللي بتقيس المسافة لو لفّيت مع عقارب الساعة بـ mod ٣٦٠، ولو طلعت أكتر من ١٨٠ يبقى اللف في الاتجاه التاني أقصر فبتطرح ٣٦٠. يعني من ٣٤٠ لـ ٢٠ الفرق موجب ٤٠، فالـ totalRotation بتبقى ٣٨٠، ودي شكلها هو نفس ٢٠ بالظبط بس أقرب لـ ٣٤٠. ومن ٢٠ لـ ٣٤٠ الفرق سالب ٤٠.\n\nوفي الآخر بيرجّع القيمة بعد mod ٣٦٠ جوه derivedStateOf، فاللي بيستخدم الدالة عمره ما يشوف الأرقام الغريبة اللي في totalRotation، وحتى الـ finishedListener بيوصله القيمة بعد الـ mod. والفكرة دي مش للدوران بس، فلو بتحرّك الـ hue بين لونين، الدالة بتاخد أقصر طريق على عجلة الألوان، ومش بتعدّي على ألوان كتير مالهاش علاقة.\n\nخد بالك إن totalRotation ممكن تكبر مع الوقت لو المستخدم لف كتير في نفس الاتجاه، وده مش مشكلة في الاستخدام العادي لأن الناتج بيتعمل له mod. ولو الـ dial عندك ليه حدود، زي صوت من صفر لـ ٢٧٠ درجة بس، يبقى مش محتاج الدالة دي أصلًا، لأن مفيش عبور لخط الصفر.\n\nعندك في تطبيقك animation لزاوية أو لون بيلف اللفة الطويلة وإنت مش واخد بالك؟\n\nزكاة العلم نشره.\n\n#Android #Compose #JetpackCompose #Animation #mo3talogy",
+    "summary_ar": "عندك dial أو عقرب بيلف، والمستخدم بيحرّكه من ٣٥٠ درجة لـ ١٠ درجات. المسافة الحقيقية ٢٠ درجة بس، لكن animateFloatAsState بيلف ٣٤٠ درجة في الاتجاه التاني، والنتيجة لفة سريعة مزعجة 🌀\n\nالكاتب sinasamaki بيبني دالة animateDegreeAsState بنفس signature بتاعة animateFloatAsState، عشان تبدّلها مكانها على طول. والفكرة إنه بيحتفظ بـ state اسمها totalRotation فيها الزاوية الخام من غير حدود، ومع كل target جديد بيضيف عليها أقصر فرق بيوصّل لنفس الزاوية في الشكل.\n\nالفرق ده بيتحسب بدالة degreeDelta، اللي بتقيس المسافة لو لفّيت مع عقارب الساعة بـ mod ٣٦٠، ولو طلعت أكتر من ١٨٠ يبقى اللف في الاتجاه التاني أقصر فبتطرح ٣٦٠. يعني من ٣٤٠ لـ ٢٠ الفرق موجب ٤٠، فالـ totalRotation بتبقى ٣٨٠، ودي شكلها هو نفس ٢٠ بالظبط بس أقرب لـ ٣٤٠. ومن ٢٠ لـ ٣٤٠ الفرق سالب ٤٠.\n\nخد بالك إن totalRotation ممكن تكبر مع الوقت لو المستخدم لف كتير في نفس الاتجاه، وده مش مشكلة في الاستخدام العادي لأن الناتج بيتعمل له mod. ولو الـ dial عندك ليه حدود، زي صوت من صفر لـ ٢٧٠ درجة بس، يبقى مش محتاج الدالة دي أصلًا، لأن مفيش عبور لخط الصفر.\n\nعندك في تطبيقك animation لزاوية أو لون بيلف اللفة الطويلة وإنت مش واخد بالك؟",
+    "summary_en": "animateFloatAsState animates from 350° to 10° the long way round because it does not know the values are angles. Sinasamaki builds animateDegreeAsState with the same signature: it keeps an unbounded totalRotation and adds the shortest delta to each new target (degreeDelta takes the clockwise distance mod 360 and subtracts 360 when it exceeds 180), animates that value, and exposes the result mod 360 through derivedStateOf. The same trick gives the shortest path between hues when animating colours.",
+    "url": "https://www.sinasamaki.com/animate-degree-as-state-in-jetpack-compose/",
+    "image": "assets/images/articles/kw538-aw754-animating-angles-in-jetpack-compose-with-animatedegreeasstate.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-animating-angles-in-jetpack-compose-with-animatedegreeasstate.svg"
+    ],
+    "explainers": [
+      {
+        "term": "animateFloatAsState",
+        "explanation": "دالة في Compose بتحرّك رقم float من قيمته الحالية لقيمة جديدة."
+      },
+      {
+        "term": "derivedStateOf",
+        "explanation": "قيمة state محسوبة من states تانية وبتتغير بس لما النتيجة تتغير."
+      },
+      {
+        "term": "mod",
+        "explanation": "باقي القسمة، وبيرجّع الزاوية لمدى من صفر لـ ٣٦٠."
+      },
+      {
+        "term": "hue",
+        "explanation": "درجة اللون على عجلة الألوان، وبتتقاس بالدرجات من صفر لـ ٣٦٠."
+      },
+      {
+        "term": "finishedListener",
+        "explanation": "دالة callback بتتنادي لما الحركة توصل لهدفها."
+      },
+      {
+        "term": "signature",
+        "explanation": "تعريف الدالة: اسمها والـ parameters ونوع اللي بترجّعه."
+      }
+    ],
+    "linkedin_body": "عندك dial أو عقرب بيلف، والمستخدم بيحرّكه من ٣٥٠ درجة لـ ١٠ درجات. المسافة الحقيقية ٢٠ درجة بس، لكن animateFloatAsState بيلف ٣٤٠ درجة في الاتجاه التاني، والنتيجة لفة سريعة مزعجة 🌀\n\nالكاتب sinasamaki بيبني دالة animateDegreeAsState بنفس signature بتاعة animateFloatAsState، عشان تبدّلها مكانها على طول. والفكرة إنه بيحتفظ بـ state اسمها totalRotation فيها الزاوية الخام من غير حدود، ومع كل target جديد بيضيف عليها أقصر فرق بيوصّل لنفس الزاوية في الشكل.\n\nالفرق ده بيتحسب بدالة degreeDelta، اللي بتقيس المسافة لو لفّيت مع عقارب الساعة بـ mod ٣٦٠، ولو طلعت أكتر من ١٨٠ يبقى اللف في الاتجاه التاني أقصر فبتطرح ٣٦٠. يعني من ٣٤٠ لـ ٢٠ الفرق موجب ٤٠، فالـ totalRotation بتبقى ٣٨٠، ودي شكلها هو نفس ٢٠ بالظبط بس أقرب لـ ٣٤٠. ومن ٢٠ لـ ٣٤٠ الفرق سالب ٤٠.\n\nوفي الآخر بيرجّع القيمة بعد mod ٣٦٠ جوه derivedStateOf، فاللي بيستخدم الدالة عمره ما يشوف الأرقام الغريبة اللي في totalRotation، وحتى الـ finishedListener بيوصله القيمة بعد الـ mod. والفكرة دي مش للدوران بس، فلو بتحرّك الـ hue بين لونين، الدالة بتاخد أقصر طريق على عجلة الألوان، ومش بتعدّي على ألوان كتير مالهاش علاقة.\n\nخد بالك إن totalRotation ممكن تكبر مع الوقت لو المستخدم لف كتير في نفس الاتجاه، وده مش مشكلة في الاستخدام العادي لأن الناتج بيتعمل له mod. ولو الـ dial عندك ليه حدود، زي صوت من صفر لـ ٢٧٠ درجة بس، يبقى مش محتاج الدالة دي أصلًا، لأن مفيش عبور لخط الصفر.\n\nدوّر في مشروعك على أي animateFloatAsState بيحرّك rotation أو hue، وجرّب تعدّي بيه على خط الصفر في الـ preview. لو شفت اللفة الطويلة، بدّله بـ animateDegreeAsState، ولأن الـ signature واحد فالتغيير سطر واحد.\n\nعندك في تطبيقك animation لزاوية أو لون بيلف اللفة الطويلة وإنت مش واخد بالك؟\n\nزكاة العلم نشره.\n\n#Android #Compose #JetpackCompose #Animation #mo3talogy"
+  },
+  {
+    "title": "تحويل تطبيق Compose Multiplatform لموقع حقيقي: ٣٧ commit عشان يتصرف زي website",
+    "date": "2026-11-29T16:35:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Compose Multiplatform",
+      "Wasm",
+      "Web"
+    ],
+    "content": "تشغيل تطبيق Compose Multiplatform في المتصفح خد commit واحد، لكن إنه يتصرف كموقع حقيقي خد ٣٧ commit وحوالي ٢٣٠٠ سطر كود للمتصفح بس. والمقال ده بيحكي إيه اللي اتكسر في السكة 🌐\n\nالكاتب Vladislav Kochetov بيبني Braindance، تطبيق مفتوح المصدر لاقتراح ألعاب، والنسخة الويب معمولة بـ Compose Multiplatform اللي بيحوّل نفس الـ UI لـ WebAssembly ويرسمه على canvas. وأول build كان ٩١ سطر بس، لأن الشاشات والـ ViewModels والـ navigation مشتركين مع Android و iOS.\n\nأول مشكلة كانت الـ caching. على Play Store الـ APK بيتغير مرة واحدة، لكن المتصفح ممكن يخلط صفحة قديمة مع ملفات Wasm جديدة. وملفات الـ strings في Compose بتتقري بـ offsets جوه الـ Wasm، فلو اتخلطوا النص بيطلع مكسّر. والحل كان أسماء bundles فيها content hash مع cache من نوع immutable، و fingerprint لملفات composeResources بيتحسب بـ Gradle ValueSource. والنتيجة إن الزيارة التانية بتنزّل صفحة HTML حجمها ٤٫٦ كيلوبايت بس.\n\nوبعدها الـ navigation: عناوين حقيقية بدل hash routes، و Back و Forward شغالين، والـ reload بيرجّعك لنفس المكان، وكل ده في HistoryMirror مكتوب بـ Kotlin مشترك وعليه unit tests. وفي الـ startup اكتشف إن stringResource بيبدأ فاضي، والقراية بتعدّي على Cache Storage بيتمسح كل مرة، فبدّل الـ resource reader بـ LocalResourceReader بيقرا كل ملف مرة واحدة. وصغّر الخطوط من حوالي ٢١٢ لـ ٣٧ كيلوبايت مضغوط بإنه ساب الحروف اللاتينية بس. وكمان Ktor على الويب بيرمي Error مش Exception لما الـ fetch يفشل، فالـ offline كان بيفضل loading للأبد لحد ما عالجها.\n\nخد بالك إن الكاتب صريح في حاجات، فأول زيارة على 4G بطيء بتاخد حوالي ٢٨ ثانية، معظمها تحميل الـ Wasm، وده تمن الرسم بـ Skia. ولسه ما اختبرش الـ accessibility بـ screen reader. وتصغير الخطوط معناه إن حروف زي البولندي أو الياباني هتظهر بخط بديل، فقرر بناءً على نوع المستخدمين عندك.\n\nإنت شايف Compose Multiplatform جاهز للويب في مشروعك، ولا لسه بتفضّل frontend منفصل؟\n\nزكاة العلم نشره.\n\n#Kotlin #ComposeMultiplatform #KMP #Wasm #mo3talogy",
+    "summary_ar": "تشغيل تطبيق Compose Multiplatform في المتصفح خد commit واحد، لكن إنه يتصرف كموقع حقيقي خد ٣٧ commit وحوالي ٢٣٠٠ سطر كود للمتصفح بس. والمقال ده بيحكي إيه اللي اتكسر في السكة 🌐\n\nالكاتب Vladislav Kochetov بيبني Braindance، تطبيق مفتوح المصدر لاقتراح ألعاب، والنسخة الويب معمولة بـ Compose Multiplatform اللي بيحوّل نفس الـ UI لـ WebAssembly ويرسمه على canvas. وأول build كان ٩١ سطر بس، لأن الشاشات والـ ViewModels والـ navigation مشتركين مع Android و iOS.\n\nأول مشكلة كانت الـ caching. على Play Store الـ APK بيتغير مرة واحدة، لكن المتصفح ممكن يخلط صفحة قديمة مع ملفات Wasm جديدة. وملفات الـ strings في Compose بتتقري بـ offsets جوه الـ Wasm، فلو اتخلطوا النص بيطلع مكسّر. والحل كان أسماء bundles فيها content hash مع cache من نوع immutable، و fingerprint لملفات composeResources بيتحسب بـ Gradle ValueSource. والنتيجة إن الزيارة التانية بتنزّل صفحة HTML حجمها ٤٫٦ كيلوبايت بس.\n\nخد بالك إن الكاتب صريح في حاجات، فأول زيارة على 4G بطيء بتاخد حوالي ٢٨ ثانية، معظمها تحميل الـ Wasm، وده تمن الرسم بـ Skia. ولسه ما اختبرش الـ accessibility بـ screen reader. وتصغير الخطوط معناه إن حروف زي البولندي أو الياباني هتظهر بخط بديل، فقرر بناءً على نوع المستخدمين عندك.\n\nإنت شايف Compose Multiplatform جاهز للويب في مشروعك، ولا لسه بتفضّل frontend منفصل؟",
+    "summary_en": "Vladislav Kochetov turned Braindance, a Compose Multiplatform app, into a website: running in the browser took one commit, behaving like a site took 37 commits and about 2,300 lines of browser-only code. He covers content-hashed bundles and fingerprinted Compose resources (a repeat visit fetches only a 4.6 KB HTML page), real URLs and Back and Forward through a tested HistoryMirror, a custom LocalResourceReader so text appears on the first frame, font subsetting from about 212 KB to 37 KB, Ktor's browser engine throwing Error instead of Exception when offline, and the honest cost: about 28 seconds on slow 4G, mostly the Wasm download.",
+    "url": "https://vladleesi.dev/posts/2026-11-19-teaching-a-compose-multiplatform-app-to-be-a-website.html",
+    "image": "assets/images/articles/kw538-aw754-teaching-a-compose-multiplatform-app-to-be-a-website.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-teaching-a-compose-multiplatform-app-to-be-a-website.svg"
+    ],
+    "explainers": [
+      {
+        "term": "WebAssembly",
+        "explanation": "صيغة كود سريعة بتشتغل في المتصفح، و Kotlin بيترجم لها في نسخة الويب."
+      },
+      {
+        "term": "content hash",
+        "explanation": "بصمة من محتوى الملف بتتحط في اسمه، فأي تغيير يطلع اسم جديد."
+      },
+      {
+        "term": "Cache-Control",
+        "explanation": "عنوان header بيقول للمتصفح يحتفظ بالملف قد إيه وإمتى يسأل عليه تاني."
+      },
+      {
+        "term": "sessionStorage",
+        "explanation": "مكان تخزين في المتصفح بيفضل طول ما التاب مفتوحة."
+      },
+      {
+        "term": "LocalResourceReader",
+        "explanation": "نقطة في Compose بتسمح لك تبدّل طريقة قراية ملفات الـ resources."
+      },
+      {
+        "term": "font subsetting",
+        "explanation": "تصغير ملف الخط بإنك تسيب الحروف اللي بتستخدمها بس."
+      }
+    ],
+    "linkedin_body": "تشغيل تطبيق Compose Multiplatform في المتصفح خد commit واحد، لكن إنه يتصرف كموقع حقيقي خد ٣٧ commit وحوالي ٢٣٠٠ سطر كود للمتصفح بس. والمقال ده بيحكي إيه اللي اتكسر في السكة 🌐\n\nالكاتب Vladislav Kochetov بيبني Braindance، تطبيق مفتوح المصدر لاقتراح ألعاب، والنسخة الويب معمولة بـ Compose Multiplatform اللي بيحوّل نفس الـ UI لـ WebAssembly ويرسمه على canvas. وأول build كان ٩١ سطر بس، لأن الشاشات والـ ViewModels والـ navigation مشتركين مع Android و iOS.\n\nأول مشكلة كانت الـ caching. على Play Store الـ APK بيتغير مرة واحدة، لكن المتصفح ممكن يخلط صفحة قديمة مع ملفات Wasm جديدة. وملفات الـ strings في Compose بتتقري بـ offsets جوه الـ Wasm، فلو اتخلطوا النص بيطلع مكسّر. والحل كان أسماء bundles فيها content hash مع cache من نوع immutable، و fingerprint لملفات composeResources بيتحسب بـ Gradle ValueSource. والنتيجة إن الزيارة التانية بتنزّل صفحة HTML حجمها ٤٫٦ كيلوبايت بس.\n\nوبعدها الـ navigation: عناوين حقيقية بدل hash routes، و Back و Forward شغالين، والـ reload بيرجّعك لنفس المكان، وكل ده في HistoryMirror مكتوب بـ Kotlin مشترك وعليه unit tests. وفي الـ startup اكتشف إن stringResource بيبدأ فاضي، والقراية بتعدّي على Cache Storage بيتمسح كل مرة، فبدّل الـ resource reader بـ LocalResourceReader بيقرا كل ملف مرة واحدة. وصغّر الخطوط من حوالي ٢١٢ لـ ٣٧ كيلوبايت مضغوط بإنه ساب الحروف اللاتينية بس. وكمان Ktor على الويب بيرمي Error مش Exception لما الـ fetch يفشل، فالـ offline كان بيفضل loading للأبد لحد ما عالجها.\n\nخد بالك إن الكاتب صريح في حاجات، فأول زيارة على 4G بطيء بتاخد حوالي ٢٨ ثانية، معظمها تحميل الـ Wasm، وده تمن الرسم بـ Skia. ولسه ما اختبرش الـ accessibility بـ screen reader. وتصغير الخطوط معناه إن حروف زي البولندي أو الياباني هتظهر بخط بديل، فقرر بناءً على نوع المستخدمين عندك.\n\nلو بتفكر تطلّع نسخة ويب من تطبيق Compose Multiplatform، ابدأ بالحاجات اللي بتتكسر من غير ما تاخد بالك: الـ caching بين الـ deploys، والـ Back في المتصفح، والتعامل مع الـ offline. اعمل checklist بيها من أول يوم، واختبر كل بند بعد أي upgrade لـ Compose أو Coil.\n\nإنت شايف Compose Multiplatform جاهز للويب في مشروعك، ولا لسه بتفضّل frontend منفصل؟\n\nزكاة العلم نشره.\n\n#Kotlin #ComposeMultiplatform #KMP #Wasm #mo3talogy"
+  },
+  {
+    "title": "كود واحد وست تطبيقات على Play Store: الـ features كـ libraries والتطبيقات كـ shells",
+    "date": "2026-11-29T16:34:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "KMP",
+      "Architecture",
+      "Gradle"
+    ],
+    "content": "ست تطبيقات على Google Play، كل واحد ليه package name و signing key وإصدارات منفصلة، ومطوّر واحد بيصونهم من repository واحد. الكلام ده ممكن يبقى كابوس صيانة، أو يبقى عادي جدًا لو المعمارية صح 🏗️\n\nالكاتب Shiva Thapa بيعمل جولة في monorepo بـ Kotlin Multiplatform فيه تطبيقه الأساسي Tallyo، وهو صندوق أدوات لسهرات الألعاب، ومعاه خمس تطبيقات مستقلة زي Chess Clock و Tally Counter. والسبب منتجي، لأن الناس بتدوّر في المتجر على أداة بعينها، واللي عايز chess clock مش هينزّل toolbox كامل عشانها.\n\nوالقاعدة اللي كل حاجة ماشية عليها إن الـ features هي libraries، والتطبيقات shells. الـ feature module بيقدّم الشاشات وجزء من الـ navigation graph والـ DI module، وقاعدة بيانات وإعدادات خاصة بيه لو محتاج، ومايعرفش هو جوه أنهي تطبيق. والـ shell بيملك الهوية بس: الـ application ID، والأيقونة، وتجميع الـ navigation والـ DI، والإعلانات والشراء، والـ signing.\n\nوالنتيجة إن ٣ من الخمس تطبيقات بدأوا كشاشات جوه التطبيق الأساسي واتنقلوا لتطبيقات مستقلة، واتنين منهم من غير ما يتغير سطر في كود الـ feature. وبيوصي بـ shells بدل product flavors لما مجموعة الـ features تختلف، لأن الـ dependency edges بتفرض الفصل بجد. وبيفصل الـ billing والإعلانات في modules لوحدهم، وبيبني release workflow واحد بيتنادى لكل تطبيق بـ tags و secrets ليها prefix، مع convention plugins للـ modules والـ shells.\n\nخد بالك من الأجزاء اللي وجعته، وهو بيحكيها بصراحة. أول تسريب للقاعدة كلّفه أكتر من ٧٠٠٠ class، واستخرج الـ plugin بتاع الـ shell متأخر عند التطبيق السادس بدل التالت. وكمان شاشة مشتركة فيها اسم افتراضي ممكن تطلّع اسم التطبيق الأساسي جوه تطبيق تاني، فخلّي هوية التطبيق parameter إجباري. والـ tests اللي ما بتشتغلش وإنت فاكرها شغالة أسوأ من إنه مفيش tests، فاتأكد إنها بتشتغل فعلًا.\n\nلو عندك أكتر من تطبيق، بتشاركوا الكود بينهم إزاي: flavors ولا modules ولا نسخ ولصق؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #Android #Architecture #mo3talogy",
+    "summary_ar": "ست تطبيقات على Google Play، كل واحد ليه package name و signing key وإصدارات منفصلة، ومطوّر واحد بيصونهم من repository واحد. الكلام ده ممكن يبقى كابوس صيانة، أو يبقى عادي جدًا لو المعمارية صح 🏗️\n\nالكاتب Shiva Thapa بيعمل جولة في monorepo بـ Kotlin Multiplatform فيه تطبيقه الأساسي Tallyo، وهو صندوق أدوات لسهرات الألعاب، ومعاه خمس تطبيقات مستقلة زي Chess Clock و Tally Counter. والسبب منتجي، لأن الناس بتدوّر في المتجر على أداة بعينها، واللي عايز chess clock مش هينزّل toolbox كامل عشانها.\n\nوالقاعدة اللي كل حاجة ماشية عليها إن الـ features هي libraries، والتطبيقات shells. الـ feature module بيقدّم الشاشات وجزء من الـ navigation graph والـ DI module، وقاعدة بيانات وإعدادات خاصة بيه لو محتاج، ومايعرفش هو جوه أنهي تطبيق. والـ shell بيملك الهوية بس: الـ application ID، والأيقونة، وتجميع الـ navigation والـ DI، والإعلانات والشراء، والـ signing.\n\nخد بالك من الأجزاء اللي وجعته، وهو بيحكيها بصراحة. أول تسريب للقاعدة كلّفه أكتر من ٧٠٠٠ class، واستخرج الـ plugin بتاع الـ shell متأخر عند التطبيق السادس بدل التالت. وكمان شاشة مشتركة فيها اسم افتراضي ممكن تطلّع اسم التطبيق الأساسي جوه تطبيق تاني، فخلّي هوية التطبيق parameter إجباري. والـ tests اللي ما بتشتغلش وإنت فاكرها شغالة أسوأ من إنه مفيش tests، فاتأكد إنها بتشتغل فعلًا.\n\nلو عندك أكتر من تطبيق، بتشاركوا الكود بينهم إزاي: flavors ولا modules ولا نسخ ولصق؟",
+    "summary_en": "Shiva Thapa tours the Kotlin Multiplatform monorepo behind six Play Store apps: the Tallyo game-night toolbox and five standalone tools built from its features. The rule is features are libraries and apps are shells: feature modules expose screens, a navigation fragment, a DI module and their own storage without knowing the host app, while shells own the application ID, icon, assembly, monetization and signing. Three apps were promoted from flagship screens, two with no feature code changes. He prefers shells over flavors, isolates billing and ads, uses one parameterized release workflow and convention plugins, and is honest about the costs, including a leak that pulled in more than 7,000 classes.",
+    "url": "https://medium.com/@shivathapaa/one-codebase-six-apps-on-the-play-store-an-architecture-deep-dive-bdeb266a73ab",
+    "image": "assets/images/articles/kw538-aw754-one-codebase-six-apps-on-the-play-store-features-as-libraries-apps-as-shells.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-one-codebase-six-apps-on-the-play-store-features-as-libraries-apps-as-shells.svg"
+    ],
+    "explainers": [
+      {
+        "term": "monorepo",
+        "explanation": "مستودع repository واحد فيه كذا تطبيق أو مشروع بيشاركوا نفس الكود."
+      },
+      {
+        "term": "feature module",
+        "explanation": "وحدة module بتحتوي feature كاملة بشاشاتها ومنطقها، ومش مربوط بتطبيق معيّن."
+      },
+      {
+        "term": "shell app",
+        "explanation": "تطبيق رفيع بيجمّع features جاهزة ويضيف هويته زي الاسم والأيقونة."
+      },
+      {
+        "term": "product flavors",
+        "explanation": "نسخ مختلفة من نفس التطبيق في Gradle بإعدادات مختلفة."
+      },
+      {
+        "term": "convention plugin",
+        "explanation": "إضافة plugin في Gradle بيجمع إعدادات مشتركة عشان كل module ما يكررهاش."
+      },
+      {
+        "term": "application ID",
+        "explanation": "المعرّف الفريد للتطبيق على Google Play والجهاز."
+      }
+    ],
+    "linkedin_body": "ست تطبيقات على Google Play، كل واحد ليه package name و signing key وإصدارات منفصلة، ومطوّر واحد بيصونهم من repository واحد. الكلام ده ممكن يبقى كابوس صيانة، أو يبقى عادي جدًا لو المعمارية صح 🏗️\n\nالكاتب Shiva Thapa بيعمل جولة في monorepo بـ Kotlin Multiplatform فيه تطبيقه الأساسي Tallyo، وهو صندوق أدوات لسهرات الألعاب، ومعاه خمس تطبيقات مستقلة زي Chess Clock و Tally Counter. والسبب منتجي، لأن الناس بتدوّر في المتجر على أداة بعينها، واللي عايز chess clock مش هينزّل toolbox كامل عشانها.\n\nوالقاعدة اللي كل حاجة ماشية عليها إن الـ features هي libraries، والتطبيقات shells. الـ feature module بيقدّم الشاشات وجزء من الـ navigation graph والـ DI module، وقاعدة بيانات وإعدادات خاصة بيه لو محتاج، ومايعرفش هو جوه أنهي تطبيق. والـ shell بيملك الهوية بس: الـ application ID، والأيقونة، وتجميع الـ navigation والـ DI، والإعلانات والشراء، والـ signing.\n\nوالنتيجة إن ٣ من الخمس تطبيقات بدأوا كشاشات جوه التطبيق الأساسي واتنقلوا لتطبيقات مستقلة، واتنين منهم من غير ما يتغير سطر في كود الـ feature. وبيوصي بـ shells بدل product flavors لما مجموعة الـ features تختلف، لأن الـ dependency edges بتفرض الفصل بجد. وبيفصل الـ billing والإعلانات في modules لوحدهم، وبيبني release workflow واحد بيتنادى لكل تطبيق بـ tags و secrets ليها prefix، مع convention plugins للـ modules والـ shells.\n\nخد بالك من الأجزاء اللي وجعته، وهو بيحكيها بصراحة. أول تسريب للقاعدة كلّفه أكتر من ٧٠٠٠ class، واستخرج الـ plugin بتاع الـ shell متأخر عند التطبيق السادس بدل التالت. وكمان شاشة مشتركة فيها اسم افتراضي ممكن تطلّع اسم التطبيق الأساسي جوه تطبيق تاني، فخلّي هوية التطبيق parameter إجباري. والـ tests اللي ما بتشتغلش وإنت فاكرها شغالة أسوأ من إنه مفيش tests، فاتأكد إنها بتشتغل فعلًا.\n\nحتى لو عندك تطبيق واحد، جرّب القاعدة دي على feature واحدة: انقلها لـ module ما يعرفش حاجة عن الـ application ID ولا الـ theme ولا الإعلانات. لو قدرت تشغّلها في sample app صغير لوحدها يبقى الفصل نجح، ولو لأ هتعرف بالظبط فين التسريب.\n\nلو عندك أكتر من تطبيق، بتشاركوا الكود بينهم إزاي: flavors ولا modules ولا نسخ ولصق؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #Android #Architecture #mo3talogy"
+  },
+  {
+    "title": "بحث تلقائي عن الأماكن من غير ما تحرق الـ rate limit: Autocomplete في Compose Multiplatform",
+    "date": "2026-11-29T16:33:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Compose Multiplatform",
+      "Flow",
+      "Networking"
+    ],
+    "content": "كل حرف المستخدم بيكتبه في خانة البحث ممكن يبقى request للسيرفر، ولو بتستخدم خدمة geocoding مجانية أو بالـ token، كده بتحرق الـ quota في دقايق. والمقال ده بيجمع الممارسات اللي بتوفّر الطلبات دي 🗺️\n\nالكاتب Roland Mostoha عنده تطبيق خرايط للمشي اسمه HuKi، وممول من جيبه، فمحتاج كل request يبقى ليه لازمة. وبيشرح ده بمثال autocomplete بخدمة LocationIQ في Compose Multiplatform على Android و iOS.\n\nقبل الطلب، اعمل trim للنص، وما تبعتش نفس الـ query مرتين ورا بعض، وما تبحثش بأقل من ٣ حروف، واستنى حوالي ثانية بعد آخر حرف، وألغي الطلب القديم لما ييجي جديد. وجوه الطلب، ضيّق المنطقة بـ countrycodes و viewbox، وفلتر نوع المكان بـ tag، وخلّي الـ limit عشرين عشان request واحد يكفي القايمة، وفعّل الـ dedupe في السيرفر ومعاه distinctBy عندك. وبعد الرد، ما تعملش retry أوتوماتيك، واحفظ الطلبات والردود الأخيرة في الذاكرة، واحفظ الأماكن اللي المستخدم اختارها.\n\nوالتفصيلة الذكية في الـ Flow إنه بدل debounce في السلسلة، بيحط delay جوه flatMapLatest. فبيبعت Loading الأول، وبعدين يستنى، وبعدين يبحث، ولو المستخدم كتب حرف جديد فالـ flatMapLatest بيلغي الـ delay نفسه. كده عنده نفس التوفير في الطلبات، ومعاه لحظة يعرض فيها spinner. وكمان بدّل filter بفرع else بيرجّع Idle، عشان لما تمسح من bud لـ bu النتايج القديمة ما تفضلش على الشاشة.\n\nخد بالك من سياسة الـ caching عند مزوّد الخدمة، ففي الخطة المجانية بتاعة LocationIQ ينفع تحفظ بيانات الأماكن براحتك، لكن أزواج الطلب والرد ٤٨ ساعة بس. واعتبر رد ٤٠٤ معناه مفيش نتايج مش خطأ، ورد ٤٢٩ معناه إن الـ rate limit خلص. وخلّي الـ repository ورا interface، عشان تقدر تبدّل الخدمة أو تعمل fake في الـ tests.\n\nشاشة البحث عندك بتبعت كام request لما تكتب كلمة واحدة؟\n\nزكاة العلم نشره.\n\n#Kotlin #ComposeMultiplatform #KMP #Coroutines #mo3talogy",
+    "summary_ar": "كل حرف المستخدم بيكتبه في خانة البحث ممكن يبقى request للسيرفر، ولو بتستخدم خدمة geocoding مجانية أو بالـ token، كده بتحرق الـ quota في دقايق. والمقال ده بيجمع الممارسات اللي بتوفّر الطلبات دي 🗺️\n\nالكاتب Roland Mostoha عنده تطبيق خرايط للمشي اسمه HuKi، وممول من جيبه، فمحتاج كل request يبقى ليه لازمة. وبيشرح ده بمثال autocomplete بخدمة LocationIQ في Compose Multiplatform على Android و iOS.\n\nقبل الطلب، اعمل trim للنص، وما تبعتش نفس الـ query مرتين ورا بعض، وما تبحثش بأقل من ٣ حروف، واستنى حوالي ثانية بعد آخر حرف، وألغي الطلب القديم لما ييجي جديد. وجوه الطلب، ضيّق المنطقة بـ countrycodes و viewbox، وفلتر نوع المكان بـ tag، وخلّي الـ limit عشرين عشان request واحد يكفي القايمة، وفعّل الـ dedupe في السيرفر ومعاه distinctBy عندك. وبعد الرد، ما تعملش retry أوتوماتيك، واحفظ الطلبات والردود الأخيرة في الذاكرة، واحفظ الأماكن اللي المستخدم اختارها.\n\nخد بالك من سياسة الـ caching عند مزوّد الخدمة، ففي الخطة المجانية بتاعة LocationIQ ينفع تحفظ بيانات الأماكن براحتك، لكن أزواج الطلب والرد ٤٨ ساعة بس. واعتبر رد ٤٠٤ معناه مفيش نتايج مش خطأ، ورد ٤٢٩ معناه إن الـ rate limit خلص. وخلّي الـ repository ورا interface، عشان تقدر تبدّل الخدمة أو تعمل fake في الـ tests.\n\nشاشة البحث عندك بتبعت كام request لما تكتب كلمة واحدة؟",
+    "summary_en": "Roland Mostoha lists token-saving practices for place autocomplete, shown with LocationIQ in Compose Multiplatform for his hiking app HuKi. Before the request: trim, skip repeated queries, require 3+ characters, wait about a second and cancel in-flight requests. In the request: restrict the area (countrycodes, viewbox, bounded), filter by tag, use limit=20 and dedupe. After it: no automatic retry, and cache responses and picked places within the provider's policy. In the Flow he replaces debounce with emit(Loading) then delay inside flatMapLatest, and filter with an explicit Idle branch, behind a GeocodingRepository interface.",
+    "url": "https://medium.com/@RolandMostoha/how-to-avoid-burning-your-rate-limit-autocomplete-in-compose-multiplatform-4e57e28b7c32",
+    "image": "assets/images/articles/kw538-aw754-how-to-avoid-burning-your-rate-limit-autocomplete-in-compose-multiplatform.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-how-to-avoid-burning-your-rate-limit-autocomplete-in-compose-multiplatform.svg"
+    ],
+    "explainers": [
+      {
+        "term": "rate limit",
+        "explanation": "حد لعدد الطلبات المسموح بيها في الثانية أو الدقيقة أو اليوم."
+      },
+      {
+        "term": "geocoding",
+        "explanation": "تحويل اسم مكان أو عنوان لإحداثيات على الخريطة."
+      },
+      {
+        "term": "debounce",
+        "explanation": "استنى لحد ما المستخدم يبطّل كتابة شوية قبل ما تبعت الطلب."
+      },
+      {
+        "term": "flatMapLatest",
+        "explanation": "عامل في Flow بيلغي الشغل القديم أول ما توصل قيمة جديدة."
+      },
+      {
+        "term": "dedupe",
+        "explanation": "شيل النتايج المكررة قبل ما توصل للمستخدم."
+      },
+      {
+        "term": "cache",
+        "explanation": "حفظ نتيجة طلب عشان لو اتطلب تاني ما تبعتهوش للسيرفر."
+      }
+    ],
+    "linkedin_body": "كل حرف المستخدم بيكتبه في خانة البحث ممكن يبقى request للسيرفر، ولو بتستخدم خدمة geocoding مجانية أو بالـ token، كده بتحرق الـ quota في دقايق. والمقال ده بيجمع الممارسات اللي بتوفّر الطلبات دي 🗺️\n\nالكاتب Roland Mostoha عنده تطبيق خرايط للمشي اسمه HuKi، وممول من جيبه، فمحتاج كل request يبقى ليه لازمة. وبيشرح ده بمثال autocomplete بخدمة LocationIQ في Compose Multiplatform على Android و iOS.\n\nقبل الطلب، اعمل trim للنص، وما تبعتش نفس الـ query مرتين ورا بعض، وما تبحثش بأقل من ٣ حروف، واستنى حوالي ثانية بعد آخر حرف، وألغي الطلب القديم لما ييجي جديد. وجوه الطلب، ضيّق المنطقة بـ countrycodes و viewbox، وفلتر نوع المكان بـ tag، وخلّي الـ limit عشرين عشان request واحد يكفي القايمة، وفعّل الـ dedupe في السيرفر ومعاه distinctBy عندك. وبعد الرد، ما تعملش retry أوتوماتيك، واحفظ الطلبات والردود الأخيرة في الذاكرة، واحفظ الأماكن اللي المستخدم اختارها.\n\nوالتفصيلة الذكية في الـ Flow إنه بدل debounce في السلسلة، بيحط delay جوه flatMapLatest. فبيبعت Loading الأول، وبعدين يستنى، وبعدين يبحث، ولو المستخدم كتب حرف جديد فالـ flatMapLatest بيلغي الـ delay نفسه. كده عنده نفس التوفير في الطلبات، ومعاه لحظة يعرض فيها spinner. وكمان بدّل filter بفرع else بيرجّع Idle، عشان لما تمسح من bud لـ bu النتايج القديمة ما تفضلش على الشاشة.\n\nخد بالك من سياسة الـ caching عند مزوّد الخدمة، ففي الخطة المجانية بتاعة LocationIQ ينفع تحفظ بيانات الأماكن براحتك، لكن أزواج الطلب والرد ٤٨ ساعة بس. واعتبر رد ٤٠٤ معناه مفيش نتايج مش خطأ، ورد ٤٢٩ معناه إن الـ rate limit خلص. وخلّي الـ repository ورا interface، عشان تقدر تبدّل الخدمة أو تعمل fake في الـ tests.\n\nافتح أي شاشة بحث في تطبيقك، وشغّل الـ network inspector، واكتب اسم مدينة طويل بسرعة. وعدّ الطلبات اللي اتبعتت، ولو أكتر من واحد أو اتنين، طبّق الـ delay جوه flatMapLatest والحد الأدنى للحروف، وقيس تاني.\n\nشاشة البحث عندك بتبعت كام request لما تكتب كلمة واحدة؟\n\nزكاة العلم نشره.\n\n#Kotlin #ComposeMultiplatform #KMP #Coroutines #mo3talogy"
+  },
+  {
+    "title": "مكتبة Mallet UI: نظام تصميم ملموس لـ Android Views من غير Compose ولا Material",
+    "date": "2026-11-29T16:32:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Android Views",
+      "Design System",
+      "UI"
+    ],
+    "content": "مش كل المشاريع نقلت لـ Compose، وفيه تطبيقات كتير لسه شغالة بـ XML و Views. ومكتبة Mallet UI بتديلها نظام تصميم كامل جديد، من غير ما تحتاج Compose ولا AppCompat ولا Material Components 🔨\n\nالمطوّر AvalonskyAfar عمل Mallet UI كمكتبة لنظام الـ Views الكلاسيكي، تقدر تستخدمها في XML أو من Kotlin أو Java، وبتنزل كـ AAR واحد من غير ولا صورة ولا ملف خط. وفيها ٥٥ component زي switches و sliders و steppers و chips و dialogs و bottom sheets و menus و toasts، وحالات loading و empty و error.\n\nولغة التصميم مبنية على فكرة المطرقة: حاجات طالعة وحاجات غاطسة. الصفحات والكروت محايدة، واللون معناه حالة بس، وبيبقى في المجرى الغاطس تحت thumb محايد بيتبع صباعك. والضغط بيغطّس العنصر ١٫٥ dp ويرجع، من غير ripple ولا تلوين، وكل حاجة بتتحرك بمنحنى واحد من غير bounce.\n\nوفيه نظام تفاعل كامل، فالصفحات متخيّلة كأماكن جنب أو فوق أو تحت بعض، والسحب ناحيتها بيفتحها، والـ Back بيمشي على الخريطة دي. وفيه صفوف بتتزحلق وتكشف زرار Delete، وأقسام بتفتح مكانها. ومعاها design tokens للألوان والخطوط والمسافات، و٥٠ أيقونة مرسومة بالكود، وثيمات فاتح وغامق وعالي التباين. والمكتبة عليها ١٠٨٠ test على الـ JVM، و٤٢ test بلمسات حقيقية على emulator بـ Android 16، و٤١ على Android 6.\n\nخد بالك إن المكتبة لسه في الإصدار 0.1.1، وإن شكلها مميز جدًا ومختلف عن Material، فده قرار هوية للتطبيق كله مش مجرد component. ولو تطبيقك ناقل لـ Compose أو ناوي ينقل، الأفضل تستثمر في نظام تصميم لـ Compose بدلها.\n\nتطبيقك لسه فيه شاشات بـ XML و Views؟ وبتجدد شكلها إزاي؟\n\nزكاة العلم نشره.\n\n#Android #AndroidViews #DesignSystem #Kotlin #mo3talogy",
+    "summary_ar": "مش كل المشاريع نقلت لـ Compose، وفيه تطبيقات كتير لسه شغالة بـ XML و Views. ومكتبة Mallet UI بتديلها نظام تصميم كامل جديد، من غير ما تحتاج Compose ولا AppCompat ولا Material Components 🔨\n\nالمطوّر AvalonskyAfar عمل Mallet UI كمكتبة لنظام الـ Views الكلاسيكي، تقدر تستخدمها في XML أو من Kotlin أو Java، وبتنزل كـ AAR واحد من غير ولا صورة ولا ملف خط. وفيها ٥٥ component زي switches و sliders و steppers و chips و dialogs و bottom sheets و menus و toasts، وحالات loading و empty و error.\n\nولغة التصميم مبنية على فكرة المطرقة: حاجات طالعة وحاجات غاطسة. الصفحات والكروت محايدة، واللون معناه حالة بس، وبيبقى في المجرى الغاطس تحت thumb محايد بيتبع صباعك. والضغط بيغطّس العنصر ١٫٥ dp ويرجع، من غير ripple ولا تلوين، وكل حاجة بتتحرك بمنحنى واحد من غير bounce.\n\nخد بالك إن المكتبة لسه في الإصدار 0.1.1، وإن شكلها مميز جدًا ومختلف عن Material، فده قرار هوية للتطبيق كله مش مجرد component. ولو تطبيقك ناقل لـ Compose أو ناوي ينقل، الأفضل تستثمر في نظام تصميم لـ Compose بدلها.\n\nتطبيقك لسه فيه شاشات بـ XML و Views؟ وبتجدد شكلها إزاي؟",
+    "summary_en": "Mallet UI is a tactile design system and interaction toolkit for classic Android Views (XML, Kotlin or Java), with no Compose, AppCompat or Material Components and no image or font files in its single AAR. It ships 55 components, an interaction system where pages are places you drag between, a press that sinks 1.5 dp instead of rippling, colour used only for state in recessed tracks, design tokens, 50 code-drawn icons and light, dark and high-contrast themes. It has 1,080 JVM tests plus real-touch emulator tests on Android 16 and Android 6.0, and it is at version 0.1.1 with API 23+.",
+    "url": "https://github.com/AvalonskyAfar/mallet-ui",
+    "image": "assets/images/articles/kw538-aw754-mallet-ui-a-tactile-design-system-for-android-views.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-mallet-ui-a-tactile-design-system-for-android-views.svg"
+    ],
+    "explainers": [
+      {
+        "term": "Android Views",
+        "explanation": "نظام الواجهات الكلاسيكي في Android بالـ XML قبل Compose."
+      },
+      {
+        "term": "design system",
+        "explanation": "مجموعة قواعد و components موحدة بتدّي التطبيق شكل وسلوك متسق."
+      },
+      {
+        "term": "AAR",
+        "explanation": "صيغة مكتبة Android فيها الكود والـ resources في ملف واحد."
+      },
+      {
+        "term": "design tokens",
+        "explanation": "قيم مسمّاة للألوان والخطوط والمسافات بتستخدمها في كل مكان بدل الأرقام."
+      },
+      {
+        "term": "ripple",
+        "explanation": "تأثير الموجة اللي بيظهر في Material لما تدوس على عنصر."
+      },
+      {
+        "term": "high contrast",
+        "explanation": "ثيم بألوان متباينة جدًا للمستخدمين اللي نظرهم ضعيف."
+      }
+    ],
+    "linkedin_body": "مش كل المشاريع نقلت لـ Compose، وفيه تطبيقات كتير لسه شغالة بـ XML و Views. ومكتبة Mallet UI بتديلها نظام تصميم كامل جديد، من غير ما تحتاج Compose ولا AppCompat ولا Material Components 🔨\n\nالمطوّر AvalonskyAfar عمل Mallet UI كمكتبة لنظام الـ Views الكلاسيكي، تقدر تستخدمها في XML أو من Kotlin أو Java، وبتنزل كـ AAR واحد من غير ولا صورة ولا ملف خط. وفيها ٥٥ component زي switches و sliders و steppers و chips و dialogs و bottom sheets و menus و toasts، وحالات loading و empty و error.\n\nولغة التصميم مبنية على فكرة المطرقة: حاجات طالعة وحاجات غاطسة. الصفحات والكروت محايدة، واللون معناه حالة بس، وبيبقى في المجرى الغاطس تحت thumb محايد بيتبع صباعك. والضغط بيغطّس العنصر ١٫٥ dp ويرجع، من غير ripple ولا تلوين، وكل حاجة بتتحرك بمنحنى واحد من غير bounce.\n\nوفيه نظام تفاعل كامل، فالصفحات متخيّلة كأماكن جنب أو فوق أو تحت بعض، والسحب ناحيتها بيفتحها، والـ Back بيمشي على الخريطة دي. وفيه صفوف بتتزحلق وتكشف زرار Delete، وأقسام بتفتح مكانها. ومعاها design tokens للألوان والخطوط والمسافات، و٥٠ أيقونة مرسومة بالكود، وثيمات فاتح وغامق وعالي التباين. والمكتبة عليها ١٠٨٠ test على الـ JVM، و٤٢ test بلمسات حقيقية على emulator بـ Android 16، و٤١ على Android 6.\n\nخد بالك إن المكتبة لسه في الإصدار 0.1.1، وإن شكلها مميز جدًا ومختلف عن Material، فده قرار هوية للتطبيق كله مش مجرد component. ولو تطبيقك ناقل لـ Compose أو ناوي ينقل، الأفضل تستثمر في نظام تصميم لـ Compose بدلها.\n\nلو عندك تطبيق Views قديم ومحتاج تجدد شكله من غير migration كبير، جرّب Mallet UI على شاشة إعدادات واحدة. شاشة الإعدادات فيها switches و sliders و rows، ودي بالظبط الحاجات اللي المكتبة قوية فيها، وهتعرف بسرعة لو الهوية دي تناسب تطبيقك.\n\nتطبيقك لسه فيه شاشات بـ XML و Views؟ وبتجدد شكلها إزاي؟\n\nزكاة العلم نشره.\n\n#Android #AndroidViews #DesignSystem #Kotlin #mo3talogy"
+  },
+  {
+    "title": "توثيق مطوّري Android عالميًا من يناير ٢٠٢٧: إيه المطلوب منك قبل ما التثبيت يتأثر؟",
+    "date": "2026-11-29T16:31:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Android",
+      "Security",
+      "Distribution"
+    ],
+    "content": "لو بتوزّع تطبيقك برا Google Play، على متجر تاني أو كملف APK مباشر، فيه موعد مهم. من يناير ٢٠٢٧ توثيق المطوّرين هيبدأ يتطبق عالميًا، والتطبيقات من مطوّرين مش موثّقين هتبقى أصعب في التثبيت على الأجهزة المعتمدة 🔐\n\nجوجل بتقول إن الحماية اشتغلت فعلًا من ٣٠ سبتمبر في البرازيل وإندونيسيا وسنغافورة وتايلاند. والتطبيق العالمي هيبدأ في يناير ٢٠٢٧ مع سبع جهات توزيع، هي Google Play و Galaxy Store و Honor و Oppo و Xiaomi و Transsion و Vivo، وبعدها هيتوسع تدريجيًا على مدار شهور لكل الدول وكل مصادر التثبيت على الأجهزة المعتمدة.\n\nوتسجيل التطبيق بياخد أقل من عشر دقايق حسب كلام جوجل، والتطبيقات المسجّلة لحد دلوقتي بتمثّل أكتر من ٩٩٪ من التثبيتات. ولو إنت طالب أو هاوي، فيه limited distribution accounts من غير رسوم ولا بطاقة هوية حكومية، والحد بتاعها زاد من ٢٠ لـ ٥٠ جهاز. ولو عندك تطبيقات كتير، فيه Android Developer ID Status API و Android Developer Console API عشان تدخّل التسجيل في الـ CI.\n\nوالخطوات حسب طريقة توزيعك. لو برا Play بس، اعمل حساب على Android Developer Console ووثّق هويتك وسجّل تطبيقاتك. ولو بتنشر على registries مفتوحة المصدر، فيه دليل جديد ليك. ولو على Play، راجع حالة تسجيل الـ packages في Play Console، وسجّل أي تطبيق بتوزّعه برا Play كمان. ولأصحاب الخبرة فيه advanced flow بيسمح بتثبيت تطبيقات مش مسجّلة لو قبلوا المخاطرة.\n\nخد بالك إن القرار ده ليه جانب مثير للجدل في مجتمع الـ open source، لأن التوزيع الحر كان ميزة أساسية في Android. فلو تطبيقك موجود على F-Droid أو بتوزّعه كملف APK، ما تستناش يناير، وراجع الدليل الخاص بالـ registries وخطّط للتسجيل بدري.\n\nإنت بتوزّع تطبيقات برا Google Play؟ وسجّلتها ولا لسه؟\n\nزكاة العلم نشره.\n\n#Android #AndroidDev #Security #GooglePlay #mo3talogy",
+    "summary_ar": "لو بتوزّع تطبيقك برا Google Play، على متجر تاني أو كملف APK مباشر، فيه موعد مهم. من يناير ٢٠٢٧ توثيق المطوّرين هيبدأ يتطبق عالميًا، والتطبيقات من مطوّرين مش موثّقين هتبقى أصعب في التثبيت على الأجهزة المعتمدة 🔐\n\nجوجل بتقول إن الحماية اشتغلت فعلًا من ٣٠ سبتمبر في البرازيل وإندونيسيا وسنغافورة وتايلاند. والتطبيق العالمي هيبدأ في يناير ٢٠٢٧ مع سبع جهات توزيع، هي Google Play و Galaxy Store و Honor و Oppo و Xiaomi و Transsion و Vivo، وبعدها هيتوسع تدريجيًا على مدار شهور لكل الدول وكل مصادر التثبيت على الأجهزة المعتمدة.\n\nوتسجيل التطبيق بياخد أقل من عشر دقايق حسب كلام جوجل، والتطبيقات المسجّلة لحد دلوقتي بتمثّل أكتر من ٩٩٪ من التثبيتات. ولو إنت طالب أو هاوي، فيه limited distribution accounts من غير رسوم ولا بطاقة هوية حكومية، والحد بتاعها زاد من ٢٠ لـ ٥٠ جهاز. ولو عندك تطبيقات كتير، فيه Android Developer ID Status API و Android Developer Console API عشان تدخّل التسجيل في الـ CI.\n\nخد بالك إن القرار ده ليه جانب مثير للجدل في مجتمع الـ open source، لأن التوزيع الحر كان ميزة أساسية في Android. فلو تطبيقك موجود على F-Droid أو بتوزّعه كملف APK، ما تستناش يناير، وراجع الدليل الخاص بالـ registries وخطّط للتسجيل بدري.\n\nإنت بتوزّع تطبيقات برا Google Play؟ وسجّلتها ولا لسه؟",
+    "summary_en": "Google will start the global rollout of Android developer verification in January 2027 with seven distributors (Google Play, Galaxy Store, Honor, Oppo, Xiaomi, Transsion and Vivo), then expand over several months to all countries and installation sources on certified devices, after protections went live on 30 September in Brazil, Indonesia, Singapore and Thailand. Registering an app takes under ten minutes, limited distribution accounts for students and hobbyists now allow 50 devices, new Developer ID Status and Developer Console APIs automate registration in CI, and an advanced flow lets experienced users install unregistered apps.",
+    "url": "https://developer.android.com/blog/posts/android-developer-verification-2027",
+    "image": "assets/images/articles/kw538-aw754-expanding-android-developer-verification-in-2027-what-developers-need-to-do.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-expanding-android-developer-verification-in-2027-what-developers-need-to-do.svg"
+    ],
+    "explainers": [
+      {
+        "term": "developer verification",
+        "explanation": "توثيق هوية المطوّر وتسجيل تطبيقاته عشان تتثبت عادي على أجهزة Android المعتمدة."
+      },
+      {
+        "term": "certified devices",
+        "explanation": "أجهزة Android المعتمدة من Google وعليها خدمات Google Play."
+      },
+      {
+        "term": "limited distribution account",
+        "explanation": "حساب للطلاب والهواة لمشاركة التطبيقات على عدد محدود من الأجهزة."
+      },
+      {
+        "term": "Android Developer Console",
+        "explanation": "البوابة الجديدة لتوثيق هوية المطوّرين اللي بيوزّعوا برا Google Play."
+      },
+      {
+        "term": "package name",
+        "explanation": "المعرّف الفريد لكل تطبيق Android."
+      },
+      {
+        "term": "advanced flow",
+        "explanation": "طريقة للمستخدمين أصحاب الخبرة لتثبيت تطبيقات مش مسجّلة على مسؤوليتهم."
+      }
+    ],
+    "linkedin_body": "لو بتوزّع تطبيقك برا Google Play، على متجر تاني أو كملف APK مباشر، فيه موعد مهم. من يناير ٢٠٢٧ توثيق المطوّرين هيبدأ يتطبق عالميًا، والتطبيقات من مطوّرين مش موثّقين هتبقى أصعب في التثبيت على الأجهزة المعتمدة 🔐\n\nجوجل بتقول إن الحماية اشتغلت فعلًا من ٣٠ سبتمبر في البرازيل وإندونيسيا وسنغافورة وتايلاند. والتطبيق العالمي هيبدأ في يناير ٢٠٢٧ مع سبع جهات توزيع، هي Google Play و Galaxy Store و Honor و Oppo و Xiaomi و Transsion و Vivo، وبعدها هيتوسع تدريجيًا على مدار شهور لكل الدول وكل مصادر التثبيت على الأجهزة المعتمدة.\n\nوتسجيل التطبيق بياخد أقل من عشر دقايق حسب كلام جوجل، والتطبيقات المسجّلة لحد دلوقتي بتمثّل أكتر من ٩٩٪ من التثبيتات. ولو إنت طالب أو هاوي، فيه limited distribution accounts من غير رسوم ولا بطاقة هوية حكومية، والحد بتاعها زاد من ٢٠ لـ ٥٠ جهاز. ولو عندك تطبيقات كتير، فيه Android Developer ID Status API و Android Developer Console API عشان تدخّل التسجيل في الـ CI.\n\nوالخطوات حسب طريقة توزيعك. لو برا Play بس، اعمل حساب على Android Developer Console ووثّق هويتك وسجّل تطبيقاتك. ولو بتنشر على registries مفتوحة المصدر، فيه دليل جديد ليك. ولو على Play، راجع حالة تسجيل الـ packages في Play Console، وسجّل أي تطبيق بتوزّعه برا Play كمان. ولأصحاب الخبرة فيه advanced flow بيسمح بتثبيت تطبيقات مش مسجّلة لو قبلوا المخاطرة.\n\nخد بالك إن القرار ده ليه جانب مثير للجدل في مجتمع الـ open source، لأن التوزيع الحر كان ميزة أساسية في Android. فلو تطبيقك موجود على F-Droid أو بتوزّعه كملف APK، ما تستناش يناير، وراجع الدليل الخاص بالـ registries وخطّط للتسجيل بدري.\n\nاعمل قايمة بكل الـ package names اللي بتنشرها، على Play وبرّاه، حتى التطبيقات القديمة والتجريبية. وادخل Play Console أو Android Developer Console وشوف حالة كل واحد، لأن أي تطبيق مش مسجّل ممكن المستخدمين يواجهوا مشكلة في تثبيته السنة الجاية.\n\nإنت بتوزّع تطبيقات برا Google Play؟ وسجّلتها ولا لسه؟\n\nزكاة العلم نشره.\n\n#Android #AndroidDev #Security #GooglePlay #mo3talogy"
+  },
+  {
+    "title": "معايير جودة جديدة على Google Play للشاشات القابلة للطي: الـ Tier 3 إجباري من أبريل ٢٠٢٧",
+    "date": "2026-11-29T16:30:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Adaptive",
+      "Foldables",
+      "Google Play"
+    ],
+    "content": "لو تطبيقك لسه بيظهر بشريط أسود على الـ foldables، أو بيضيّع مكان الـ scroll لما المستخدم يفتح الموبايل، فقدامك لحد أبريل ٢٠٢٧ تصلّح ده، لأن بعدها التطبيق ممكن ما يقدرش ينزّل تحديثات على Google Play 📱\n\nجوجل أعلنت إن من أبريل ٢٠٢٧ التطبيقات الجديدة والتحديثات لازم تحقق على الأقل Tier 3 من إرشادات جودة التطبيقات المتكيفة للـ foldables. واللي ما يحققهاش مش هيقدر ينشر أو يحدّث، وممكن ظهوره في المتجر يقل. أما التطبيقات القديمة اللي مش بتتحدّث فهتفضل متاحة للتنزيل.\n\nوالـ Tier 3 معناه إن التطبيق يملا مساحة الشاشة كلها من غير letterboxing ولا compatibility mode، ويحافظ على الحالة زي مكان الـ scroll والنص المكتوب والفيديو الشغال وقت الدوران والفتح والقفل وتغيير الحجم، ويدعم multi-window. أما الـ Tier 2 فبيبص على layouts متعددة الأجزاء ودعم الكيبورد والماوس والقلم، والـ Tier 1 على أوضاع tabletop و book و picture-in-picture.\n\nوكمان من أبريل ٢٠٢٧ لازم ترفع ٣ screenshots للـ foldables جنب الاتنين بتوع الموبايل، وتقدر تبدأ ترفعها من دلوقتي في Play Console. والمطلوب صورة على الأقل لشاشة داخلية بنسبة ١ في ١، وصورة لشاشة داخلية بنسبة ٤ في ٣، وصورة للشاشة الخارجية وهي مقفولة. وفي أغسطس ٢٠٢٧ التطبيقات لازم تستهدف API 37، وده بيشيل إمكانية إنك تمنع تغيير الاتجاه أو الحجم على الشاشات الكبيرة. وللألعاب فيه متطلبات خاصة بيها في إعلان منفصل.\n\nخد بالك إن أصعب جزء غالبًا مش الـ layout، لكن الحفاظ على الحالة وقت الفتح والقفل، خصوصًا لو بتعتمد على state في الـ Activity من غير ViewModel أو rememberSaveable. والتطبيقات اللي توصل لـ Tier 2 و Tier 1 تقدر تقدّم على badges وظهور أكبر في المتجر.\n\nتطبيقك بيعدّي الـ Tier 3 النهارده لو جرّبته على foldable؟\n\nزكاة العلم نشره.\n\n#Android #AdaptiveApps #Foldables #GooglePlay #mo3talogy",
+    "summary_ar": "لو تطبيقك لسه بيظهر بشريط أسود على الـ foldables، أو بيضيّع مكان الـ scroll لما المستخدم يفتح الموبايل، فقدامك لحد أبريل ٢٠٢٧ تصلّح ده، لأن بعدها التطبيق ممكن ما يقدرش ينزّل تحديثات على Google Play 📱\n\nجوجل أعلنت إن من أبريل ٢٠٢٧ التطبيقات الجديدة والتحديثات لازم تحقق على الأقل Tier 3 من إرشادات جودة التطبيقات المتكيفة للـ foldables. واللي ما يحققهاش مش هيقدر ينشر أو يحدّث، وممكن ظهوره في المتجر يقل. أما التطبيقات القديمة اللي مش بتتحدّث فهتفضل متاحة للتنزيل.\n\nوالـ Tier 3 معناه إن التطبيق يملا مساحة الشاشة كلها من غير letterboxing ولا compatibility mode، ويحافظ على الحالة زي مكان الـ scroll والنص المكتوب والفيديو الشغال وقت الدوران والفتح والقفل وتغيير الحجم، ويدعم multi-window. أما الـ Tier 2 فبيبص على layouts متعددة الأجزاء ودعم الكيبورد والماوس والقلم، والـ Tier 1 على أوضاع tabletop و book و picture-in-picture.\n\nخد بالك إن أصعب جزء غالبًا مش الـ layout، لكن الحفاظ على الحالة وقت الفتح والقفل، خصوصًا لو بتعتمد على state في الـ Activity من غير ViewModel أو rememberSaveable. والتطبيقات اللي توصل لـ Tier 2 و Tier 1 تقدر تقدّم على badges وظهور أكبر في المتجر.\n\nتطبيقك بيعدّي الـ Tier 3 النهارده لو جرّبته على foldable؟",
+    "summary_en": "From April 2027, new apps and updates on Google Play must meet at least Tier 3 of the Android adaptive app quality guidelines for foldables: fill the display without letterboxing or compatibility modes, preserve state through rotation, folding and resizing, and support multi-window. Apps that fall short cannot publish or update and may lose visibility, while existing un-updated apps stay downloadable. Three foldable screenshots (1:1 inner, 4:3 inner and a 10:16 folded outer) become mandatory alongside two phone screenshots, and from August 2027 apps must target API level 37, which removes orientation and resizability opt-outs. Games get separate requirements.",
+    "url": "https://developer.android.com/blog/posts/google-play-adaptive-quality-standards",
+    "image": "assets/images/articles/kw538-aw754-new-adaptive-quality-standards-on-google-play-tier-3-required-from-april-2027.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-new-adaptive-quality-standards-on-google-play-tier-3-required-from-april-2027.svg"
+    ],
+    "explainers": [
+      {
+        "term": "adaptive app quality",
+        "explanation": "إرشادات Google لجودة التطبيقات على الشاشات المختلفة، متقسمة لـ Tier 3 و 2 و 1."
+      },
+      {
+        "term": "letterboxing",
+        "explanation": "ظهور التطبيق في نص الشاشة بشرايط سودا لأنه مش بيملا المساحة."
+      },
+      {
+        "term": "multi-window",
+        "explanation": "تشغيل أكتر من تطبيق جنب بعض على نفس الشاشة."
+      },
+      {
+        "term": "foldable",
+        "explanation": "موبايل بيتفتح ويتقفل وليه شاشة داخلية كبيرة وشاشة خارجية."
+      },
+      {
+        "term": "target API level",
+        "explanation": "إصدار Android اللي التطبيق متصمم له، و Play بتفرض حد أدنى ليه."
+      },
+      {
+        "term": "rememberSaveable",
+        "explanation": "دالة في Compose بتحفظ الـ state وقت تغيير الإعدادات زي الدوران."
+      }
+    ],
+    "linkedin_body": "لو تطبيقك لسه بيظهر بشريط أسود على الـ foldables، أو بيضيّع مكان الـ scroll لما المستخدم يفتح الموبايل، فقدامك لحد أبريل ٢٠٢٧ تصلّح ده، لأن بعدها التطبيق ممكن ما يقدرش ينزّل تحديثات على Google Play 📱\n\nجوجل أعلنت إن من أبريل ٢٠٢٧ التطبيقات الجديدة والتحديثات لازم تحقق على الأقل Tier 3 من إرشادات جودة التطبيقات المتكيفة للـ foldables. واللي ما يحققهاش مش هيقدر ينشر أو يحدّث، وممكن ظهوره في المتجر يقل. أما التطبيقات القديمة اللي مش بتتحدّث فهتفضل متاحة للتنزيل.\n\nوالـ Tier 3 معناه إن التطبيق يملا مساحة الشاشة كلها من غير letterboxing ولا compatibility mode، ويحافظ على الحالة زي مكان الـ scroll والنص المكتوب والفيديو الشغال وقت الدوران والفتح والقفل وتغيير الحجم، ويدعم multi-window. أما الـ Tier 2 فبيبص على layouts متعددة الأجزاء ودعم الكيبورد والماوس والقلم، والـ Tier 1 على أوضاع tabletop و book و picture-in-picture.\n\nوكمان من أبريل ٢٠٢٧ لازم ترفع ٣ screenshots للـ foldables جنب الاتنين بتوع الموبايل، وتقدر تبدأ ترفعها من دلوقتي في Play Console. والمطلوب صورة على الأقل لشاشة داخلية بنسبة ١ في ١، وصورة لشاشة داخلية بنسبة ٤ في ٣، وصورة للشاشة الخارجية وهي مقفولة. وفي أغسطس ٢٠٢٧ التطبيقات لازم تستهدف API 37، وده بيشيل إمكانية إنك تمنع تغيير الاتجاه أو الحجم على الشاشات الكبيرة. وللألعاب فيه متطلبات خاصة بيها في إعلان منفصل.\n\nخد بالك إن أصعب جزء غالبًا مش الـ layout، لكن الحفاظ على الحالة وقت الفتح والقفل، خصوصًا لو بتعتمد على state في الـ Activity من غير ViewModel أو rememberSaveable. والتطبيقات اللي توصل لـ Tier 2 و Tier 1 تقدر تقدّم على badges وظهور أكبر في المتجر.\n\nافتح تطبيقك النهارده على emulator لجهاز foldable وجرّب: اكتب في خانة، واعمل scroll في قايمة، وبعدين افتح الجهاز وقفّله ولف الشاشة. أي حاجة اتمسحت أو أي شريط أسود ظهر، هي أول مهمة في خطة أبريل. والتقط الـ screenshots المطلوبة بـ Android CLI والـ emulator وإنت بتختبر.\n\nتطبيقك بيعدّي الـ Tier 3 النهارده لو جرّبته على foldable؟\n\nزكاة العلم نشره.\n\n#Android #AdaptiveApps #Foldables #GooglePlay #mo3talogy"
+  },
+  {
+    "title": "إصدار Compose لشهر نوفمبر ٢٠٢٦: computedStateOf و FlexBox المستقر وإهمال ConstraintLayout",
+    "date": "2026-11-29T16:29:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Compose",
+      "Material 3",
+      "Performance"
+    ],
+    "content": "إصدار Compose 1.13 بقى stable، ومعاه BOM 2026.11.01. وإحنا اتكلمنا قبل كده عن الـ graphics الجديدة و TextFieldState، فالمرة دي هنركّز على الحاجات اللي هتغيّر شغلك اليومي في الـ state والـ layouts والـ performance 🚀\n\nفريق Android بيقول إن الترقية محتاجة Kotlin 2.2 أو أحدث و compileSdk 37.1. وأهم إضافة في الـ performance هي computedStateOf، بديل أخف من derivedStateOf للشروط والفلاتر المحسوبة من states بتتغير كتير زي مكان الـ scroll. والفرق إنه مش بيعمل cache للنتيجة، فالـ overhead أقل، والاتنين بيعملوا invalidate للـ composition لما النتيجة تتغير بس، مش لما المدخلات تتغير. والتوصية إنك تستخدم computedStateOf في العموم، وتسيب derivedStateOf للحسابات التقيلة.\n\nتخيّل زرار ارجع لفوق بيظهر لما أول عنصر ظاهر في القايمة يعدّي رقم معيّن. مكان الـ scroll بيتغير كل frame، بس الشرط نفسه بيتغير مرة واحدة، وده بالظبط استخدام computedStateOf. وكمان فيه recomposition tracing في Perfetto بيسجّل قراءات وكتابات الـ state مع الـ stack trace، فتعرف أنهي سطر سبّب الـ recomposition، بس اقفله وإنت بتقيس الأداء لأنه بيزوّد الـ overhead.\n\nوفي الـ layouts، الـ FlexBox والـ Grid بقوا stable، والـ FlexBox بيحل محل FlowRow و FlowColumn في الكود الجديد، ومعاه maxItemsInEachLine. وفي المقابل ConstraintLayout و MotionLayout في Compose بقوا deprecated. والـ LazyLayoutCacheWindow بقى stable، وإعداده اتنقل من الـ state لـ LazyColumn نفسه. وفي Material 3 1.5.0 الـ Slider بقى stateful بـ SliderState، وفيه components جديدة زي ToggleButtons، و Material 2 بقت deprecated. وفي النصوص فيه LineHeightStyle . Mode . PerLine للغات اللي حروفها طويلة، ودالة merge لـ FontVariation . Settings.\n\nخد بالك من الـ deprecations قبل ما ترقّي، فالـ BasicTextField القائم على value والـ TextField بتاع Material 2 بقوا deprecated، و VisualTransformation كمان. ولو بتستخدم ConstraintLayout في Compose كتير، خطّط للـ migration بدري حتى لو لسه شغال. وأرقام الـ benchmarks بتقول إن Compose أسرع من Views في Time to Initial Display وأبطأ في Time to Full Display، فقيس على تطبيقك.\n\nأنهي تغيير في Compose 1.13 هيأثر على مشروعك أكتر: computedStateOf ولا إهمال ConstraintLayout؟\n\nزكاة العلم نشره.\n\n#Android #Compose #JetpackCompose #Material3 #mo3talogy",
+    "summary_ar": "إصدار Compose 1.13 بقى stable، ومعاه BOM 2026.11.01. وإحنا اتكلمنا قبل كده عن الـ graphics الجديدة و TextFieldState، فالمرة دي هنركّز على الحاجات اللي هتغيّر شغلك اليومي في الـ state والـ layouts والـ performance 🚀\n\nفريق Android بيقول إن الترقية محتاجة Kotlin 2.2 أو أحدث و compileSdk 37.1. وأهم إضافة في الـ performance هي computedStateOf، بديل أخف من derivedStateOf للشروط والفلاتر المحسوبة من states بتتغير كتير زي مكان الـ scroll. والفرق إنه مش بيعمل cache للنتيجة، فالـ overhead أقل، والاتنين بيعملوا invalidate للـ composition لما النتيجة تتغير بس، مش لما المدخلات تتغير. والتوصية إنك تستخدم computedStateOf في العموم، وتسيب derivedStateOf للحسابات التقيلة.\n\nتخيّل زرار ارجع لفوق بيظهر لما أول عنصر ظاهر في القايمة يعدّي رقم معيّن. مكان الـ scroll بيتغير كل frame، بس الشرط نفسه بيتغير مرة واحدة، وده بالظبط استخدام computedStateOf. وكمان فيه recomposition tracing في Perfetto بيسجّل قراءات وكتابات الـ state مع الـ stack trace، فتعرف أنهي سطر سبّب الـ recomposition، بس اقفله وإنت بتقيس الأداء لأنه بيزوّد الـ overhead.\n\nخد بالك من الـ deprecations قبل ما ترقّي، فالـ BasicTextField القائم على value والـ TextField بتاع Material 2 بقوا deprecated، و VisualTransformation كمان. ولو بتستخدم ConstraintLayout في Compose كتير، خطّط للـ migration بدري حتى لو لسه شغال. وأرقام الـ benchmarks بتقول إن Compose أسرع من Views في Time to Initial Display وأبطأ في Time to Full Display، فقيس على تطبيقك.\n\nأنهي تغيير في Compose 1.13 هيأثر على مشروعك أكتر: computedStateOf ولا إهمال ConstraintLayout؟",
+    "summary_en": "The Jetpack Compose November '26 release makes Compose 1.13 stable (BOM 2026.11.01, Kotlin 2.2+, compileSdk 37.1). Beyond the new graphics and TextFieldState, it adds computedStateOf, a lighter uncached alternative to derivedStateOf now recommended for most state computations, and recomposition tracing in Perfetto that records state reads and writes with stack traces. FlexBox and Grid are stable and FlexBox supersedes the Flow layouts, ConstraintLayout and MotionLayout for Compose are deprecated, LazyLayoutCacheWindow is stable, Material 3 1.5.0 brings SliderState and expressive components while Material 2 is deprecated, and text gets LineHeightStyle . Mode . PerLine.",
+    "url": "https://developer.android.com/blog/posts/jetpack-compose-november-2026-release",
+    "image": "assets/images/articles/kw538-aw754-what-s-new-in-the-jetpack-compose-november-26-release.svg",
+    "images": [
+      "assets/images/articles/kw538-aw754-what-s-new-in-the-jetpack-compose-november-26-release.svg"
+    ],
+    "explainers": [
+      {
+        "term": "BOM",
+        "explanation": "ملف بيحدد نسخ متوافقة لكل مكتبات Compose برقم واحد."
+      },
+      {
+        "term": "computedStateOf",
+        "explanation": "قيمة state جديدة في Compose 1.13 بتحسب شرط من states بتتغير كتير من غير cache."
+      },
+      {
+        "term": "derivedStateOf",
+        "explanation": "قيمة state محسوبة بتعمل cache للنتيجة، مناسبة للحسابات التقيلة."
+      },
+      {
+        "term": "recomposition tracing",
+        "explanation": "تسجيل في Perfetto بيوضح أنهي قراءة أو كتابة state سبّبت recomposition."
+      },
+      {
+        "term": "FlexBox",
+        "explanation": "تخطيط layout في Compose بيرص العناصر في سطور ويلفّها، وبقى stable في 1.13."
+      },
+      {
+        "term": "LazyLayoutCacheWindow",
+        "explanation": "إعداد بيحدد قد إيه من العناصر برا الشاشة يتحضّر مسبقًا في القوائم."
+      }
+    ],
+    "linkedin_body": "إصدار Compose 1.13 بقى stable، ومعاه BOM 2026.11.01. وإحنا اتكلمنا قبل كده عن الـ graphics الجديدة و TextFieldState، فالمرة دي هنركّز على الحاجات اللي هتغيّر شغلك اليومي في الـ state والـ layouts والـ performance 🚀\n\nفريق Android بيقول إن الترقية محتاجة Kotlin 2.2 أو أحدث و compileSdk 37.1. وأهم إضافة في الـ performance هي computedStateOf، بديل أخف من derivedStateOf للشروط والفلاتر المحسوبة من states بتتغير كتير زي مكان الـ scroll. والفرق إنه مش بيعمل cache للنتيجة، فالـ overhead أقل، والاتنين بيعملوا invalidate للـ composition لما النتيجة تتغير بس، مش لما المدخلات تتغير. والتوصية إنك تستخدم computedStateOf في العموم، وتسيب derivedStateOf للحسابات التقيلة.\n\nتخيّل زرار ارجع لفوق بيظهر لما أول عنصر ظاهر في القايمة يعدّي رقم معيّن. مكان الـ scroll بيتغير كل frame، بس الشرط نفسه بيتغير مرة واحدة، وده بالظبط استخدام computedStateOf. وكمان فيه recomposition tracing في Perfetto بيسجّل قراءات وكتابات الـ state مع الـ stack trace، فتعرف أنهي سطر سبّب الـ recomposition، بس اقفله وإنت بتقيس الأداء لأنه بيزوّد الـ overhead.\n\nوفي الـ layouts، الـ FlexBox والـ Grid بقوا stable، والـ FlexBox بيحل محل FlowRow و FlowColumn في الكود الجديد، ومعاه maxItemsInEachLine. وفي المقابل ConstraintLayout و MotionLayout في Compose بقوا deprecated. والـ LazyLayoutCacheWindow بقى stable، وإعداده اتنقل من الـ state لـ LazyColumn نفسه. وفي Material 3 1.5.0 الـ Slider بقى stateful بـ SliderState، وفيه components جديدة زي ToggleButtons، و Material 2 بقت deprecated. وفي النصوص فيه LineHeightStyle . Mode . PerLine للغات اللي حروفها طويلة، ودالة merge لـ FontVariation . Settings.\n\nخد بالك من الـ deprecations قبل ما ترقّي، فالـ BasicTextField القائم على value والـ TextField بتاع Material 2 بقوا deprecated، و VisualTransformation كمان. ولو بتستخدم ConstraintLayout في Compose كتير، خطّط للـ migration بدري حتى لو لسه شغال. وأرقام الـ benchmarks بتقول إن Compose أسرع من Views في Time to Initial Display وأبطأ في Time to Full Display، فقيس على تطبيقك.\n\nقبل ما ترقّي الـ BOM، دوّر في المشروع على derivedStateOf و ConstraintLayout و FlowRow و VisualTransformation. وكل derivedStateOf بيحسب شرط بسيط جرّبه بـ computedStateOf، وكل الباقي حطّه في قايمة migration بأولويات، بدل ما تتفاجئ بالـ warnings مرة واحدة.\n\nأنهي تغيير في Compose 1.13 هيأثر على مشروعك أكتر: computedStateOf ولا إهمال ConstraintLayout؟\n\nزكاة العلم نشره.\n\n#Android #Compose #JetpackCompose #Material3 #mo3talogy"
+  },
+  {
     "title": "لفّ الـ callback بـ callbackFlow من غير ما تسرّب socket",
     "date": "2026-11-19T23:50:00+02:00",
     "source": "نشرة التكنولوجيا",
