@@ -1,5 +1,1097 @@
 [
   {
+    "title": "إصدار Kotlin 2.5.0: الـ Kotlin/Wasm بقى Stable، و Swift export بقى Beta، والـ unused return value checker شغال لوحده",
+    "date": "2026-12-07T08:59:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Kotlin 2.5",
+      "Kotlin/Wasm",
+      "Release"
+    ],
+    "content": "لو مشروعك لسه على Kotlin 2.4، فالنسخة اللي نزلت الأسبوع ده مش مجرد رقم جديد في ملف الـ versions. فيها حاجات كانت Experimental بقت Stable، ومنها حاجات هتغيّر شكل الكود اللي بتكتبه كل يوم 🚀\n\nفريق Kotlin في JetBrains أعلن Kotlin 2.5.0 يوم ٢ ديسمبر، وأهم خبر فيه إن Kotlin/Wasm بقى Stable. وكمان اتنقلت لـ Stable مجموعة features كانت تجريبية من 2.3 و 2.4: الـ compile-time constants المحسّنة، و annotation اسمها @IntroducedAt بتولّد overloads حسب النسخة للـ parameters الاختيارية، والـ unused return value checker اللي بقى شغال by default في وضع check، والـ name-based destructuring في وضع only-syntax بقى هو الافتراضي.\n\nيعني إيه الـ destructuring ده؟ الكتابة القديمة val (x, y) فاضلة بتاخد القيم بالترتيب زي ما هي، أما الكتابة الجديدة (val x, val y) فبتاخدها بالاسم، فلو حد غيّر ترتيب الـ properties في الـ class الكود بتاعك مش هيتلخبط. وفيه كمان companion extensions و companion blocks بشكل تجريبي، فتقدر تعمل extension بتتنادى باسم الـ type حتى لو الـ type ده معندوش companion object.\n\nوعلى باقي المنصات: دعم Java 28 على الـ JVM، و Swift export بقى Beta بـ DSL جديد، و SwiftPM import بقى Beta هو كمان، وفيه publication format جديد لمكتبات Kotlin Multiplatform، و target جديد اسمه es2020 لـ Kotlin/JS. وفي الـ standard library فيه class تجريبية اسمها CodePoint عشان تتعامل مع حروف Unicode اللي بتاخد Char اتنين، زي الإيموجي.\n\nخد بالك إن الإصدار ده بيقفل ٤ ثغرات أمنية في أدوات البناء، منها path traversal في metadata الـ dependencies بتاعة KMP، فالترقية هنا مش رفاهية. وكمان الـ full value classes نزلت في 2.5.0 بس لسه Alpha، فجرّبها في مشروع جانبي مش في production. ولو بتستخدم IntelliJ IDEA أو Android Studio حدّثهم الأول، وبعدين غيّر رقم Kotlin في الـ build scripts.\n\nإنت هترقّي لـ Kotlin 2.5.0 إمتى، دلوقتي ولا هتستنى أول patch؟\n\nزكاة العلم نشره.\n\n#Kotlin #Kotlin25 #Wasm #KMP #mo3talogy",
+    "summary_ar": "لو مشروعك لسه على Kotlin 2.4، فالنسخة اللي نزلت الأسبوع ده مش مجرد رقم جديد في ملف الـ versions. فيها حاجات كانت Experimental بقت Stable، ومنها حاجات هتغيّر شكل الكود اللي بتكتبه كل يوم 🚀\n\nفريق Kotlin في JetBrains أعلن Kotlin 2.5.0 يوم ٢ ديسمبر، وأهم خبر فيه إن Kotlin/Wasm بقى Stable. وكمان اتنقلت لـ Stable مجموعة features كانت تجريبية من 2.3 و 2.4: الـ compile-time constants المحسّنة، و annotation اسمها @IntroducedAt بتولّد overloads حسب النسخة للـ parameters الاختيارية، والـ unused return value checker اللي بقى شغال by default في وضع check، والـ name-based destructuring في وضع only-syntax بقى هو الافتراضي.\n\nيعني إيه الـ destructuring ده؟ الكتابة القديمة val (x, y) فاضلة بتاخد القيم بالترتيب زي ما هي، أما الكتابة الجديدة (val x, val y) فبتاخدها بالاسم، فلو حد غيّر ترتيب الـ properties في الـ class الكود بتاعك مش هيتلخبط. وفيه كمان companion extensions و companion blocks بشكل تجريبي، فتقدر تعمل extension بتتنادى باسم الـ type حتى لو الـ type ده معندوش companion object.\n\nخد بالك إن الإصدار ده بيقفل ٤ ثغرات أمنية في أدوات البناء، منها path traversal في metadata الـ dependencies بتاعة KMP، فالترقية هنا مش رفاهية. وكمان الـ full value classes نزلت في 2.5.0 بس لسه Alpha، فجرّبها في مشروع جانبي مش في production. ولو بتستخدم IntelliJ IDEA أو Android Studio حدّثهم الأول، وبعدين غيّر رقم Kotlin في الـ build scripts.\n\nإنت هترقّي لـ Kotlin 2.5.0 إمتى، دلوقتي ولا هتستنى أول patch؟",
+    "summary_en": "Kotlin 2.5.0 is out (December 2) and Kotlin/Wasm is now Stable. Improved compile-time constants, the @IntroducedAt annotation, the unused return value checker (on by default in check mode) and name-based destructuring in only-syntax mode all graduate to Stable. New pre-stable features include companion extensions and blocks, full value classes (Alpha), Swift export and SwiftPM import in Beta, a new publication format for multiplatform libraries, the es2020 target for Kotlin/JS and experimental CodePoint APIs. Kotlin/JVM supports Java 28, and the release fixes four security issues in Kotlin build tooling.",
+    "url": "https://blog.jetbrains.com/kotlin/2026/12/kotlin-2-5-0-released/",
+    "image": "assets/images/articles/kw540-aw756-kotlin-2-5-0-released-kotlin-wasm-is-stable-swift-export-goes-beta.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-kotlin-2-5-0-released-kotlin-wasm-is-stable-swift-export-goes-beta.svg"
+    ],
+    "explainers": [
+      {
+        "term": "Stable",
+        "explanation": "الـ feature خلصت تجربتها والـ API بتاعها مش هيتغير فجأة، فتقدر تعتمد عليها في production."
+      },
+      {
+        "term": "name-based destructuring",
+        "explanation": "إنك تفك object لمتغيرات بأسماء الـ properties بدل ترتيبها."
+      },
+      {
+        "term": "unused return value checker",
+        "explanation": "تحذير من الـ compiler لما تنادي function بترجع قيمة مهمة وإنت ترميها."
+      },
+      {
+        "term": "Swift export",
+        "explanation": "إن كود Kotlin يتشاف من Swift كـ API طبيعي بدل طبقة Objective-C."
+      },
+      {
+        "term": "code point",
+        "explanation": "رقم الحرف في Unicode، وبعض الحروف زي الإيموجي محتاجة Char اتنين عشان تتكتب."
+      }
+    ],
+    "linkedin_body": "لو مشروعك لسه على Kotlin 2.4، فالنسخة اللي نزلت الأسبوع ده مش مجرد رقم جديد في ملف الـ versions. فيها حاجات كانت Experimental بقت Stable، ومنها حاجات هتغيّر شكل الكود اللي بتكتبه كل يوم 🚀\n\nفريق Kotlin في JetBrains أعلن Kotlin 2.5.0 يوم ٢ ديسمبر، وأهم خبر فيه إن Kotlin/Wasm بقى Stable. وكمان اتنقلت لـ Stable مجموعة features كانت تجريبية من 2.3 و 2.4: الـ compile-time constants المحسّنة، و annotation اسمها @IntroducedAt بتولّد overloads حسب النسخة للـ parameters الاختيارية، والـ unused return value checker اللي بقى شغال by default في وضع check، والـ name-based destructuring في وضع only-syntax بقى هو الافتراضي.\n\nيعني إيه الـ destructuring ده؟ الكتابة القديمة val (x, y) فاضلة بتاخد القيم بالترتيب زي ما هي، أما الكتابة الجديدة (val x, val y) فبتاخدها بالاسم، فلو حد غيّر ترتيب الـ properties في الـ class الكود بتاعك مش هيتلخبط. وفيه كمان companion extensions و companion blocks بشكل تجريبي، فتقدر تعمل extension بتتنادى باسم الـ type حتى لو الـ type ده معندوش companion object.\n\nوعلى باقي المنصات: دعم Java 28 على الـ JVM، و Swift export بقى Beta بـ DSL جديد، و SwiftPM import بقى Beta هو كمان، وفيه publication format جديد لمكتبات Kotlin Multiplatform، و target جديد اسمه es2020 لـ Kotlin/JS. وفي الـ standard library فيه class تجريبية اسمها CodePoint عشان تتعامل مع حروف Unicode اللي بتاخد Char اتنين، زي الإيموجي.\n\nخد بالك إن الإصدار ده بيقفل ٤ ثغرات أمنية في أدوات البناء، منها path traversal في metadata الـ dependencies بتاعة KMP، فالترقية هنا مش رفاهية. وكمان الـ full value classes نزلت في 2.5.0 بس لسه Alpha، فجرّبها في مشروع جانبي مش في production. ولو بتستخدم IntelliJ IDEA أو Android Studio حدّثهم الأول، وبعدين غيّر رقم Kotlin في الـ build scripts.\n\nقبل ما ترفع النسخة في مشروعك، شغّل الـ build مرة وبص على الـ warnings الجديدة من الـ unused return value checker، لأنها غالبًا هتلاقي نتايج functions بتترمي من غير ما حد ياخد باله. ولو عندك مكتبة KMP منشورة، اقرا جزء الـ publication format الجديد في صفحة What's new قبل ما تعمل release.\n\nإنت هترقّي لـ Kotlin 2.5.0 إمتى، دلوقتي ولا هتستنى أول patch؟\n\nزكاة العلم نشره.\n\n#Kotlin #Kotlin25 #Wasm #KMP #mo3talogy"
+  },
+  {
+    "title": "إصدار Compose Multiplatform 1.13.0: مقاس بالمحتوى جوه SwiftUI، و WebGL على الويب، وتشغيل أسرع للـ desktop",
+    "date": "2026-12-07T08:58:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Compose Multiplatform",
+      "iOS",
+      "Desktop"
+    ],
+    "content": "لو حطيت شاشة Compose جوه تطبيق iOS مكتوب بـ SwiftUI، أكيد قابلت مشكلة المقاس: لازم تديها ارتفاع ثابت، والنص لو طوّل بيتقص أو بيسيب فراغ. الإصدار الجديد من Compose Multiplatform بيحل النقطة دي بالظبط 📐\n\nالكاتبة Elvira Mustafina من JetBrains بتعرض أهم ٣ حاجات في 1.13.0. أولهم content-based sizing: الـ Compose view اللي جوه SwiftUI أو UIKit بقى يقدر يقول للـ layout الأصلي هو محتاج مقاس قد إيه حسب المساحة المتاحة، فالـ container الـ native بيكبر ويصغر معاه بدل الأبعاد الثابتة. وده مفيد للنص اللي بيلف على كذا سطر، أو control بيتفتح ويتقفل.\n\nالتانية WebGL interop على الويب، وهي تجريبية. بترسم جوه texture بـ WebGL context مشترك مع Compose، وتعرض النتيجة جنب الـ UI بتاعك على طول، حتى لو جاية من renderer مكتوب بـ JavaScript زي three . js. يعني تقدر تحط shader effects أو مشهد ثلاثي الأبعاد جوه شاشة Compose على الويب.\n\nالتالتة للـ desktop: تشغيل أسرع بـ AppCDS أو AOT caching. حسب الوضع اللي تختاره، بتحسّن وقت أول تشغيل أو التشغيلات اللي بعده، وفي benchmark على تطبيق demo صغير وضع AotPrebuild خلّى الـ cold start أسرع لحد ٤٫٨ مرة. وبتفعّله من بلوك aot جوه compose . desktop في ملف build . gradle . kts.\n\nخد بالك إن 1.13.0 كمان بيجيب معاه تحديثات Jetpack Compose 1.13، يعني النقل لـ BasicTextField المعتمد على state، و FlexBox و Grid و LazyLayoutCacheWindow بقوا stable. فلو عندك text fields قديمة في الكود المشترك، راجعها وإنت بترقّي. والـ ٤٫٨ مرة دي رقم من تطبيق صغير، فقيس على تطبيقك قبل ما تعتمد عليه.\n\nإنت بتستخدم Compose Multiplatform جوه تطبيق iOS موجود، ولا التطبيق كله Compose؟\n\nزكاة العلم نشره.\n\n#ComposeMultiplatform #KMP #iOS #ComposeDesktop #mo3talogy",
+    "summary_ar": "لو حطيت شاشة Compose جوه تطبيق iOS مكتوب بـ SwiftUI، أكيد قابلت مشكلة المقاس: لازم تديها ارتفاع ثابت، والنص لو طوّل بيتقص أو بيسيب فراغ. الإصدار الجديد من Compose Multiplatform بيحل النقطة دي بالظبط 📐\n\nالكاتبة Elvira Mustafina من JetBrains بتعرض أهم ٣ حاجات في 1.13.0. أولهم content-based sizing: الـ Compose view اللي جوه SwiftUI أو UIKit بقى يقدر يقول للـ layout الأصلي هو محتاج مقاس قد إيه حسب المساحة المتاحة، فالـ container الـ native بيكبر ويصغر معاه بدل الأبعاد الثابتة. وده مفيد للنص اللي بيلف على كذا سطر، أو control بيتفتح ويتقفل.\n\nالتانية WebGL interop على الويب، وهي تجريبية. بترسم جوه texture بـ WebGL context مشترك مع Compose، وتعرض النتيجة جنب الـ UI بتاعك على طول، حتى لو جاية من renderer مكتوب بـ JavaScript زي three . js. يعني تقدر تحط shader effects أو مشهد ثلاثي الأبعاد جوه شاشة Compose على الويب.\n\nخد بالك إن 1.13.0 كمان بيجيب معاه تحديثات Jetpack Compose 1.13، يعني النقل لـ BasicTextField المعتمد على state، و FlexBox و Grid و LazyLayoutCacheWindow بقوا stable. فلو عندك text fields قديمة في الكود المشترك، راجعها وإنت بترقّي. والـ ٤٫٨ مرة دي رقم من تطبيق صغير، فقيس على تطبيقك قبل ما تعتمد عليه.\n\nإنت بتستخدم Compose Multiplatform جوه تطبيق iOS موجود، ولا التطبيق كله Compose؟",
+    "summary_en": "Compose Multiplatform 1.13.0 lets Compose views embedded in SwiftUI and UIKit report their preferred size, so native containers can adapt to wrapping text or expanding controls instead of fixed dimensions. On the web, an experimental WebGL API draws into a texture with a context shared with Compose, including content from renderers such as three . js. Desktop apps can start faster with AppCDS or AOT caching; AotPrebuild made a small demo's cold start up to 4.8x faster. The release also brings Jetpack Compose 1.13 changes: state-based BasicTextField and stable FlexBox, Grid and LazyLayoutCacheWindow.",
+    "url": "https://blog.jetbrains.com/kotlin/2026/12/compose-multiplatform-1-13-0/",
+    "image": "assets/images/articles/kw540-aw756-compose-multiplatform-1-13-0-content-based-sizing-webgl-interop-and-faster-desktop-startup.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-compose-multiplatform-1-13-0-content-based-sizing-webgl-interop-and-faster-desktop-startup.svg"
+    ],
+    "explainers": [
+      {
+        "term": "content-based sizing",
+        "explanation": "إن الـ view يحدد مقاسه من المحتوى اللي جواه بدل رقم ثابت."
+      },
+      {
+        "term": "interop",
+        "explanation": "إن كود من نظامين مختلفين يشتغلوا مع بعض في نفس الشاشة."
+      },
+      {
+        "term": "WebGL",
+        "explanation": "الـ API اللي المتصفح بيرسم بيه رسوميات بالـ GPU، ومنها المشاهد ثلاثية الأبعاد."
+      },
+      {
+        "term": "AppCDS",
+        "explanation": "إن الـ JVM يحفظ الـ classes المتحمّلة في ملف ويرجع يستخدمه في التشغيل الجاي."
+      },
+      {
+        "term": "AOT",
+        "explanation": "إن جزء من شغل التشغيل يتعمل قبل ما التطبيق يفتح بدل وقت التشغيل."
+      }
+    ],
+    "linkedin_body": "لو حطيت شاشة Compose جوه تطبيق iOS مكتوب بـ SwiftUI، أكيد قابلت مشكلة المقاس: لازم تديها ارتفاع ثابت، والنص لو طوّل بيتقص أو بيسيب فراغ. الإصدار الجديد من Compose Multiplatform بيحل النقطة دي بالظبط 📐\n\nالكاتبة Elvira Mustafina من JetBrains بتعرض أهم ٣ حاجات في 1.13.0. أولهم content-based sizing: الـ Compose view اللي جوه SwiftUI أو UIKit بقى يقدر يقول للـ layout الأصلي هو محتاج مقاس قد إيه حسب المساحة المتاحة، فالـ container الـ native بيكبر ويصغر معاه بدل الأبعاد الثابتة. وده مفيد للنص اللي بيلف على كذا سطر، أو control بيتفتح ويتقفل.\n\nالتانية WebGL interop على الويب، وهي تجريبية. بترسم جوه texture بـ WebGL context مشترك مع Compose، وتعرض النتيجة جنب الـ UI بتاعك على طول، حتى لو جاية من renderer مكتوب بـ JavaScript زي three . js. يعني تقدر تحط shader effects أو مشهد ثلاثي الأبعاد جوه شاشة Compose على الويب.\n\nالتالتة للـ desktop: تشغيل أسرع بـ AppCDS أو AOT caching. حسب الوضع اللي تختاره، بتحسّن وقت أول تشغيل أو التشغيلات اللي بعده، وفي benchmark على تطبيق demo صغير وضع AotPrebuild خلّى الـ cold start أسرع لحد ٤٫٨ مرة. وبتفعّله من بلوك aot جوه compose . desktop في ملف build . gradle . kts.\n\nخد بالك إن 1.13.0 كمان بيجيب معاه تحديثات Jetpack Compose 1.13، يعني النقل لـ BasicTextField المعتمد على state، و FlexBox و Grid و LazyLayoutCacheWindow بقوا stable. فلو عندك text fields قديمة في الكود المشترك، راجعها وإنت بترقّي. والـ ٤٫٨ مرة دي رقم من تطبيق صغير، فقيس على تطبيقك قبل ما تعتمد عليه.\n\nلو عندك تطبيق KMP فيه شاشة Compose جوه SwiftUI بارتفاع ثابت، جرّب تشيل الارتفاع ده وتسيب الـ sizing الجديد يشتغل، واختبر بنص طويل وبحجم خط كبير من إعدادات الـ accessibility. وعلى الـ desktop، قيس الـ cold start قبل وبعد AotPrebuild على جهاز عادي مش جهازك السريع.\n\nإنت بتستخدم Compose Multiplatform جوه تطبيق iOS موجود، ولا التطبيق كله Compose؟\n\nزكاة العلم نشره.\n\n#ComposeMultiplatform #KMP #iOS #ComposeDesktop #mo3talogy"
+  },
+  {
+    "title": "الـ Koog مش هياخد features جديدة: Spring AI Agent هو الخليفة، وده اللي تعمله لو بتستخدمه على Android أو KMP",
+    "date": "2026-12-07T08:57:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "AI",
+    "tags": [
+      "Koog",
+      "Spring AI Agent",
+      "AI agents"
+    ],
+    "content": "لو كنت بتبني agent بـ Koog، إطار JetBrains للـ AI agents، فيه خبر لازم تعرفه قبل ما تكتب سطر جديد: Koog مش هيتطور تاني، والأفكار بتاعته اتنقلت لمشروع جديد من فريق Spring 🤖\n\nالكاتبة Alyona Chernyaeva من JetBrains بتشرح إن فريق Spring، بالتعاون مع JetBrains، نزّل Spring AI Agent، وهو إطار تجريبي لبناء agents جوه تطبيقات Spring Boot. بتعرّف الـ agent كـ graph صريح بـ types، وكل node فيه تقدر تختبره لوحده بـ unit test، وفيه subgraphs و subagents ودعم بروتوكول A2A، و CheckpointFeature عشان الـ agent اللي شغال وقت طويل يكمّل بعد crash أو يستنى موافقة إنسان. والـ streaming بقى imperative بـ Virtual Threads بدل الـ reactive pipelines.\n\nو JetBrains مسؤولة عن تجربة Kotlin فيه: Kotlin extensions بـ reified types، و DSL لبناء الـ graph agents من أول يوم. والمشروع حاليًا في spring-projects-experimental، والخطة إنه يدخل Spring AI 3.0 في مايو ٢٠٢٧.\n\nأما Koog نفسه، فمش هياخد features جديدة. نسخة v1 فاضلة open source على Maven Central، والوعد بإن مفيش breaking changes في الـ stable modules لمدة سنة على الأقل لسه قائم. واللي على Spring ينقل لما Spring AI Agent يبقى stable، و JetBrains هتنشر agent skills في الربع الأول من ٢٠٢٧ تساعد في النقل. بس خد بالك إن ده مش Koog باسم جديد، فالنقل هيحتاج تعيد كتابة أجزاء من طبقة الـ agent.\n\nوالجزء اللي يهمنا كمطورين Android و KMP: مفيش بديل مباشر لسه. لو التطبيق عنده server، شغّل Spring AI Agent على الـ JVM ووصّل التطبيق بيه بـ HTTP أو MCP، و Kotlin MCP SDK لسه multiplatform. ولو التطبيق Android بس، فيه Agent Development Kit من Google لـ Kotlin بيدعم موديلات على الجهاز وفي الـ cloud. ولو عايز agent على الجهاز من كود KMP مشترك، فيه مكتبة اسمها Llamatik مبنية على llama . cpp.\n\nإنت كنت بتستخدم Koog، ولا بتبني الـ agents بتاعتك بحاجة تانية؟\n\nزكاة العلم نشره.\n\n#Kotlin #AIAgents #Backend #KMP #mo3talogy",
+    "summary_ar": "لو كنت بتبني agent بـ Koog، إطار JetBrains للـ AI agents، فيه خبر لازم تعرفه قبل ما تكتب سطر جديد: Koog مش هيتطور تاني، والأفكار بتاعته اتنقلت لمشروع جديد من فريق Spring 🤖\n\nالكاتبة Alyona Chernyaeva من JetBrains بتشرح إن فريق Spring، بالتعاون مع JetBrains، نزّل Spring AI Agent، وهو إطار تجريبي لبناء agents جوه تطبيقات Spring Boot. بتعرّف الـ agent كـ graph صريح بـ types، وكل node فيه تقدر تختبره لوحده بـ unit test، وفيه subgraphs و subagents ودعم بروتوكول A2A، و CheckpointFeature عشان الـ agent اللي شغال وقت طويل يكمّل بعد crash أو يستنى موافقة إنسان. والـ streaming بقى imperative بـ Virtual Threads بدل الـ reactive pipelines.\n\nو JetBrains مسؤولة عن تجربة Kotlin فيه: Kotlin extensions بـ reified types، و DSL لبناء الـ graph agents من أول يوم. والمشروع حاليًا في spring-projects-experimental، والخطة إنه يدخل Spring AI 3.0 في مايو ٢٠٢٧.\n\nوالجزء اللي يهمنا كمطورين Android و KMP: مفيش بديل مباشر لسه. لو التطبيق عنده server، شغّل Spring AI Agent على الـ JVM ووصّل التطبيق بيه بـ HTTP أو MCP، و Kotlin MCP SDK لسه multiplatform. ولو التطبيق Android بس، فيه Agent Development Kit من Google لـ Kotlin بيدعم موديلات على الجهاز وفي الـ cloud. ولو عايز agent على الجهاز من كود KMP مشترك، فيه مكتبة اسمها Llamatik مبنية على llama . cpp.\n\nإنت كنت بتستخدم Koog، ولا بتبني الـ agents بتاعتك بحاجة تانية؟",
+    "summary_en": "The Spring team, with JetBrains, released Spring AI Agent, an experimental framework for building agents inside Spring Boot as typed, unit-testable graphs, with subgraphs, subagents, A2A support, checkpointing for long-running agents and an imperative streaming API on virtual threads. JetBrains is building its Kotlin extensions and DSL, and it is planned for Spring AI 3.0 in May 2027. Koog becomes its predecessor: no new features, but v1 stays open source with no breaking changes in stable modules for a year. Migration skills come in Q1 2027. For Android and KMP there is no direct replacement yet: options include a server-side agent over HTTP or MCP, Google's ADK for Kotlin, and Llamatik.",
+    "url": "https://blog.jetbrains.com/kotlin/2026/12/what-spring-ai-agent-means-for-koog-users/",
+    "image": "assets/images/articles/kw540-aw756-what-spring-ai-agent-means-for-koog-users.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-what-spring-ai-agent-means-for-koog-users.svg"
+    ],
+    "explainers": [
+      {
+        "term": "AI agent",
+        "explanation": "برنامج بيستخدم موديل لغة عشان ياخد قرارات على كذا خطوة وينادي tools."
+      },
+      {
+        "term": "graph",
+        "explanation": "طريقة تعرّف بيها الـ agent كـ nodes وانتقالات واضحة بدل ما تسيب كل حاجة للموديل."
+      },
+      {
+        "term": "A2A",
+        "explanation": "بروتوكول بيخلي agents مختلفة تكلم بعض."
+      },
+      {
+        "term": "checkpoint",
+        "explanation": "حفظ حالة الـ agent في النص عشان يكمّل بعد crash أو بعد موافقة."
+      },
+      {
+        "term": "successor",
+        "explanation": "المشروع اللي بياخد مكان مشروع قديم ويكمّل أفكاره."
+      }
+    ],
+    "linkedin_body": "لو كنت بتبني agent بـ Koog، إطار JetBrains للـ AI agents، فيه خبر لازم تعرفه قبل ما تكتب سطر جديد: Koog مش هيتطور تاني، والأفكار بتاعته اتنقلت لمشروع جديد من فريق Spring 🤖\n\nالكاتبة Alyona Chernyaeva من JetBrains بتشرح إن فريق Spring، بالتعاون مع JetBrains، نزّل Spring AI Agent، وهو إطار تجريبي لبناء agents جوه تطبيقات Spring Boot. بتعرّف الـ agent كـ graph صريح بـ types، وكل node فيه تقدر تختبره لوحده بـ unit test، وفيه subgraphs و subagents ودعم بروتوكول A2A، و CheckpointFeature عشان الـ agent اللي شغال وقت طويل يكمّل بعد crash أو يستنى موافقة إنسان. والـ streaming بقى imperative بـ Virtual Threads بدل الـ reactive pipelines.\n\nو JetBrains مسؤولة عن تجربة Kotlin فيه: Kotlin extensions بـ reified types، و DSL لبناء الـ graph agents من أول يوم. والمشروع حاليًا في spring-projects-experimental، والخطة إنه يدخل Spring AI 3.0 في مايو ٢٠٢٧.\n\nأما Koog نفسه، فمش هياخد features جديدة. نسخة v1 فاضلة open source على Maven Central، والوعد بإن مفيش breaking changes في الـ stable modules لمدة سنة على الأقل لسه قائم. واللي على Spring ينقل لما Spring AI Agent يبقى stable، و JetBrains هتنشر agent skills في الربع الأول من ٢٠٢٧ تساعد في النقل. بس خد بالك إن ده مش Koog باسم جديد، فالنقل هيحتاج تعيد كتابة أجزاء من طبقة الـ agent.\n\nوالجزء اللي يهمنا كمطورين Android و KMP: مفيش بديل مباشر لسه. لو التطبيق عنده server، شغّل Spring AI Agent على الـ JVM ووصّل التطبيق بيه بـ HTTP أو MCP، و Kotlin MCP SDK لسه multiplatform. ولو التطبيق Android بس، فيه Agent Development Kit من Google لـ Kotlin بيدعم موديلات على الجهاز وفي الـ cloud. ولو عايز agent على الجهاز من كود KMP مشترك، فيه مكتبة اسمها Llamatik مبنية على llama . cpp.\n\nلو عندك Koog في production، متستعجلش في النقل: الكود هيفضل شغال، بس اعمل جرد بالـ features اللي بتعتمد عليها وقارنها بـ Spring AI Agent، وافتح issue في الـ repository بتاعه لو فيه حاجة ناقصة. ولو بتستخدمه على Android أو KMP، املا الـ survey اللي JetBrains نزّلتها عشان صوتكم يوصل.\n\nإنت كنت بتستخدم Koog، ولا بتبني الـ agents بتاعتك بحاجة تانية؟\n\nزكاة العلم نشره.\n\n#Kotlin #AIAgents #Backend #KMP #mo3talogy"
+  },
+  {
+    "title": "تحليل أمان APK على الموبايل نفسه: قراءة AXML و DEX و ARSC بـ Kotlin صافية من غير apktool ولا jadx",
+    "date": "2026-12-07T08:56:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Android",
+      "Security",
+      "DEX"
+    ],
+    "content": "عشان تراجع أمان APK قبل الـ release، الطبيعي إنك ترفعه على MobSF، أو تفكّه بـ apktool وتعمله decompile بـ jadx على جهازك. طب لو عايز فحص سريع على الموبايل نفسه، من غير ما الملف يخرج من الجهاز؟ 🔐\n\nصاحب تطبيق APK AppSec بيشرح إزاي بنى محرك تحليل كامل في module بـ Kotlin/JVM صافي، بيستخدم java . util . zip و java . io بس، من غير أي dependency على Android SDK، فالـ parsers والقواعد بتتختبر بـ JUnit عادي. والمحرك نفسه مبيعملش أي network call، فمفيش ملف ولا string بيخرج من الجهاز.\n\nالـ AndroidManifest . xml جوه الـ APK مش XML عادي، ده binary chunks بيطلّعها aapt2، فالـ ManifestParser بيمشي على الـ chunks دي ويفك قيم الـ attributes، وبيمسك الـ components اللي exported صراحةً، والقديمة اللي كانت بتبقى exported ضمنيًا قبل API 31 لو فيها intent-filter. وبدل decompile كامل للـ DEX، بيقرا جدول الـ strings والـ types بس، ولما قاعدة regex تلقط حاجة، ساعتها بس بيمشي على الـ bytecode عشان يعرف الـ string ده جاي من كود التطبيق ولا من مكتبة.\n\nوعشان الـ heap على Android محدود، بيقرا كل entry في الـ ZIP في ByteArray بمقاسها بالظبط بدل readBytes اللي ممكن توصل لـ ٢ أو ٣ أضعاف الحجم، وبيفحص ملفات الـ DEX واحد ورا التاني ويرمي كل واحد بعد ما يخلص. والنتيجة على موبايل متوسط: تطبيق ٥٫٣ ميجا فيه ٩ ملفات DEX اتفحص في ١٣ ثانية، وتطبيق ٦٢٫٩ ميجا في حوالي ٣٦ ثانية.\n\nخد بالك من فخاخ الـ false positives اللي بيشرحها: الـ entropy بيتحسب على ملفات الـ config بس مش على الـ bytecode، ولينكات http بتاعة الـ namespaces بتتشال، و R8 في full mode بينقل الـ classes لـ packages قصيرة، فلو قست الـ obfuscation من package التطبيق بس هتطلع النتيجة غلط. والكاتب نفسه بيقول إن ده فحص أولي سريع، مش بديل عن تحليل dynamic بـ Frida أو عن معمل كامل على الكمبيوتر.\n\nإنت بتعمل security check على الـ APK قبل الـ release، ولا بتسيبها للـ store؟\n\nزكاة العلم نشره.\n\n#Android #Kotlin #Security #DEX #mo3talogy",
+    "summary_ar": "عشان تراجع أمان APK قبل الـ release، الطبيعي إنك ترفعه على MobSF، أو تفكّه بـ apktool وتعمله decompile بـ jadx على جهازك. طب لو عايز فحص سريع على الموبايل نفسه، من غير ما الملف يخرج من الجهاز؟ 🔐\n\nصاحب تطبيق APK AppSec بيشرح إزاي بنى محرك تحليل كامل في module بـ Kotlin/JVM صافي، بيستخدم java . util . zip و java . io بس، من غير أي dependency على Android SDK، فالـ parsers والقواعد بتتختبر بـ JUnit عادي. والمحرك نفسه مبيعملش أي network call، فمفيش ملف ولا string بيخرج من الجهاز.\n\nالـ AndroidManifest . xml جوه الـ APK مش XML عادي، ده binary chunks بيطلّعها aapt2، فالـ ManifestParser بيمشي على الـ chunks دي ويفك قيم الـ attributes، وبيمسك الـ components اللي exported صراحةً، والقديمة اللي كانت بتبقى exported ضمنيًا قبل API 31 لو فيها intent-filter. وبدل decompile كامل للـ DEX، بيقرا جدول الـ strings والـ types بس، ولما قاعدة regex تلقط حاجة، ساعتها بس بيمشي على الـ bytecode عشان يعرف الـ string ده جاي من كود التطبيق ولا من مكتبة.\n\nخد بالك من فخاخ الـ false positives اللي بيشرحها: الـ entropy بيتحسب على ملفات الـ config بس مش على الـ bytecode، ولينكات http بتاعة الـ namespaces بتتشال، و R8 في full mode بينقل الـ classes لـ packages قصيرة، فلو قست الـ obfuscation من package التطبيق بس هتطلع النتيجة غلط. والكاتب نفسه بيقول إن ده فحص أولي سريع، مش بديل عن تحليل dynamic بـ Frida أو عن معمل كامل على الكمبيوتر.\n\nإنت بتعمل security check على الـ APK قبل الـ release، ولا بتسيبها للـ store؟",
+    "summary_en": "The author of APK AppSec explains an on-device static security scanner whose engine is a pure Kotlin/JVM module using only java . util . zip and java . io, with no network calls. It walks binary AXML chunks to find explicitly and implicitly exported components, reads DEX string and type tables instead of decompiling, and attributes regex hits to app or library code only when a rule matches. Exact-size reads and DEX-by-DEX streaming keep memory flat: a 5.3 MB APK with 9 DEX files scans in 13 s on a mid-range phone. Entropy runs only on config surfaces, and R8 full-mode repackaging is handled when judging obfuscation. It is a first-pass triage tool, not a full lab.",
+    "url": "https://mimurarias.com/apkappsec/parsing-axml-dex-arsc-kotlin",
+    "image": "assets/images/articles/kw540-aw756-parsing-binary-axml-dex-and-arsc-on-device-in-pure-kotlin.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-parsing-binary-axml-dex-and-arsc-on-device-in-pure-kotlin.svg"
+    ],
+    "explainers": [
+      {
+        "term": "AXML",
+        "explanation": "الشكل الـ binary اللي الـ AndroidManifest بيتحول له جوه الـ APK."
+      },
+      {
+        "term": "DEX",
+        "explanation": "ملف الـ bytecode اللي Android بيشغّله، وفيه جداول الـ strings والـ classes."
+      },
+      {
+        "term": "ARSC",
+        "explanation": "جدول الـ resources المتجمّع، وفيه الـ strings وأسماء الـ resources."
+      },
+      {
+        "term": "static analysis",
+        "explanation": "فحص الكود والملفات من غير ما تشغّل التطبيق."
+      },
+      {
+        "term": "false positive",
+        "explanation": "تحذير بيطلع على حاجة مش مشكلة فعلًا."
+      }
+    ],
+    "linkedin_body": "عشان تراجع أمان APK قبل الـ release، الطبيعي إنك ترفعه على MobSF، أو تفكّه بـ apktool وتعمله decompile بـ jadx على جهازك. طب لو عايز فحص سريع على الموبايل نفسه، من غير ما الملف يخرج من الجهاز؟ 🔐\n\nصاحب تطبيق APK AppSec بيشرح إزاي بنى محرك تحليل كامل في module بـ Kotlin/JVM صافي، بيستخدم java . util . zip و java . io بس، من غير أي dependency على Android SDK، فالـ parsers والقواعد بتتختبر بـ JUnit عادي. والمحرك نفسه مبيعملش أي network call، فمفيش ملف ولا string بيخرج من الجهاز.\n\nالـ AndroidManifest . xml جوه الـ APK مش XML عادي، ده binary chunks بيطلّعها aapt2، فالـ ManifestParser بيمشي على الـ chunks دي ويفك قيم الـ attributes، وبيمسك الـ components اللي exported صراحةً، والقديمة اللي كانت بتبقى exported ضمنيًا قبل API 31 لو فيها intent-filter. وبدل decompile كامل للـ DEX، بيقرا جدول الـ strings والـ types بس، ولما قاعدة regex تلقط حاجة، ساعتها بس بيمشي على الـ bytecode عشان يعرف الـ string ده جاي من كود التطبيق ولا من مكتبة.\n\nوعشان الـ heap على Android محدود، بيقرا كل entry في الـ ZIP في ByteArray بمقاسها بالظبط بدل readBytes اللي ممكن توصل لـ ٢ أو ٣ أضعاف الحجم، وبيفحص ملفات الـ DEX واحد ورا التاني ويرمي كل واحد بعد ما يخلص. والنتيجة على موبايل متوسط: تطبيق ٥٫٣ ميجا فيه ٩ ملفات DEX اتفحص في ١٣ ثانية، وتطبيق ٦٢٫٩ ميجا في حوالي ٣٦ ثانية.\n\nخد بالك من فخاخ الـ false positives اللي بيشرحها: الـ entropy بيتحسب على ملفات الـ config بس مش على الـ bytecode، ولينكات http بتاعة الـ namespaces بتتشال، و R8 في full mode بينقل الـ classes لـ packages قصيرة، فلو قست الـ obfuscation من package التطبيق بس هتطلع النتيجة غلط. والكاتب نفسه بيقول إن ده فحص أولي سريع، مش بديل عن تحليل dynamic بـ Frida أو عن معمل كامل على الكمبيوتر.\n\nلو عندك تطبيق قرّب ينزل، اعمل فحص سريع على الـ release APK نفسه مش الـ debug، وركّز على حاجتين: الـ components اللي exported من غير permission، وأي API key ظاهر في resources . arsc أو في الـ assets. ولو بتكتب أداة شبهه، فكرة إنك تقرا الـ DEX على مراحل وتحتفظ بالنتايج بس هتوفّر عليك مشاكل الذاكرة.\n\nإنت بتعمل security check على الـ APK قبل الـ release، ولا بتسيبها للـ store؟\n\nزكاة العلم نشره.\n\n#Android #Kotlin #Security #DEX #mo3talogy"
+  },
+  {
+    "title": "٤ طرق الـ release بتاع مكتبة Android بيكسر بيها التطبيقات: minSdk و classes عامة و default parameters و resources",
+    "date": "2026-12-07T08:55:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Android",
+      "Libraries",
+      "Binary compatibility"
+    ],
+    "content": "رقّيت مكتبة من 5.0.7 لـ 5.0.9، يعني patch صغير، فلقيت الـ build وقف خالص. المشكلة مش في الكود بتاعك، المشكلة إن الـ release ده غيّر حاجة محدش كتبها في أول سطر 📦\n\nفريق Gilware قارن آخر releases من ٥ مكتبات مشهورة على Maven Central: Lottie و Glide و Calendar و Koin و Balloon، وبصّوا على الـ classes و minSdk والـ resources في كل AAR. أغلب الـ releases ما كسرتش أي class عام، بس ٣ منهم رفعوا minSdk، وده تغيير مفيش مقارنة classes هتشوفه. Glide مثلًا رفع minSdk من ١٤ لـ ٢٣ في 5.0.9، وده كان patch لأي حد جاي من 5.0.7، والتطبيق اللي minSdk بتاعه أقل بيقف عند الـ manifest merger.\n\nالتانية classes عامة صاحب المكتبة شايفها internal. Glide خلّى ٣ classes عامة final، وغيّر methods في Engine، وشال method كانت متعلّمة @Deprecated، والكود اللي كان بيعمل subclass أو بينادي عليها اتكسر. والحل إنك تعلّم الحدود في الكود نفسه: internal في Kotlin، أو @RestrictTo من androidx . annotation اللي Lint بيمسكها، أو package اسمه فيه internal.\n\nالتالتة أخطر: «التطبيق بيتعمل له compile من الأول كل مرة». صح، بس المكتبات التانية جوه نفس التطبيق ما بتتعملش compile تاني. فلو ضفت parameter بـ default value، كود المصدر عند الكل هيشتغل، بس الـ signature المتجمّعة اتغيرت، ومكتبة تانية متبنية على النسخة القديمة هتضرب NoSuchMethodError على موبايل المستخدم. والحل overload قديم متعلّم @Deprecated بـ level HIDDEN بينادي الجديدة.\n\nوالرابعة الـ resources: كل layout و string و drawable في الـ AAR بيبقى public by default، وأول ما تعلن resource واحد public في public . xml الباقي يبقى private. وخد بالك إن المقال من Gilware نفسها اللي بتعمل plugin اسمه Bumpwise، وهما كاتبين ده بوضوح، بس فيه أدوات مجانية بتعمل جزء كبير من الشغل: binary compatibility validation في Kotlin Gradle plugin، و RestrictedApi في Lint.\n\nحصل معاك قبل كده إن ترقية مكتبة صغيرة كسرت التطبيق؟ كانت إيه؟\n\nزكاة العلم نشره.\n\n#Android #Kotlin #Gradle #OpenSource #mo3talogy",
+    "summary_ar": "رقّيت مكتبة من 5.0.7 لـ 5.0.9، يعني patch صغير، فلقيت الـ build وقف خالص. المشكلة مش في الكود بتاعك، المشكلة إن الـ release ده غيّر حاجة محدش كتبها في أول سطر 📦\n\nفريق Gilware قارن آخر releases من ٥ مكتبات مشهورة على Maven Central: Lottie و Glide و Calendar و Koin و Balloon، وبصّوا على الـ classes و minSdk والـ resources في كل AAR. أغلب الـ releases ما كسرتش أي class عام، بس ٣ منهم رفعوا minSdk، وده تغيير مفيش مقارنة classes هتشوفه. Glide مثلًا رفع minSdk من ١٤ لـ ٢٣ في 5.0.9، وده كان patch لأي حد جاي من 5.0.7، والتطبيق اللي minSdk بتاعه أقل بيقف عند الـ manifest merger.\n\nالتانية classes عامة صاحب المكتبة شايفها internal. Glide خلّى ٣ classes عامة final، وغيّر methods في Engine، وشال method كانت متعلّمة @Deprecated، والكود اللي كان بيعمل subclass أو بينادي عليها اتكسر. والحل إنك تعلّم الحدود في الكود نفسه: internal في Kotlin، أو @RestrictTo من androidx . annotation اللي Lint بيمسكها، أو package اسمه فيه internal.\n\nوالرابعة الـ resources: كل layout و string و drawable في الـ AAR بيبقى public by default، وأول ما تعلن resource واحد public في public . xml الباقي يبقى private. وخد بالك إن المقال من Gilware نفسها اللي بتعمل plugin اسمه Bumpwise، وهما كاتبين ده بوضوح، بس فيه أدوات مجانية بتعمل جزء كبير من الشغل: binary compatibility validation في Kotlin Gradle plugin، و RestrictedApi في Lint.\n\nحصل معاك قبل كده إن ترقية مكتبة صغيرة كسرت التطبيق؟ كانت إيه؟",
+    "summary_en": "Gilware compared recent AARs of Lottie, Glide, Calendar, Koin and Balloon. Most releases broke no public classes, but three raised minSdk, which class diffs miss: Glide 5.0.9 went from 14 to 23 in what was a patch upgrade, so lower-minSdk apps fail at manifest merge. Glide also changed and removed public members of classes it considers internal. Adding a Kotlin parameter with a default value keeps source compatible but breaks binaries, causing NoSuchMethodError in other libraries; keep a hidden deprecated overload. Library resources are public unless public . xml says otherwise. Tools: Kotlin binary compatibility validation, Lint RestrictedApi, and Gilware's own Bumpwise (disclosed).",
+    "url": "https://gilware.com/bumpwise/android-library-breaking-changes",
+    "image": "assets/images/articles/kw540-aw756-four-ways-an-android-library-release-breaks-the-apps-that-use-it.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-four-ways-an-android-library-release-breaks-the-apps-that-use-it.svg"
+    ],
+    "explainers": [
+      {
+        "term": "minSdk",
+        "explanation": "أقل نسخة Android المكتبة أو التطبيق بيشتغلوا عليها."
+      },
+      {
+        "term": "binary compatibility",
+        "explanation": "إن الكود المتجمّع قبل كده يفضل شغال مع النسخة الجديدة من غير compile تاني."
+      },
+      {
+        "term": "NoSuchMethodError",
+        "explanation": "خطأ بيحصل وقت التشغيل لما الكود ينادي method مبقتش موجودة بنفس الشكل."
+      },
+      {
+        "term": "@RestrictTo",
+        "explanation": "علامة بتقول إن الـ API ده للاستخدام الداخلي، و Lint بيحذّر لو حد استخدمه من برّه."
+      },
+      {
+        "term": "manifest merger",
+        "explanation": "الخطوة اللي بتجمع الـ manifests بتاعة التطبيق والمكتبات في ملف واحد."
+      }
+    ],
+    "linkedin_body": "رقّيت مكتبة من 5.0.7 لـ 5.0.9، يعني patch صغير، فلقيت الـ build وقف خالص. المشكلة مش في الكود بتاعك، المشكلة إن الـ release ده غيّر حاجة محدش كتبها في أول سطر 📦\n\nفريق Gilware قارن آخر releases من ٥ مكتبات مشهورة على Maven Central: Lottie و Glide و Calendar و Koin و Balloon، وبصّوا على الـ classes و minSdk والـ resources في كل AAR. أغلب الـ releases ما كسرتش أي class عام، بس ٣ منهم رفعوا minSdk، وده تغيير مفيش مقارنة classes هتشوفه. Glide مثلًا رفع minSdk من ١٤ لـ ٢٣ في 5.0.9، وده كان patch لأي حد جاي من 5.0.7، والتطبيق اللي minSdk بتاعه أقل بيقف عند الـ manifest merger.\n\nالتانية classes عامة صاحب المكتبة شايفها internal. Glide خلّى ٣ classes عامة final، وغيّر methods في Engine، وشال method كانت متعلّمة @Deprecated، والكود اللي كان بيعمل subclass أو بينادي عليها اتكسر. والحل إنك تعلّم الحدود في الكود نفسه: internal في Kotlin، أو @RestrictTo من androidx . annotation اللي Lint بيمسكها، أو package اسمه فيه internal.\n\nالتالتة أخطر: «التطبيق بيتعمل له compile من الأول كل مرة». صح، بس المكتبات التانية جوه نفس التطبيق ما بتتعملش compile تاني. فلو ضفت parameter بـ default value، كود المصدر عند الكل هيشتغل، بس الـ signature المتجمّعة اتغيرت، ومكتبة تانية متبنية على النسخة القديمة هتضرب NoSuchMethodError على موبايل المستخدم. والحل overload قديم متعلّم @Deprecated بـ level HIDDEN بينادي الجديدة.\n\nوالرابعة الـ resources: كل layout و string و drawable في الـ AAR بيبقى public by default، وأول ما تعلن resource واحد public في public . xml الباقي يبقى private. وخد بالك إن المقال من Gilware نفسها اللي بتعمل plugin اسمه Bumpwise، وهما كاتبين ده بوضوح، بس فيه أدوات مجانية بتعمل جزء كبير من الشغل: binary compatibility validation في Kotlin Gradle plugin، و RestrictedApi في Lint.\n\nلو بتنشر مكتبة، حط رفع minSdk في أول سطر في الـ release notes، ومتعملوش في patch أبدًا. ولو بتضيف parameter لـ function عامة، سيب النسخة القديمة كـ overload مخفي. ولو بتستخدم مكتبات، اقرا الـ release notes حتى في الـ patch، خصوصًا جزء Build Changes.\n\nحصل معاك قبل كده إن ترقية مكتبة صغيرة كسرت التطبيق؟ كانت إيه؟\n\nزكاة العلم نشره.\n\n#Android #Kotlin #Gradle #OpenSource #mo3talogy"
+  },
+  {
+    "title": "أول Beta من Android 18: حدود ذاكرة soft للـ background services، و MessageQueue من غير locks لكل التطبيقات",
+    "date": "2026-12-07T08:54:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Android 18",
+      "Memory",
+      "Performance"
+    ],
+    "content": "تفتح الكاميرا ثواني وترجع لتطبيقك، تلاقيه بيبدأ من الأول بشاشة الـ splash. ده غالبًا مش ذنب تطبيقك لوحده، ده ذاكرة ضايعة في الخلفية، و Android 18 جاي يحاول يحلها 🧠\n\nجوجل نزّلت أول Beta من Android 18، وهو API level 38 والإصدار الكبير السنوي اللي فيه behavior changes ممكن تكسر حاجات. والـ Beta بقت بتنزل كل أسبوعين تقريبًا، والـ Platform Stability مستهدفة في فبراير. وأهم حاجة في Beta 1 حدود ذاكرة soft لكل process شغال فيه service من غير UI ظاهر، زي dataSync و mediaPlayback و location.\n\nالحد ده مش بيقتل التطبيق. لما تعدّيه، الـ kernel بيشيل الصفحات الباردة من RAM، زي كود و assets مش مستخدمة، وبيضغط الـ heap الخامل في zRAM. والـ processes اللي فيها UI ظاهر، أو services من نوع camera و microphone و phoneCall مستثناة. وتقدر تشوف الحدود بأمر adb shell am memory-limiter status، وتجرّب حد يدوي على process معين.\n\nوفي الـ runtime: الـ MessageQueue بقت lock-free لكل التطبيقات مهما كان targetSdk، وأي SDK بيعمل reflection على fields خاصة زي mMessages هيلاقيها null. والـ garbage collection بقى بيشتغل حسب الوقت by default بدل حدود البايتات، فبلاش تنادي System . gc يدوي. و ART بقى بيفرض قواعد الـ sealed classes وقت التحميل، ومبقاش ينفع تعمل synchronized على value-based classes زي Integer لو بتستهدف Android 18.\n\nخد بالك من الحاجات اللي ممكن تكسر عندك: أي mock لـ sealed class بـ Mockito في الـ instrumented tests، أو ClassLoader مخصص، أو أداة instrumentation بتلعب في الـ bytecode. وحدّث Espresso و Robolectric. وفي Photo Picker بقى فيه tile للكاميرا جوه الـ grid وتحويل HEIF لـ JPEG. والحدود دي هتنزل تدريجي خلال الـ Beta، فممكن متلاقيهاش على جهازك من أول يوم.\n\nتطبيقك عنده foreground service شغالة في نفس process الـ UI؟\n\nزكاة العلم نشره.\n\n#Android #Android18 #Memory #Performance #mo3talogy",
+    "summary_ar": "تفتح الكاميرا ثواني وترجع لتطبيقك، تلاقيه بيبدأ من الأول بشاشة الـ splash. ده غالبًا مش ذنب تطبيقك لوحده، ده ذاكرة ضايعة في الخلفية، و Android 18 جاي يحاول يحلها 🧠\n\nجوجل نزّلت أول Beta من Android 18، وهو API level 38 والإصدار الكبير السنوي اللي فيه behavior changes ممكن تكسر حاجات. والـ Beta بقت بتنزل كل أسبوعين تقريبًا، والـ Platform Stability مستهدفة في فبراير. وأهم حاجة في Beta 1 حدود ذاكرة soft لكل process شغال فيه service من غير UI ظاهر، زي dataSync و mediaPlayback و location.\n\nالحد ده مش بيقتل التطبيق. لما تعدّيه، الـ kernel بيشيل الصفحات الباردة من RAM، زي كود و assets مش مستخدمة، وبيضغط الـ heap الخامل في zRAM. والـ processes اللي فيها UI ظاهر، أو services من نوع camera و microphone و phoneCall مستثناة. وتقدر تشوف الحدود بأمر adb shell am memory-limiter status، وتجرّب حد يدوي على process معين.\n\nخد بالك من الحاجات اللي ممكن تكسر عندك: أي mock لـ sealed class بـ Mockito في الـ instrumented tests، أو ClassLoader مخصص، أو أداة instrumentation بتلعب في الـ bytecode. وحدّث Espresso و Robolectric. وفي Photo Picker بقى فيه tile للكاميرا جوه الـ grid وتحويل HEIF لـ JPEG. والحدود دي هتنزل تدريجي خلال الـ Beta، فممكن متلاقيهاش على جهازك من أول يوم.\n\nتطبيقك عنده foreground service شغالة في نفس process الـ UI؟",
+    "summary_en": "Android 18 Beta 1 (API level 38) is the annual major SDK release with planned app-breaking behavior changes, now shipping biweekly with Platform Stability targeted for February. It rolls out per-process soft memory limits for processes running services without visible UI: crossing them triggers kernel reclaim and zRAM, not a kill, and camera, microphone and phoneCall types are exempt. The lock-free MessageQueue now applies to every app, time-based GC is default in ART, ART enforces sealed class rules at load time, and synchronizing on value-based classes is disallowed when targeting Android 18. Photo Picker gains an inline camera tile and HEIF to JPEG conversion.",
+    "url": "https://developer.android.com/blog/posts/the-first-beta-of-android-18",
+    "image": "assets/images/articles/kw540-aw756-the-first-beta-of-android-18-soft-memory-limits-and-runtime-changes.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-the-first-beta-of-android-18-soft-memory-limits-and-runtime-changes.svg"
+    ],
+    "explainers": [
+      {
+        "term": "soft memory limit",
+        "explanation": "حد ذاكرة لو عدّيته النظام بيرجّع الذاكرة الباردة بدل ما يقتل التطبيق."
+      },
+      {
+        "term": "zRAM",
+        "explanation": "جزء من الـ RAM بيتخزن فيه البيانات مضغوطة بدل ما تترمي."
+      },
+      {
+        "term": "lock-free",
+        "explanation": "طريقة تنظيم بتخلي كذا thread يشتغلوا على نفس البيانات من غير ما يستنوا بعض على lock."
+      },
+      {
+        "term": "foreground service",
+        "explanation": "شغل في الخلفية النظام بيعتبره مهم، وبيظهر للمستخدم notification بيه."
+      },
+      {
+        "term": "value-based class",
+        "explanation": "نوع زي Integer قيمته هي هويته، فمينفعش تعتمد على إنه object مميز."
+      }
+    ],
+    "linkedin_body": "تفتح الكاميرا ثواني وترجع لتطبيقك، تلاقيه بيبدأ من الأول بشاشة الـ splash. ده غالبًا مش ذنب تطبيقك لوحده، ده ذاكرة ضايعة في الخلفية، و Android 18 جاي يحاول يحلها 🧠\n\nجوجل نزّلت أول Beta من Android 18، وهو API level 38 والإصدار الكبير السنوي اللي فيه behavior changes ممكن تكسر حاجات. والـ Beta بقت بتنزل كل أسبوعين تقريبًا، والـ Platform Stability مستهدفة في فبراير. وأهم حاجة في Beta 1 حدود ذاكرة soft لكل process شغال فيه service من غير UI ظاهر، زي dataSync و mediaPlayback و location.\n\nالحد ده مش بيقتل التطبيق. لما تعدّيه، الـ kernel بيشيل الصفحات الباردة من RAM، زي كود و assets مش مستخدمة، وبيضغط الـ heap الخامل في zRAM. والـ processes اللي فيها UI ظاهر، أو services من نوع camera و microphone و phoneCall مستثناة. وتقدر تشوف الحدود بأمر adb shell am memory-limiter status، وتجرّب حد يدوي على process معين.\n\nوفي الـ runtime: الـ MessageQueue بقت lock-free لكل التطبيقات مهما كان targetSdk، وأي SDK بيعمل reflection على fields خاصة زي mMessages هيلاقيها null. والـ garbage collection بقى بيشتغل حسب الوقت by default بدل حدود البايتات، فبلاش تنادي System . gc يدوي. و ART بقى بيفرض قواعد الـ sealed classes وقت التحميل، ومبقاش ينفع تعمل synchronized على value-based classes زي Integer لو بتستهدف Android 18.\n\nخد بالك من الحاجات اللي ممكن تكسر عندك: أي mock لـ sealed class بـ Mockito في الـ instrumented tests، أو ClassLoader مخصص، أو أداة instrumentation بتلعب في الـ bytecode. وحدّث Espresso و Robolectric. وفي Photo Picker بقى فيه tile للكاميرا جوه الـ grid وتحويل HEIF لـ JPEG. والحدود دي هتنزل تدريجي خلال الـ Beta، فممكن متلاقيهاش على جهازك من أول يوم.\n\nلو تطبيقك فيه foreground service في نفس process الـ UI، جرّب على Beta 1 بحد يدوي من memory-limiter وشوف الـ service بتبطّأ ولا لأ. ولو بطّأت، فكّر تنقلها لـ process خفيف، أو تحرر الـ bitmaps والـ caches في onStop. وابحث في الكود عن synchronized على Integer أو Boolean قبل ما ترفع الـ targetSdk.\n\nتطبيقك عنده foreground service شغالة في نفس process الـ UI؟\n\nزكاة العلم نشره.\n\n#Android #Android18 #Memory #Performance #mo3talogy"
+  },
+  {
+    "title": "مكتبة Haze 2.2: زجاج Glass بزوايا continuous وحواف أوضح، وزرار بيكبر تحت صباعك",
+    "date": "2026-12-07T08:53:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Jetpack Compose",
+      "Haze",
+      "Glass"
+    ],
+    "content": "تأثير الزجاج في الـ UI شكله حلو لحد ما الكارت يعدّي فوق خلفية ألوانها قريبة منه، ساعتها الحافة بتختفي ومبقتش عارف الكارت بيخلص فين. الإصدار الجديد من Haze ركّز على النقطة دي بالظبط ✨\n\nالكاتب Chris Banes بيعرض Haze 2.2، المكتبة اللي بتعمل background blur وتأثير Glass في Jetpack Compose و Compose Multiplatform. بعد ما 2.1 خلّى Glass stable وخلّى الأسطح تلتحم ببعض وهي بتتحرك، 2.2 أغلب تغييراته في الحواف. الزوايا بقت continuous بـ ١٦ dp by default، والـ mask والانكسار والإضاءة كلهم ماشيين على الشكل الجديد.\n\nوبقى فيه rim highlight، يعني لمعة على الحافة من فوق وتحت جوه الشكل، و edge outline، خط غامق رفيع برّه الشكل وأقوى على الجنبين. ولو سطحين اتلحموا في hazeGlassContainer، اللمعة والخط بيمشوا على الشكل المشترك. ولو عايز الزوايا القديمة، GlassDefaults . shape بقت deprecated، واستخدم RoundedCornerShape بـ ١٦ dp.\n\nوالفرق بين Regular و Clear بقى أوضح: Regular بيغبّش الخلفية أكتر كل ما السطح يكبر، وده مناسب للوحة فيها نص فوق خلفية زحمة، و Clear بيفضل التغبيش خفيف حتى على كارت كبير، فمناسب لـ controls فوق صورة أو فيديو. وبقى فيه تأثير جديد: الزرار يكبر لحد ١٫٢ مرة لما تضغط عليه من غير ما يغيّر مقاسه في الـ layout.\n\nخد بالك إن الـ custom styles بتورث الحواف الجديدة من Regular، فبعد الترقية هتلاقي اللمعة والخط ظهروا عندك، وتقدر تقفلهم بـ rimHighlight و edgeOutline. وعلى Android 12 و 12L الـ fallback بقى بيغبّش فعلًا من غير انكسار. وفي الأداء، ٩ أسطح Glass خدوا وقت CPU أقل بحوالي ٢١٪ على Pixel 6.\n\nإنت بتستخدم تأثير الزجاج في تطبيقك، ولا شايفه موضة وهتعدّي؟\n\nزكاة العلم نشره.\n\n#JetpackCompose #Haze #ComposeMultiplatform #Graphics #mo3talogy",
+    "summary_ar": "تأثير الزجاج في الـ UI شكله حلو لحد ما الكارت يعدّي فوق خلفية ألوانها قريبة منه، ساعتها الحافة بتختفي ومبقتش عارف الكارت بيخلص فين. الإصدار الجديد من Haze ركّز على النقطة دي بالظبط ✨\n\nالكاتب Chris Banes بيعرض Haze 2.2، المكتبة اللي بتعمل background blur وتأثير Glass في Jetpack Compose و Compose Multiplatform. بعد ما 2.1 خلّى Glass stable وخلّى الأسطح تلتحم ببعض وهي بتتحرك، 2.2 أغلب تغييراته في الحواف. الزوايا بقت continuous بـ ١٦ dp by default، والـ mask والانكسار والإضاءة كلهم ماشيين على الشكل الجديد.\n\nوبقى فيه rim highlight، يعني لمعة على الحافة من فوق وتحت جوه الشكل، و edge outline، خط غامق رفيع برّه الشكل وأقوى على الجنبين. ولو سطحين اتلحموا في hazeGlassContainer، اللمعة والخط بيمشوا على الشكل المشترك. ولو عايز الزوايا القديمة، GlassDefaults . shape بقت deprecated، واستخدم RoundedCornerShape بـ ١٦ dp.\n\nخد بالك إن الـ custom styles بتورث الحواف الجديدة من Regular، فبعد الترقية هتلاقي اللمعة والخط ظهروا عندك، وتقدر تقفلهم بـ rimHighlight و edgeOutline. وعلى Android 12 و 12L الـ fallback بقى بيغبّش فعلًا من غير انكسار. وفي الأداء، ٩ أسطح Glass خدوا وقت CPU أقل بحوالي ٢١٪ على Pixel 6.\n\nإنت بتستخدم تأثير الزجاج في تطبيقك، ولا شايفه موضة وهتعدّي؟",
+    "summary_en": "Chris Banes introduces Haze 2.2, the blur and Glass library for Jetpack Compose and Compose Multiplatform. Glass now uses continuous 16 dp corners by default, with mask, refraction and lighting following the shape, plus a rim highlight inside the edge and a thin dark outline outside it, also on merged hazeGlassContainer shapes. Regular blurs more as a surface grows, while Clear keeps the blur shallow for controls over photos or video. Glass buttons can grow up to 1.2x on press without changing layout size. Android 12 fallbacks now blur, and wide Glass blurs used about 21% less CPU frame time on a Pixel 6.",
+    "url": "https://chrisbanes.me/posts/haze-2.2.0/",
+    "image": "assets/images/articles/kw540-aw756-haze-2-2-a-new-look-for-glass.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-haze-2-2-a-new-look-for-glass.svg"
+    ],
+    "explainers": [
+      {
+        "term": "Glass",
+        "explanation": "تأثير بيخلي السطح شكله زجاج، بيغبّش اللي وراه ويكسر الضوء عليه."
+      },
+      {
+        "term": "continuous corners",
+        "explanation": "زوايا منحنيتها بتدخل في الجنب بنعومة بدل ربع دايرة."
+      },
+      {
+        "term": "rim highlight",
+        "explanation": "لمعة رفيعة على حافة السطح من جوه."
+      },
+      {
+        "term": "fallback",
+        "explanation": "الطريقة البديلة اللي بتشتغل على الأجهزة اللي مش بتدعم التأثير الكامل."
+      },
+      {
+        "term": "refraction",
+        "explanation": "انكسار الصورة اللي ورا الزجاج كأنها بتتشاف من خلال عدسة."
+      }
+    ],
+    "linkedin_body": "تأثير الزجاج في الـ UI شكله حلو لحد ما الكارت يعدّي فوق خلفية ألوانها قريبة منه، ساعتها الحافة بتختفي ومبقتش عارف الكارت بيخلص فين. الإصدار الجديد من Haze ركّز على النقطة دي بالظبط ✨\n\nالكاتب Chris Banes بيعرض Haze 2.2، المكتبة اللي بتعمل background blur وتأثير Glass في Jetpack Compose و Compose Multiplatform. بعد ما 2.1 خلّى Glass stable وخلّى الأسطح تلتحم ببعض وهي بتتحرك، 2.2 أغلب تغييراته في الحواف. الزوايا بقت continuous بـ ١٦ dp by default، والـ mask والانكسار والإضاءة كلهم ماشيين على الشكل الجديد.\n\nوبقى فيه rim highlight، يعني لمعة على الحافة من فوق وتحت جوه الشكل، و edge outline، خط غامق رفيع برّه الشكل وأقوى على الجنبين. ولو سطحين اتلحموا في hazeGlassContainer، اللمعة والخط بيمشوا على الشكل المشترك. ولو عايز الزوايا القديمة، GlassDefaults . shape بقت deprecated، واستخدم RoundedCornerShape بـ ١٦ dp.\n\nوالفرق بين Regular و Clear بقى أوضح: Regular بيغبّش الخلفية أكتر كل ما السطح يكبر، وده مناسب للوحة فيها نص فوق خلفية زحمة، و Clear بيفضل التغبيش خفيف حتى على كارت كبير، فمناسب لـ controls فوق صورة أو فيديو. وبقى فيه تأثير جديد: الزرار يكبر لحد ١٫٢ مرة لما تضغط عليه من غير ما يغيّر مقاسه في الـ layout.\n\nخد بالك إن الـ custom styles بتورث الحواف الجديدة من Regular، فبعد الترقية هتلاقي اللمعة والخط ظهروا عندك، وتقدر تقفلهم بـ rimHighlight و edgeOutline. وعلى Android 12 و 12L الـ fallback بقى بيغبّش فعلًا من غير انكسار. وفي الأداء، ٩ أسطح Glass خدوا وقت CPU أقل بحوالي ٢١٪ على Pixel 6.\n\nقبل ما ترقّي، خد screenshot للشاشات اللي فيها Glass وقارنها بعد الترقية، لأن الحواف الجديدة هتظهر لوحدها في الـ styles بتاعتك. ولو عندك أزرار Glass، جرّب pressed scale صغير الأول، وخلي بالك إن الـ parent اللي بيعمل clip هيقص الكبر ده.\n\nإنت بتستخدم تأثير الزجاج في تطبيقك، ولا شايفه موضة وهتعدّي؟\n\nزكاة العلم نشره.\n\n#JetpackCompose #Haze #ComposeMultiplatform #Graphics #mo3talogy"
+  },
+  {
+    "title": "قياس طاقة الـ GPU مش بس الـ jank: إزاي الـ frame time شكله تمام والـ GPU بيصرف الضعف",
+    "date": "2026-12-07T08:52:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Performance",
+      "GPU",
+      "Macrobenchmark"
+    ],
+    "content": "الـ benchmark بيقول مفيش jank، والـ frame time ممتاز، فبتعتبر الشاشة سريعة. بس ممكن الـ GPU يكون بيشتغل ضعف الشغل والبطارية هي اللي بتدفع، ومحدش شايف 🔋\n\nالكاتب Chris Banes لقى ده في Haze نفسها: لما سطحين Glass بيلتحموا في container واحد، طاقة الـ GPU على Pixel 8a زادت تقريبًا الضعف، من ٤٧ لحوالي ١٠٢ ملّي وات على ٦٠ Hz، ومع ٤ أسطح وصلت حوالي ١٤٥. ومع ذلك FrameTimingMetric كانت شايفة كل حاجة تمام، ووقت الـ CPU كان أقل كمان.\n\nالسبب إن frameDurationCpuMs بيقيس شغل الـ CPU بس، والـ GPU بيشتغل بعده. ولما شغل الـ GPU يتقل، الـ governor بيرفع الـ clock عشان الفريمات تفضل في معادها، فبدل ما تشوف jank بتشوف بطارية بتخلص. والـ clock فعلًا طلع من ٧٦ لـ ١٧٤ ميجاهرتز على ٦٠ Hz.\n\nوعشان تقيسها عندك: أجهزة Pixel من 6 وطالع فيها power rails بتقيس طاقة كل جزء لوحده. تبدأ بـ Power Profiler في Android Studio، وبعدها trace في Perfetto فيه power rails وفئة gfx، وبعدين تحطها في Macrobenchmark بـ PowerMetric و TraceSectionMetric على waitForever، وده وقت انتظار thread اسمه GPU completion.\n\nخد بالك من تفاصيل مش واضحة: PowerMetric تجريبي ومحتاج API 29 وجهاز فيه rails، و powerComponentGpuUw اسمه بيقول microwatts بس في 1.6.0-alpha02 بيرجّع milliwatts. والأرقام بتتغير مع الحرارة والجلسة، فقارن كل build بـ control في نفس الجولة. وبالطريقة دي Haze دخّلت ٣ تحسينات قللت طاقة الـ GPU لحد ١٦٪.\n\nإنت بتقيس استهلاك البطارية في الـ performance tests بتاعتك، ولا بتكتفي بالـ jank؟\n\nزكاة العلم نشره.\n\n#Android #Performance #Perfetto #Haze #mo3talogy",
+    "summary_ar": "الـ benchmark بيقول مفيش jank، والـ frame time ممتاز، فبتعتبر الشاشة سريعة. بس ممكن الـ GPU يكون بيشتغل ضعف الشغل والبطارية هي اللي بتدفع، ومحدش شايف 🔋\n\nالكاتب Chris Banes لقى ده في Haze نفسها: لما سطحين Glass بيلتحموا في container واحد، طاقة الـ GPU على Pixel 8a زادت تقريبًا الضعف، من ٤٧ لحوالي ١٠٢ ملّي وات على ٦٠ Hz، ومع ٤ أسطح وصلت حوالي ١٤٥. ومع ذلك FrameTimingMetric كانت شايفة كل حاجة تمام، ووقت الـ CPU كان أقل كمان.\n\nالسبب إن frameDurationCpuMs بيقيس شغل الـ CPU بس، والـ GPU بيشتغل بعده. ولما شغل الـ GPU يتقل، الـ governor بيرفع الـ clock عشان الفريمات تفضل في معادها، فبدل ما تشوف jank بتشوف بطارية بتخلص. والـ clock فعلًا طلع من ٧٦ لـ ١٧٤ ميجاهرتز على ٦٠ Hz.\n\nخد بالك من تفاصيل مش واضحة: PowerMetric تجريبي ومحتاج API 29 وجهاز فيه rails، و powerComponentGpuUw اسمه بيقول microwatts بس في 1.6.0-alpha02 بيرجّع milliwatts. والأرقام بتتغير مع الحرارة والجلسة، فقارن كل build بـ control في نفس الجولة. وبالطريقة دي Haze دخّلت ٣ تحسينات قللت طاقة الـ GPU لحد ١٦٪.\n\nإنت بتقيس استهلاك البطارية في الـ performance tests بتاعتك، ولا بتكتفي بالـ jank؟",
+    "summary_en": "In Haze's Glass benchmarks on a Pixel 8a, merging two Glass surfaces roughly doubled GPU power (47 to about 102 mW at 60 Hz) while FrameTimingMetric showed no jank and even lower CPU time, because the GPU governor raised the clock to keep frames on time. Chris Banes shows how to see that cost: Android Studio's Power Profiler, a Perfetto trace with power rails and the gfx category, and Macrobenchmark's PowerMetric plus a TraceSectionMetric on the GPU completion wait. He covers gotchas (PowerMetric reports mW despite its name in 1.6.0-alpha02), paired same-round comparisons against a control, and how shader analysis led to fixes cutting GPU power by up to 16%.",
+    "url": "https://chrisbanes.me/posts/gpu-power-not-just-jank/",
+    "image": "assets/images/articles/kw540-aw756-measuring-gpu-power-not-just-jank.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-measuring-gpu-power-not-just-jank.svg"
+    ],
+    "explainers": [
+      {
+        "term": "jank",
+        "explanation": "تقطيع في الحركة لما فريم يتأخر عن معاده."
+      },
+      {
+        "term": "GPU governor",
+        "explanation": "الجزء اللي بيرفع وينزّل سرعة الـ GPU حسب الحمل."
+      },
+      {
+        "term": "power rails",
+        "explanation": "عدّادات في الجهاز بتقيس الطاقة اللي كل جزء زي الـ GPU والـ CPU صرفها."
+      },
+      {
+        "term": "Macrobenchmark",
+        "explanation": "مكتبة بتقيس أداء التطبيق من برّه وهو شغال بسيناريو حقيقي."
+      },
+      {
+        "term": "Perfetto",
+        "explanation": "أداة trace بتسجّل اللي حصل في الجهاز وتعرضه على خط زمني."
+      }
+    ],
+    "linkedin_body": "الـ benchmark بيقول مفيش jank، والـ frame time ممتاز، فبتعتبر الشاشة سريعة. بس ممكن الـ GPU يكون بيشتغل ضعف الشغل والبطارية هي اللي بتدفع، ومحدش شايف 🔋\n\nالكاتب Chris Banes لقى ده في Haze نفسها: لما سطحين Glass بيلتحموا في container واحد، طاقة الـ GPU على Pixel 8a زادت تقريبًا الضعف، من ٤٧ لحوالي ١٠٢ ملّي وات على ٦٠ Hz، ومع ٤ أسطح وصلت حوالي ١٤٥. ومع ذلك FrameTimingMetric كانت شايفة كل حاجة تمام، ووقت الـ CPU كان أقل كمان.\n\nالسبب إن frameDurationCpuMs بيقيس شغل الـ CPU بس، والـ GPU بيشتغل بعده. ولما شغل الـ GPU يتقل، الـ governor بيرفع الـ clock عشان الفريمات تفضل في معادها، فبدل ما تشوف jank بتشوف بطارية بتخلص. والـ clock فعلًا طلع من ٧٦ لـ ١٧٤ ميجاهرتز على ٦٠ Hz.\n\nوعشان تقيسها عندك: أجهزة Pixel من 6 وطالع فيها power rails بتقيس طاقة كل جزء لوحده. تبدأ بـ Power Profiler في Android Studio، وبعدها trace في Perfetto فيه power rails وفئة gfx، وبعدين تحطها في Macrobenchmark بـ PowerMetric و TraceSectionMetric على waitForever، وده وقت انتظار thread اسمه GPU completion.\n\nخد بالك من تفاصيل مش واضحة: PowerMetric تجريبي ومحتاج API 29 وجهاز فيه rails، و powerComponentGpuUw اسمه بيقول microwatts بس في 1.6.0-alpha02 بيرجّع milliwatts. والأرقام بتتغير مع الحرارة والجلسة، فقارن كل build بـ control في نفس الجولة. وبالطريقة دي Haze دخّلت ٣ تحسينات قللت طاقة الـ GPU لحد ١٦٪.\n\nلو عندك شاشة فيها blur أو shaders أو animations تقيلة، ضيف PowerMetric للـ benchmark بتاعها جنب FrameTimingMetric، واحمي الإضافة بـ deviceSupportsHighPrecisionTracking عشان باقي الأجهزة تكمّل. وشغّل الـ builds بترتيب عشوائي في كل جولة، واستنى الموبايل يبرد قبل كل تشغيل.\n\nإنت بتقيس استهلاك البطارية في الـ performance tests بتاعتك، ولا بتكتفي بالـ jank؟\n\nزكاة العلم نشره.\n\n#Android #Performance #Perfetto #Haze #mo3talogy"
+  },
+  {
+    "title": "خدمة Firebase Test Lab هتقفل في ٢٠٢٧: تجربة نقل UI tests بتاعة Firefox لمكان تاني بالأرقام",
+    "date": "2026-12-07T08:51:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "أدوات المطورين",
+    "tags": [
+      "Testing",
+      "Firebase Test Lab",
+      "CI"
+    ],
+    "content": "لو الـ UI tests بتاعتك شغالة على Firebase Test Lab، فعندك قرار لازم تاخده السنة الجاية: جوجل عملت الخدمة deprecated، والتشغيل هيقف ٣٠ سبتمبر ٢٠٢٧. والسؤال: هتروح فين، وهتدفع كام؟ 🧪\n\nفريق Marathon Labs، اللي بيبيع خدمة Marathon Cloud، عمل تجربة على حاجة محدش يقدر يظبطها لصالحه: الـ UI tests بتاعة Firefox for Android، لأن Mozilla بتنشر كل حاجة عن الـ CI بتاعها، من الـ APKs لتقرير التكلفة. والبديل الرسمي هو Developer Device Platform على Google Cloud، وبعد أبريل ٢٠٢٧ الـ emulator هناك هيبقى ٠٫٠٦ دولار للدقيقة، يعني ٣٫٦ دولار في الساعة بدل دولار واحد.\n\nوفي الطريق لقوا حاجة طريفة: الـ test APK بتاع Fenix كان بياخد ١١٨ ثانية بس عشان يعدّ الـ tests، لأن factory بيعيد بناء ١٩٣٩ حالة في كل مرة. و Flank ماكانش بيلاحظ لأنه بيقرا أسماء الـ tests من الـ DEX. وبعد memoization في ٨ سطور، العد بقى ٦ ثواني.\n\nوالأرقام: الـ test الواحد خد في المتوسط ١٫٧٥ ضعف وقته على Test Lab على الـ emulators العادية، ومع emulators أكبر نزل لـ ١٫٣٢. والـ nightly بتاع ٧٨٦ test خلص في ٩ دقايق مقابل ١١٫٢ لـ Test Lab. وفي التكلفة، الـ run الواحد على Test Lab بحوالي ٤ دولار، وعلى DDP بعد أبريل حوالي ١٤٫٥، وعلى Marathon بين ٩ و١٢.\n\nخد بالك إن الكاتب من الشركة اللي بتبيع البديل، وهو قايل ده بوضوح، وأرقامه من كام تشغيل في يوم واحد مش توزيع على سنة. وكمان أول تشغيل على أجهزة باردة خد ٢١ دقيقة بدل ٤. فاعتبره نموذج لإزاي تقيس، مش حكم نهائي مين الأرخص.\n\nالـ UI tests بتاعتك شغالة فين دلوقتي، وهتنقلها لفين؟\n\nزكاة العلم نشره.\n\n#Android #Testing #Firebase #CI #mo3talogy",
+    "summary_ar": "لو الـ UI tests بتاعتك شغالة على Firebase Test Lab، فعندك قرار لازم تاخده السنة الجاية: جوجل عملت الخدمة deprecated، والتشغيل هيقف ٣٠ سبتمبر ٢٠٢٧. والسؤال: هتروح فين، وهتدفع كام؟ 🧪\n\nفريق Marathon Labs، اللي بيبيع خدمة Marathon Cloud، عمل تجربة على حاجة محدش يقدر يظبطها لصالحه: الـ UI tests بتاعة Firefox for Android، لأن Mozilla بتنشر كل حاجة عن الـ CI بتاعها، من الـ APKs لتقرير التكلفة. والبديل الرسمي هو Developer Device Platform على Google Cloud، وبعد أبريل ٢٠٢٧ الـ emulator هناك هيبقى ٠٫٠٦ دولار للدقيقة، يعني ٣٫٦ دولار في الساعة بدل دولار واحد.\n\nوفي الطريق لقوا حاجة طريفة: الـ test APK بتاع Fenix كان بياخد ١١٨ ثانية بس عشان يعدّ الـ tests، لأن factory بيعيد بناء ١٩٣٩ حالة في كل مرة. و Flank ماكانش بيلاحظ لأنه بيقرا أسماء الـ tests من الـ DEX. وبعد memoization في ٨ سطور، العد بقى ٦ ثواني.\n\nخد بالك إن الكاتب من الشركة اللي بتبيع البديل، وهو قايل ده بوضوح، وأرقامه من كام تشغيل في يوم واحد مش توزيع على سنة. وكمان أول تشغيل على أجهزة باردة خد ٢١ دقيقة بدل ٤. فاعتبره نموذج لإزاي تقيس، مش حكم نهائي مين الأرخص.\n\nالـ UI tests بتاعتك شغالة فين دلوقتي، وهتنقلها لفين؟",
+    "summary_en": "Firebase Test Lab is deprecated and test executions stop on September 30, 2027; its successor, Developer Device Platform, will charge $0.06 per emulator minute after April 2027 ($3.60 an hour versus $1). Marathon Labs, which sells Marathon Cloud and says so, mirrored Mozilla's public Firefox suites. Fenix's test listing took 118 s because a factory rebuilt 1,939 generated cases per shard; an eight-line memoization cut it to 6.2 s. Per-test time was 1.75x Test Lab on standard emulators and 1.32x on larger ones; the 786-test nightly finished in 9.0 min versus an 11.2 min p50. Cost per run: about $4 on Test Lab, $14.58 on DDP after April, $10 to $12 on Marathon. Cold starts took 21 minutes.",
+    "url": "https://blog.marathonlabs.io/blog/firefox-ci-after-firebase-test-lab/",
+    "image": "assets/images/articles/kw540-aw756-running-firefox-s-ci-suites-on-marathon-cloud-before-firebase-test-lab-shuts-down.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-running-firefox-s-ci-suites-on-marathon-cloud-before-firebase-test-lab-shuts-down.svg"
+    ],
+    "explainers": [
+      {
+        "term": "instrumentation tests",
+        "explanation": "اختبارات بتشتغل على جهاز أو emulator وبتحرّك التطبيق بنفسها."
+      },
+      {
+        "term": "sharding",
+        "explanation": "تقسيم الـ tests على كذا جهاز عشان يخلصوا في وقت أقل."
+      },
+      {
+        "term": "device minutes",
+        "explanation": "مجموع الدقايق اللي كل الأجهزة اشتغلتها في الـ run، وده اللي بيتحاسب عليه."
+      },
+      {
+        "term": "memoization",
+        "explanation": "إنك تحفظ نتيجة حساب أول مرة وترجّعها بدل ما تحسبها تاني."
+      },
+      {
+        "term": "p50 و p90",
+        "explanation": "الوسيط، والقيمة اللي ٩٠٪ من التشغيلات بتبقى تحتها."
+      }
+    ],
+    "linkedin_body": "لو الـ UI tests بتاعتك شغالة على Firebase Test Lab، فعندك قرار لازم تاخده السنة الجاية: جوجل عملت الخدمة deprecated، والتشغيل هيقف ٣٠ سبتمبر ٢٠٢٧. والسؤال: هتروح فين، وهتدفع كام؟ 🧪\n\nفريق Marathon Labs، اللي بيبيع خدمة Marathon Cloud، عمل تجربة على حاجة محدش يقدر يظبطها لصالحه: الـ UI tests بتاعة Firefox for Android، لأن Mozilla بتنشر كل حاجة عن الـ CI بتاعها، من الـ APKs لتقرير التكلفة. والبديل الرسمي هو Developer Device Platform على Google Cloud، وبعد أبريل ٢٠٢٧ الـ emulator هناك هيبقى ٠٫٠٦ دولار للدقيقة، يعني ٣٫٦ دولار في الساعة بدل دولار واحد.\n\nوفي الطريق لقوا حاجة طريفة: الـ test APK بتاع Fenix كان بياخد ١١٨ ثانية بس عشان يعدّ الـ tests، لأن factory بيعيد بناء ١٩٣٩ حالة في كل مرة. و Flank ماكانش بيلاحظ لأنه بيقرا أسماء الـ tests من الـ DEX. وبعد memoization في ٨ سطور، العد بقى ٦ ثواني.\n\nوالأرقام: الـ test الواحد خد في المتوسط ١٫٧٥ ضعف وقته على Test Lab على الـ emulators العادية، ومع emulators أكبر نزل لـ ١٫٣٢. والـ nightly بتاع ٧٨٦ test خلص في ٩ دقايق مقابل ١١٫٢ لـ Test Lab. وفي التكلفة، الـ run الواحد على Test Lab بحوالي ٤ دولار، وعلى DDP بعد أبريل حوالي ١٤٫٥، وعلى Marathon بين ٩ و١٢.\n\nخد بالك إن الكاتب من الشركة اللي بتبيع البديل، وهو قايل ده بوضوح، وأرقامه من كام تشغيل في يوم واحد مش توزيع على سنة. وكمان أول تشغيل على أجهزة باردة خد ٢١ دقيقة بدل ٤. فاعتبره نموذج لإزاي تقيس، مش حكم نهائي مين الأرخص.\n\nابدأ من دلوقتي بحساب الـ device minutes اللي بتدفعها على Test Lab في الشهر، واضربها في سعر DDP الجديد عشان تعرف الفرق. وجرّب نفس الـ suite على بديلين على الأقل بنفس الـ test selection، وبص كمان على وقت عدّ الـ tests، ممكن يكون فيه factory بيضيّع دقيقتين في كل run.\n\nالـ UI tests بتاعتك شغالة فين دلوقتي، وهتنقلها لفين؟\n\nزكاة العلم نشره.\n\n#Android #Testing #Firebase #CI #mo3talogy"
+  },
+  {
+    "title": "إيه اللي يتكتب shared بـ Kotlin، وإيه اللي يفضل native؟ تجربة تطبيق وظايف remote",
+    "date": "2026-12-07T08:50:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "KMP",
+      "Architecture",
+      "iOS"
+    ],
+    "content": "أكتر سؤال بيتسأل في KMP: أشارك قد إيه؟ الـ UI كمان ولا لأ؟ ومطوّر عنده تطبيق شغال على iPhone و Android والويب من ٢٠٢٠ عنده قاعدة بسيطة جدًا للإجابة 🧭\n\nالكاتب Manuel صاحب تطبيق AnywhereRoles بيقول: لو التطبيقين لازم يدّوا نفس الإجابة، الإجابة دي تتحسب مرة واحدة في الكود المشترك. ولو الموضوع عن إحساس التطبيق، يفضل native. ومثال: كارت الوظيفة بيكتب «اتنشرت من يومين، واتراجعت من ٣ ساعات»، وكان Android و iPhone مختلفين فيها. دلوقتي function مشتركة بتقرر هتعرض إيه، وكل منصة بتحوّل المدة لكلام بالـ formatter بتاعها.\n\nونفس الكلام في العَلَم اللي جنب مكان الوظيفة: function واحدة بتقرا النص وتطلّع الدول وتختار عَلَم أو كرة أرضية أو ولا حاجة، وجدول الـ paywall بقى data في الـ module المشترك. وغير كده الـ module فيه الحاجات المعتادة: database و network و repositories و use cases، والـ state بتاعة كل شاشة، و Koin للـ injection. و Android بيرسم بـ Compose، و iPhone بـ SwiftUI.\n\nوما حاولش يشارك الـ UI خالص: الـ navigation والـ sheets والـ share dialogs كلها native. وحتى أحداث الـ calendar: الكود المشترك بيبني العنوان والمدة والتذكير بس، و iPhone بيستخدم صلاحية الكتابة فقط، فالتطبيق عمره ما يقدر يقرا الـ calendar بتاعك.\n\nوخد بالك من الأجزاء اللي وجعته: الـ CI عنده Linux بس، فبيتأكد إن كود iOS بيعمل compile من غير ما يشغّل الـ tests، فاتكسر مرتين على الـ Mac. و Kotlin/Native مش الـ JVM: اسم test فيه comma جوه backticks اترفض، و regex فيه Unicode class اتجاهل جزء منه على iOS. وفي الكومنتات حد اقترح target اسمه linuxX64 يشغّل الـ tests المشتركة بـ Kotlin/Native على Linux، والكاتب قال هيجرّبه.\n\nإنت بتشارك الـ UI في مشروع KMP، ولا بتشارك المنطق بس؟\n\nزكاة العلم نشره.\n\n#KMP #Kotlin #iOS #Architecture #mo3talogy",
+    "summary_ar": "أكتر سؤال بيتسأل في KMP: أشارك قد إيه؟ الـ UI كمان ولا لأ؟ ومطوّر عنده تطبيق شغال على iPhone و Android والويب من ٢٠٢٠ عنده قاعدة بسيطة جدًا للإجابة 🧭\n\nالكاتب Manuel صاحب تطبيق AnywhereRoles بيقول: لو التطبيقين لازم يدّوا نفس الإجابة، الإجابة دي تتحسب مرة واحدة في الكود المشترك. ولو الموضوع عن إحساس التطبيق، يفضل native. ومثال: كارت الوظيفة بيكتب «اتنشرت من يومين، واتراجعت من ٣ ساعات»، وكان Android و iPhone مختلفين فيها. دلوقتي function مشتركة بتقرر هتعرض إيه، وكل منصة بتحوّل المدة لكلام بالـ formatter بتاعها.\n\nونفس الكلام في العَلَم اللي جنب مكان الوظيفة: function واحدة بتقرا النص وتطلّع الدول وتختار عَلَم أو كرة أرضية أو ولا حاجة، وجدول الـ paywall بقى data في الـ module المشترك. وغير كده الـ module فيه الحاجات المعتادة: database و network و repositories و use cases، والـ state بتاعة كل شاشة، و Koin للـ injection. و Android بيرسم بـ Compose، و iPhone بـ SwiftUI.\n\nوخد بالك من الأجزاء اللي وجعته: الـ CI عنده Linux بس، فبيتأكد إن كود iOS بيعمل compile من غير ما يشغّل الـ tests، فاتكسر مرتين على الـ Mac. و Kotlin/Native مش الـ JVM: اسم test فيه comma جوه backticks اترفض، و regex فيه Unicode class اتجاهل جزء منه على iOS. وفي الكومنتات حد اقترح target اسمه linuxX64 يشغّل الـ tests المشتركة بـ Kotlin/Native على Linux، والكاتب قال هيجرّبه.\n\nإنت بتشارك الـ UI في مشروع KMP، ولا بتشارك المنطق بس؟",
+    "summary_en": "Manuel's rule for AnywhereRoles, a remote jobs app on iPhone, Android and the web: if both apps must give the same answer, compute it once in shared Kotlin; if it is about how the app feels, keep it native. Shared code now decides job-age labels, location flags and the paywall table, alongside the database, networking, repositories, use cases and screen state with Koin. UI, navigation, sheets and calendar integration stay native, with Compose and SwiftUI. Pain points: Linux-only CI that never runs shared tests on iOS, and Kotlin/Native differences in test names and regex. A commenter suggests a linuxX64 target to run common tests on Kotlin/Native in CI.",
+    "url": "https://dev.to/noloman/what-i-put-in-shared-kotlin-code-and-what-i-kept-native-in-a-remote-jobs-app-4b9a",
+    "image": "assets/images/articles/kw540-aw756-what-i-put-in-shared-kotlin-code-and-what-i-kept-native-in-a-remote-jobs-app.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-what-i-put-in-shared-kotlin-code-and-what-i-kept-native-in-a-remote-jobs-app.svg"
+    ],
+    "explainers": [
+      {
+        "term": "shared code",
+        "explanation": "كود مكتوب مرة واحدة وبيستخدمه أكتر من تطبيق."
+      },
+      {
+        "term": "native",
+        "explanation": "الكود والـ UI المكتوب بأدوات المنصة نفسها، زي SwiftUI على iOS."
+      },
+      {
+        "term": "Kotlin/Native",
+        "explanation": "الـ compiler اللي بيحوّل Kotlin لكود بيشتغل على iOS من غير JVM."
+      },
+      {
+        "term": "formatter",
+        "explanation": "أداة بتحوّل رقم أو تاريخ لنص مناسب للغة المستخدم."
+      },
+      {
+        "term": "linuxX64",
+        "explanation": "منصة في KMP بتشغّل الكود المشترك كـ native على Linux."
+      }
+    ],
+    "linkedin_body": "أكتر سؤال بيتسأل في KMP: أشارك قد إيه؟ الـ UI كمان ولا لأ؟ ومطوّر عنده تطبيق شغال على iPhone و Android والويب من ٢٠٢٠ عنده قاعدة بسيطة جدًا للإجابة 🧭\n\nالكاتب Manuel صاحب تطبيق AnywhereRoles بيقول: لو التطبيقين لازم يدّوا نفس الإجابة، الإجابة دي تتحسب مرة واحدة في الكود المشترك. ولو الموضوع عن إحساس التطبيق، يفضل native. ومثال: كارت الوظيفة بيكتب «اتنشرت من يومين، واتراجعت من ٣ ساعات»، وكان Android و iPhone مختلفين فيها. دلوقتي function مشتركة بتقرر هتعرض إيه، وكل منصة بتحوّل المدة لكلام بالـ formatter بتاعها.\n\nونفس الكلام في العَلَم اللي جنب مكان الوظيفة: function واحدة بتقرا النص وتطلّع الدول وتختار عَلَم أو كرة أرضية أو ولا حاجة، وجدول الـ paywall بقى data في الـ module المشترك. وغير كده الـ module فيه الحاجات المعتادة: database و network و repositories و use cases، والـ state بتاعة كل شاشة، و Koin للـ injection. و Android بيرسم بـ Compose، و iPhone بـ SwiftUI.\n\nوما حاولش يشارك الـ UI خالص: الـ navigation والـ sheets والـ share dialogs كلها native. وحتى أحداث الـ calendar: الكود المشترك بيبني العنوان والمدة والتذكير بس، و iPhone بيستخدم صلاحية الكتابة فقط، فالتطبيق عمره ما يقدر يقرا الـ calendar بتاعك.\n\nوخد بالك من الأجزاء اللي وجعته: الـ CI عنده Linux بس، فبيتأكد إن كود iOS بيعمل compile من غير ما يشغّل الـ tests، فاتكسر مرتين على الـ Mac. و Kotlin/Native مش الـ JVM: اسم test فيه comma جوه backticks اترفض، و regex فيه Unicode class اتجاهل جزء منه على iOS. وفي الكومنتات حد اقترح target اسمه linuxX64 يشغّل الـ tests المشتركة بـ Kotlin/Native على Linux، والكاتب قال هيجرّبه.\n\nلو بتبدأ مشروع KMP، اكتب من أول يوم ليستة «التطبيقين لازم يتفقوا هنا»، زي حساب الوقت أو الأسعار أو التصنيفات، وحطها في الكود المشترك. ولو الـ CI بتاعك Linux بس، ضيف linuxX64 للـ module المشترك عشان tests الـ Kotlin/Native تتشغّل في كل push.\n\nإنت بتشارك الـ UI في مشروع KMP، ولا بتشارك المنطق بس؟\n\nزكاة العلم نشره.\n\n#KMP #Kotlin #iOS #Architecture #mo3talogy"
+  },
+  {
+    "title": "أداة Library API Watchdog من فريق Kotlin: compiler plugin بيمسك الـ API اللي مش هتعرف تغيّره بعدين",
+    "date": "2026-12-07T08:49:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "أدوات المطورين",
+    "tags": [
+      "Kotlin",
+      "Libraries",
+      "Compiler plugin"
+    ],
+    "content": "لو بتنشر مكتبة، أول ما function تبقى public ويستخدمها حد، كل تغيير فيها بقى breaking change. والمشكلة إن الشكل اللي هيحبسك بيتكتب من أول يوم، وإنت مش واخد بالك 🔒\n\nفريق Kotlin نشر library-api-watchdog، مجموعة checks في الـ compiler لأصحاب المكتبات، بتدوّر على declarations عامة صعب تطوّرها من غير ما تكسر المستخدمين. بتضيف الـ plugin، ولازم تشغّل explicit API mode، وكل check بيطلع compilation error by default، ما عدا الـ API اللي من غير KDoc فبيطلع warning.\n\nأمثلة من الـ checks: data class في الـ API العام، لأن copy و componentN بيكشفوا ليستة الـ properties بالظبط. و enum أو sealed hierarchy، لأن المستخدم ممكن يعمل when شامل عليهم وأي قيمة جديدة تكسر كوده. و Boolean parameter مش مفهوم عند النداء، و Pair و Triple ملهمش معنى ومش هيتطوروا، و mutable collections في الـ signatures، و parameter إجباري بعد اختياري.\n\nوفيه checks للـ Java interop بتشتغل على الـ JVM بس: functions في companion object من غير @JvmStatic، و default parameters من غير @JvmOverloads، وملف فيه top-level functions من غير @file:JvmName، لأن اسم الملف لو اتغير هيكسر الـ binary compatibility لأي حد بيستخدمه من Java.\n\nخد بالك إن أول تشغيل على مكتبة منشورة هيطلّع errors كتير مش هتقدر تصلّحها، لأن الـ API منشور خلاص. وعشان كده فيه task اسمها exemptExistingApi بتعلّم كل اللي موجود بـ annotations من نوع @Intentionally، وبعدها الـ checks تشتغل على الجديد بس. وفيه تقارير HTML و SARIF تقدر توصّلها بـ code scanning.\n\nإنت بتراجع الـ public API بتاع مكتبتك قبل كل release، ولا بتكتشف المشاكل من الـ issues؟\n\nزكاة العلم نشره.\n\n#Kotlin #Compiler #Gradle #OpenSource #mo3talogy",
+    "summary_ar": "لو بتنشر مكتبة، أول ما function تبقى public ويستخدمها حد، كل تغيير فيها بقى breaking change. والمشكلة إن الشكل اللي هيحبسك بيتكتب من أول يوم، وإنت مش واخد بالك 🔒\n\nفريق Kotlin نشر library-api-watchdog، مجموعة checks في الـ compiler لأصحاب المكتبات، بتدوّر على declarations عامة صعب تطوّرها من غير ما تكسر المستخدمين. بتضيف الـ plugin، ولازم تشغّل explicit API mode، وكل check بيطلع compilation error by default، ما عدا الـ API اللي من غير KDoc فبيطلع warning.\n\nأمثلة من الـ checks: data class في الـ API العام، لأن copy و componentN بيكشفوا ليستة الـ properties بالظبط. و enum أو sealed hierarchy، لأن المستخدم ممكن يعمل when شامل عليهم وأي قيمة جديدة تكسر كوده. و Boolean parameter مش مفهوم عند النداء، و Pair و Triple ملهمش معنى ومش هيتطوروا، و mutable collections في الـ signatures، و parameter إجباري بعد اختياري.\n\nخد بالك إن أول تشغيل على مكتبة منشورة هيطلّع errors كتير مش هتقدر تصلّحها، لأن الـ API منشور خلاص. وعشان كده فيه task اسمها exemptExistingApi بتعلّم كل اللي موجود بـ annotations من نوع @Intentionally، وبعدها الـ checks تشتغل على الجديد بس. وفيه تقارير HTML و SARIF تقدر توصّلها بـ code scanning.\n\nإنت بتراجع الـ public API بتاع مكتبتك قبل كل release، ولا بتكتشف المشاكل من الـ issues؟",
+    "summary_en": "library-api-watchdog from the Kotlin team is a set of compiler checks for library authors that flag public API shapes you cannot change later without breaking users. It requires explicit API mode and reports errors by default. Checks cover data classes, exhaustive enums and sealed hierarchies, Boolean and nullable Boolean parameters, Pair and Triple, mutable collections, required parameters after optional ones and stateful classes without equals, plus Java interop checks such as missing @JvmStatic, @JvmOverloads and @file:JvmName. Six exemption mechanisms exist, the exemptExistingApi task annotates an already published API, and reports come in HTML and SARIF.",
+    "url": "https://github.com/Kotlin/Library-API-Watchdog",
+    "image": "assets/images/articles/kw540-aw756-library-api-watchdog-compiler-checks-for-public-apis-that-are-hard-to-evolve.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-library-api-watchdog-compiler-checks-for-public-apis-that-are-hard-to-evolve.svg"
+    ],
+    "explainers": [
+      {
+        "term": "public API",
+        "explanation": "الـ functions والـ classes اللي مستخدمي المكتبة يقدروا يوصلوا لها."
+      },
+      {
+        "term": "explicit API mode",
+        "explanation": "وضع في الـ compiler بيطلب منك تكتب public بنية بدل ما تبقى الافتراضي."
+      },
+      {
+        "term": "breaking change",
+        "explanation": "تغيير بيخلي كود المستخدمين القديم يقف عن الـ compile أو التشغيل."
+      },
+      {
+        "term": "SARIF",
+        "explanation": "صيغة ملف قياسية لنتايج التحليل، بتفهمها أدوات code scanning."
+      },
+      {
+        "term": "exhaustive when",
+        "explanation": "إن الـ when بيغطي كل الحالات من غير else، فأي حالة جديدة بتكسره."
+      }
+    ],
+    "linkedin_body": "لو بتنشر مكتبة، أول ما function تبقى public ويستخدمها حد، كل تغيير فيها بقى breaking change. والمشكلة إن الشكل اللي هيحبسك بيتكتب من أول يوم، وإنت مش واخد بالك 🔒\n\nفريق Kotlin نشر library-api-watchdog، مجموعة checks في الـ compiler لأصحاب المكتبات، بتدوّر على declarations عامة صعب تطوّرها من غير ما تكسر المستخدمين. بتضيف الـ plugin، ولازم تشغّل explicit API mode، وكل check بيطلع compilation error by default، ما عدا الـ API اللي من غير KDoc فبيطلع warning.\n\nأمثلة من الـ checks: data class في الـ API العام، لأن copy و componentN بيكشفوا ليستة الـ properties بالظبط. و enum أو sealed hierarchy، لأن المستخدم ممكن يعمل when شامل عليهم وأي قيمة جديدة تكسر كوده. و Boolean parameter مش مفهوم عند النداء، و Pair و Triple ملهمش معنى ومش هيتطوروا، و mutable collections في الـ signatures، و parameter إجباري بعد اختياري.\n\nوفيه checks للـ Java interop بتشتغل على الـ JVM بس: functions في companion object من غير @JvmStatic، و default parameters من غير @JvmOverloads، وملف فيه top-level functions من غير @file:JvmName، لأن اسم الملف لو اتغير هيكسر الـ binary compatibility لأي حد بيستخدمه من Java.\n\nخد بالك إن أول تشغيل على مكتبة منشورة هيطلّع errors كتير مش هتقدر تصلّحها، لأن الـ API منشور خلاص. وعشان كده فيه task اسمها exemptExistingApi بتعلّم كل اللي موجود بـ annotations من نوع @Intentionally، وبعدها الـ checks تشتغل على الجديد بس. وفيه تقارير HTML و SARIF تقدر توصّلها بـ code scanning.\n\nلو عندك مكتبة على Maven Central، جرّب الـ plugin في branch منفصل، وشغّل exemptExistingApi، وبعدين راجع التقرير مع الفريق: كل @Intentionally ليها سبب حقيقي ولا اتحطت عشان الـ build يعدّي؟ ولو مكتبتك Kotlin بس، اقفل checks الـ Java interop.\n\nإنت بتراجع الـ public API بتاع مكتبتك قبل كل release، ولا بتكتشف المشاكل من الـ issues؟\n\nزكاة العلم نشره.\n\n#Kotlin #Compiler #Gradle #OpenSource #mo3talogy"
+  },
+  {
+    "title": "مكتبة Fast Compose: كود Jetpack Compose بيترسم في ملّي ثواني من غير compiler ولا build",
+    "date": "2026-12-07T08:48:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "أدوات المطورين",
+    "tags": [
+      "Jetpack Compose",
+      "Previews",
+      "Interpreter"
+    ],
+    "content": "تغيّر padding من ٨ لـ ١٢ في Compose، فتستنى الـ compile والـ dex والتثبيت عشان تشوف الفرق. حتى الـ Preview والـ hot reload محتاجين compiler. طب لو الكود اتقرا زي ما المتصفح بيقرا HTML؟ ⚡\n\nالمطوّر Mahmoud Aly بنى Fast Compose، runtime بيشغّل كود Compose من غير compiler خالص. فيه lexer و parser مكتوبين بإيده بـ Kotlin Multiplatform، من غير أي dependency على Kotlin compiler، فبيشتغل على Android و iOS والـ desktop والمتصفح. والـ interpreter بيمشي على الـ syntax tree جوه composition حقيقية، يعني remember والـ state والـ recomposition والـ coroutines هما الـ Compose runtime الحقيقي مش محاكاة.\n\nولما الكود ينادي Text أو Modifier . padding، فيه binding بينادي الـ Compose API الحقيقي بالقيم، فاللي بتشوفه هو اللي Compose بيرسمه بالظبط. وعلى الـ JVM، الـ APIs اللي ملهاش binding بتتشغّل من jars المشروع بالـ reflection، حتى الـ composables بتاعة المكتبات. وأي حاجة مش لاقيها بيحط مكانها placeholder ويطلّع warning.\n\nوبيستخدموه في كذا مكان: playground على الويب، و plugins لـ Android Studio و IntelliJ و VS Code بترسم الـ Previews وإنت بتكتب، و script بيحط Compose حي جوه أي صفحة HTML ثابتة زي التوثيق أو الـ blog. وفيه CLI بيعمل check و render للـ Previews من الـ terminal أو الـ CI، ويشتغل كـ MCP server يستخدمه الـ AI agent وهو بيكتب UI.\n\nخد بالك إن ده interpreter مش compiler، فممكن تلاقي APIs ملهاش binding لسه، خصوصًا برّه الـ JVM. فاعتبره أداة للـ iteration السريع والتوثيق والـ previews، والـ build الحقيقي لسه هو اللي بيقول الكلمة الأخيرة. والرسم بيتحدّث بعد ١٥٠ ملّي ثانية من آخر حرف بتكتبه.\n\nإيه أكتر حاجة بتضايقك في سرعة الـ iteration على Compose دلوقتي؟\n\nزكاة العلم نشره.\n\n#JetpackCompose #ComposeMultiplatform #Previews #DevTools #mo3talogy",
+    "summary_ar": "تغيّر padding من ٨ لـ ١٢ في Compose، فتستنى الـ compile والـ dex والتثبيت عشان تشوف الفرق. حتى الـ Preview والـ hot reload محتاجين compiler. طب لو الكود اتقرا زي ما المتصفح بيقرا HTML؟ ⚡\n\nالمطوّر Mahmoud Aly بنى Fast Compose، runtime بيشغّل كود Compose من غير compiler خالص. فيه lexer و parser مكتوبين بإيده بـ Kotlin Multiplatform، من غير أي dependency على Kotlin compiler، فبيشتغل على Android و iOS والـ desktop والمتصفح. والـ interpreter بيمشي على الـ syntax tree جوه composition حقيقية، يعني remember والـ state والـ recomposition والـ coroutines هما الـ Compose runtime الحقيقي مش محاكاة.\n\nولما الكود ينادي Text أو Modifier . padding، فيه binding بينادي الـ Compose API الحقيقي بالقيم، فاللي بتشوفه هو اللي Compose بيرسمه بالظبط. وعلى الـ JVM، الـ APIs اللي ملهاش binding بتتشغّل من jars المشروع بالـ reflection، حتى الـ composables بتاعة المكتبات. وأي حاجة مش لاقيها بيحط مكانها placeholder ويطلّع warning.\n\nخد بالك إن ده interpreter مش compiler، فممكن تلاقي APIs ملهاش binding لسه، خصوصًا برّه الـ JVM. فاعتبره أداة للـ iteration السريع والتوثيق والـ previews، والـ build الحقيقي لسه هو اللي بيقول الكلمة الأخيرة. والرسم بيتحدّث بعد ١٥٠ ملّي ثانية من آخر حرف بتكتبه.\n\nإيه أكتر حاجة بتضايقك في سرعة الـ iteration على Compose دلوقتي؟",
+    "summary_en": "Fast Compose, by Mahmoud Aly, renders Jetpack Compose source code without the Kotlin compiler, a build or a JVM preview process. A hand-written Kotlin Multiplatform lexer and parser build a syntax tree, and an interpreter runs it inside a real composition, so remember, state, recomposition and coroutines are the real Compose runtime; bindings call real Compose APIs, and on the JVM other library APIs run through reflection. It ships as a KMP library for Android, iOS, JVM, JS and Wasm, with a web playground, IDE plugins for Android Studio, IntelliJ and VS Code, a script for live Compose in static HTML, and a CLI that can also run as an MCP server for AI agents.",
+    "url": "https://github.com/fast-compose/fast-compose",
+    "image": "assets/images/articles/kw540-aw756-fast-compose-render-jetpack-compose-code-in-milliseconds-without-a-compiler.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-fast-compose-render-jetpack-compose-code-in-milliseconds-without-a-compiler.svg"
+    ],
+    "explainers": [
+      {
+        "term": "interpreter",
+        "explanation": "برنامج بيقرا الكود ويشغّله سطر بسطر من غير ما يحوّله لـ bytecode."
+      },
+      {
+        "term": "parser",
+        "explanation": "الجزء اللي بيحوّل النص لشجرة بتوصف تركيب الكود."
+      },
+      {
+        "term": "binding",
+        "explanation": "حتة بتوصّل اسم في الكود بالـ API الحقيقي اللي بينفّذه."
+      },
+      {
+        "term": "reflection",
+        "explanation": "إن البرنامج يدوّر على classes و functions وينادي عليها وقت التشغيل بالاسم."
+      },
+      {
+        "term": "MCP server",
+        "explanation": "خدمة بتعرض أدوات يقدر الـ AI agent ينادي عليها."
+      }
+    ],
+    "linkedin_body": "تغيّر padding من ٨ لـ ١٢ في Compose، فتستنى الـ compile والـ dex والتثبيت عشان تشوف الفرق. حتى الـ Preview والـ hot reload محتاجين compiler. طب لو الكود اتقرا زي ما المتصفح بيقرا HTML؟ ⚡\n\nالمطوّر Mahmoud Aly بنى Fast Compose، runtime بيشغّل كود Compose من غير compiler خالص. فيه lexer و parser مكتوبين بإيده بـ Kotlin Multiplatform، من غير أي dependency على Kotlin compiler، فبيشتغل على Android و iOS والـ desktop والمتصفح. والـ interpreter بيمشي على الـ syntax tree جوه composition حقيقية، يعني remember والـ state والـ recomposition والـ coroutines هما الـ Compose runtime الحقيقي مش محاكاة.\n\nولما الكود ينادي Text أو Modifier . padding، فيه binding بينادي الـ Compose API الحقيقي بالقيم، فاللي بتشوفه هو اللي Compose بيرسمه بالظبط. وعلى الـ JVM، الـ APIs اللي ملهاش binding بتتشغّل من jars المشروع بالـ reflection، حتى الـ composables بتاعة المكتبات. وأي حاجة مش لاقيها بيحط مكانها placeholder ويطلّع warning.\n\nوبيستخدموه في كذا مكان: playground على الويب، و plugins لـ Android Studio و IntelliJ و VS Code بترسم الـ Previews وإنت بتكتب، و script بيحط Compose حي جوه أي صفحة HTML ثابتة زي التوثيق أو الـ blog. وفيه CLI بيعمل check و render للـ Previews من الـ terminal أو الـ CI، ويشتغل كـ MCP server يستخدمه الـ AI agent وهو بيكتب UI.\n\nخد بالك إن ده interpreter مش compiler، فممكن تلاقي APIs ملهاش binding لسه، خصوصًا برّه الـ JVM. فاعتبره أداة للـ iteration السريع والتوثيق والـ previews، والـ build الحقيقي لسه هو اللي بيقول الكلمة الأخيرة. والرسم بيتحدّث بعد ١٥٠ ملّي ثانية من آخر حرف بتكتبه.\n\nجرّب الـ CLI على مجلد الـ UI عندك بأمر check، وشوف كام Preview بيترسم من غير warnings، ده هيوريك هو جاهز لمشروعك ولا لسه. ولو بتكتب توثيق design system، الـ compose-script ممكن يخلي الأمثلة في الصفحة تفاعلية بدل screenshots.\n\nإيه أكتر حاجة بتضايقك في سرعة الـ iteration على Compose دلوقتي؟\n\nزكاة العلم نشره.\n\n#JetpackCompose #ComposeMultiplatform #Previews #DevTools #mo3talogy"
+  },
+  {
+    "title": "أداة Waffle: بديل self-hosted لـ Flipper بيلقط HTTP و Socket ويعمل mocks، ومعاه MCP للـ agents",
+    "date": "2026-12-07T08:47:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "أدوات المطورين",
+    "tags": [
+      "Networking",
+      "KMP",
+      "Debugging"
+    ],
+    "content": "كتير مننا كان بيستخدم Flipper عشان يشوف الـ network traffic بتاع التطبيق. بس Flipper اتعمله archive، ومع النقل لـ 16 KB pages بقى فيه مشاكل توافق. فإيه البديل؟ 🧇\n\nالمطوّر dev-weiqi وفريقه بنوا Waffle، أداة بتلقط HTTP و Socket traffic من التطبيق وتخليك تعمل mock للردود من UI محلي أو من MCP client. بتشغّل Waffle أول ما التطبيق يفتح وتوصّله بالـ OkHttp أو Ktor client بتاعك، وتشوف HTTPS من غير proxy ولا certificate على الجهاز. ولو Android و iOS بيشاركوا Ktor client، بتركّب الـ plugin مرة واحدة في الكود المشترك.\n\nالـ UI بيفتح على localhost:9091 وفيه ٣ أجزاء: API بيعرض الطلبات والردود والـ headers والـ JSON والصور، وتقدر تنسخ أي request كـ cURL. و Socket بيعرض اتصالات Socket . IO و WebSocket والـ events. و Mocks بتظبط فيه ردود HTTP أو delay بس، أو acknowledgments للـ Socket، والـ SDK على الجهاز هو اللي بيطبّق القاعدة محليًا.\n\nوالجزء الأذكى الـ MCP: لو غيّرت retry logic، الـ agent يقدر يخلي أول request يرجع 503 والتاني 200، وبعد ما تجرّب الـ flow في التطبيق يراجع الـ traffic ويتأكد إن التطبيق عمل retry فعلًا. والـ daemon بيشتغل على Node . js 20 أو أعلى، وبيربط على localhost بس by default.\n\nخد بالك تستخدم موديولات الـ noop في الـ release عشان Waffle ما يدخلش نسخة المستخدمين، والـ README موضّح ده بـ debugImplementation و releaseImplementation. والـ SDK الـ native لـ iOS لسه تجريبي، ونسخة macOS مش متوقّعة بـ Developer ID، فتأكد إن الملف جاي من صفحة الـ Releases بتاعة المشروع.\n\nإنت بتعمل debug للـ network في تطبيقك بإيه بعد Flipper؟\n\nزكاة العلم نشره.\n\n#Android #KMP #Networking #MCP #mo3talogy",
+    "summary_ar": "كتير مننا كان بيستخدم Flipper عشان يشوف الـ network traffic بتاع التطبيق. بس Flipper اتعمله archive، ومع النقل لـ 16 KB pages بقى فيه مشاكل توافق. فإيه البديل؟ 🧇\n\nالمطوّر dev-weiqi وفريقه بنوا Waffle، أداة بتلقط HTTP و Socket traffic من التطبيق وتخليك تعمل mock للردود من UI محلي أو من MCP client. بتشغّل Waffle أول ما التطبيق يفتح وتوصّله بالـ OkHttp أو Ktor client بتاعك، وتشوف HTTPS من غير proxy ولا certificate على الجهاز. ولو Android و iOS بيشاركوا Ktor client، بتركّب الـ plugin مرة واحدة في الكود المشترك.\n\nالـ UI بيفتح على localhost:9091 وفيه ٣ أجزاء: API بيعرض الطلبات والردود والـ headers والـ JSON والصور، وتقدر تنسخ أي request كـ cURL. و Socket بيعرض اتصالات Socket . IO و WebSocket والـ events. و Mocks بتظبط فيه ردود HTTP أو delay بس، أو acknowledgments للـ Socket، والـ SDK على الجهاز هو اللي بيطبّق القاعدة محليًا.\n\nخد بالك تستخدم موديولات الـ noop في الـ release عشان Waffle ما يدخلش نسخة المستخدمين، والـ README موضّح ده بـ debugImplementation و releaseImplementation. والـ SDK الـ native لـ iOS لسه تجريبي، ونسخة macOS مش متوقّعة بـ Developer ID، فتأكد إن الملف جاي من صفحة الـ Releases بتاعة المشروع.\n\nإنت بتعمل debug للـ network في تطبيقك بإيه بعد Flipper؟",
+    "summary_en": "Waffle captures HTTP and Socket traffic from your app and lets you mock responses from a local UI or an MCP client. Its authors built it after Flipper was archived and broke with 16 KB memory pages. The Kotlin Multiplatform SDK hooks into OkHttp, Ktor Client, Socket . IO and Ktor WebSocket, shows HTTPS without a proxy or device certificate, and a shared Ktor client needs the plugin only once. The browser UI at localhost:9091 lists requests, sockets and mocks, and mock rules apply on the device. Through MCP, an agent can make a request fail with 503 then succeed and verify the app retried. Use the -noop modules in release builds; the iOS SDK is experimental.",
+    "url": "https://github.com/dev-weiqi/waffle",
+    "image": "assets/images/articles/kw540-aw756-waffle-a-self-hosted-flipper-replacement-for-http-and-socket-traffic.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-waffle-a-self-hosted-flipper-replacement-for-http-and-socket-traffic.svg"
+    ],
+    "explainers": [
+      {
+        "term": "mock",
+        "explanation": "رد مزيّف بتحدده إنت بدل رد الـ server الحقيقي، عشان تختبر حالة معينة."
+      },
+      {
+        "term": "daemon",
+        "explanation": "برنامج شغال في الخلفية على جهازك بيستقبل البيانات من التطبيق."
+      },
+      {
+        "term": "noop module",
+        "explanation": "نسخة من المكتبة فيها نفس الـ API بس من غير أي شغل، بتتحط في الـ release."
+      },
+      {
+        "term": "adb reverse",
+        "explanation": "أمر بيخلي الموبايل يوصل لـ port على الكمبيوتر كأنه localhost."
+      },
+      {
+        "term": "Socket . IO",
+        "explanation": "مكتبة للاتصال اللحظي بين التطبيق والـ server فوق WebSocket."
+      }
+    ],
+    "linkedin_body": "كتير مننا كان بيستخدم Flipper عشان يشوف الـ network traffic بتاع التطبيق. بس Flipper اتعمله archive، ومع النقل لـ 16 KB pages بقى فيه مشاكل توافق. فإيه البديل؟ 🧇\n\nالمطوّر dev-weiqi وفريقه بنوا Waffle، أداة بتلقط HTTP و Socket traffic من التطبيق وتخليك تعمل mock للردود من UI محلي أو من MCP client. بتشغّل Waffle أول ما التطبيق يفتح وتوصّله بالـ OkHttp أو Ktor client بتاعك، وتشوف HTTPS من غير proxy ولا certificate على الجهاز. ولو Android و iOS بيشاركوا Ktor client، بتركّب الـ plugin مرة واحدة في الكود المشترك.\n\nالـ UI بيفتح على localhost:9091 وفيه ٣ أجزاء: API بيعرض الطلبات والردود والـ headers والـ JSON والصور، وتقدر تنسخ أي request كـ cURL. و Socket بيعرض اتصالات Socket . IO و WebSocket والـ events. و Mocks بتظبط فيه ردود HTTP أو delay بس، أو acknowledgments للـ Socket، والـ SDK على الجهاز هو اللي بيطبّق القاعدة محليًا.\n\nوالجزء الأذكى الـ MCP: لو غيّرت retry logic، الـ agent يقدر يخلي أول request يرجع 503 والتاني 200، وبعد ما تجرّب الـ flow في التطبيق يراجع الـ traffic ويتأكد إن التطبيق عمل retry فعلًا. والـ daemon بيشتغل على Node . js 20 أو أعلى، وبيربط على localhost بس by default.\n\nخد بالك تستخدم موديولات الـ noop في الـ release عشان Waffle ما يدخلش نسخة المستخدمين، والـ README موضّح ده بـ debugImplementation و releaseImplementation. والـ SDK الـ native لـ iOS لسه تجريبي، ونسخة macOS مش متوقّعة بـ Developer ID، فتأكد إن الملف جاي من صفحة الـ Releases بتاعة المشروع.\n\nلو عندك Flipper في مشروع قديم، جرّب Waffle على شاشة واحدة بـ OkHttp الأول، واعمل mock لـ 500 على endpoint مهم وشوف الـ error state عندك عامل إزاي. وراجع إن مفيش أي dependency من Waffle في الـ release build قبل ما تعمل merge.\n\nإنت بتعمل debug للـ network في تطبيقك بإيه بعد Flipper؟\n\nزكاة العلم نشره.\n\n#Android #KMP #Networking #MCP #mo3talogy"
+  },
+  {
+    "title": "أول Kotlin Ecosystem Security Digest: ثغرات اتصلحت في Kotlin 2.5.0 و Ktor و kotlinx . serialization و Exposed",
+    "date": "2026-12-07T08:46:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Kotlin",
+      "Security",
+      "Ktor"
+    ],
+    "content": "إمتى آخر مرة رقّيت مكتبة عشان ثغرة أمنية، مش عشان feature جديدة؟ JetBrains بدأت تنشر ملخص شهري بالثغرات اللي اتصلحت في Kotlin والمكتبات حواليها، وأول عدد فيه حاجات تستاهل تبص عليها النهارده 🛡️\n\nالكاتبة Alina Dolgikh من JetBrains بتعرض أول عدد. Kotlin 2.5.0 بيصلّح ٤ ثغرات: path traversal في metadata الـ dependencies بتاعة KMP بدرجة high، واحتمال تنفيذ كود عن طريق KAPT classpath snapshots، و path traversal وإنت بتفك توزيعة Kotlin/Native، وواحدة تانية مع أسماء packages مكتبات Kotlin/JS. وكل النسخ قبل 2.5.0 متأثرة.\n\nو Ktor 3.6.2 فيه ٧ إصلاحات: تجاوز LDAP authentication، و JWT issuer مش متشيّك عليه صح، وتجاوز authentication في الـ blocks المتداخلة أو لما أكتر من provider يبقوا مطلوبين، وتسريب بيانات من الـ shared client cache وكلمة سر الـ proxy في engine اسمه CIO. وقبلها 3.6.1 صلّح session forgery بدرجة high، و request smuggling في CIO.\n\nو kotlinx . serialization قبل 1.12.0 فيه denial of service في فك JSON متداخل بشكل recursive، و kotlinx-io قبل 0.9.3 فيه تسريب محتمل مع الكتابة الجزئية للملفات على Node . js. ومن الثغرات الأقدم: Exposed قبل 1.5.1 فيه SQL injection درجته critical، وأدوات البناء قبل Kotlin 2.4.20 فيها مشكلة في الـ build cache ممكن توصل لتنفيذ كود.\n\nخد بالك إن الـ digest بينصح تختار آخر release فيه كل الإصلاحات اللي محتاجها، مش أول واحد صلّح ثغرة معينة، لأن بعض الإصلاحات نزلت على خطوط 3.5 و 3.4 من Ktor وبعضها لأ. ولو الـ dependency scan عندك بيطلّع CVEs في Protobuf، فيه FAQ من فريق Kotlin يساعدك تعرف أنهي منها بيأثر عليك فعلًا.\n\nمين في فريقكم مسؤول يتابع الثغرات في الـ dependencies، ولا محدش؟\n\nزكاة العلم نشره.\n\n#Kotlin #Security #Backend #KotlinSerialization #mo3talogy",
+    "summary_ar": "إمتى آخر مرة رقّيت مكتبة عشان ثغرة أمنية، مش عشان feature جديدة؟ JetBrains بدأت تنشر ملخص شهري بالثغرات اللي اتصلحت في Kotlin والمكتبات حواليها، وأول عدد فيه حاجات تستاهل تبص عليها النهارده 🛡️\n\nالكاتبة Alina Dolgikh من JetBrains بتعرض أول عدد. Kotlin 2.5.0 بيصلّح ٤ ثغرات: path traversal في metadata الـ dependencies بتاعة KMP بدرجة high، واحتمال تنفيذ كود عن طريق KAPT classpath snapshots، و path traversal وإنت بتفك توزيعة Kotlin/Native، وواحدة تانية مع أسماء packages مكتبات Kotlin/JS. وكل النسخ قبل 2.5.0 متأثرة.\n\nو Ktor 3.6.2 فيه ٧ إصلاحات: تجاوز LDAP authentication، و JWT issuer مش متشيّك عليه صح، وتجاوز authentication في الـ blocks المتداخلة أو لما أكتر من provider يبقوا مطلوبين، وتسريب بيانات من الـ shared client cache وكلمة سر الـ proxy في engine اسمه CIO. وقبلها 3.6.1 صلّح session forgery بدرجة high، و request smuggling في CIO.\n\nخد بالك إن الـ digest بينصح تختار آخر release فيه كل الإصلاحات اللي محتاجها، مش أول واحد صلّح ثغرة معينة، لأن بعض الإصلاحات نزلت على خطوط 3.5 و 3.4 من Ktor وبعضها لأ. ولو الـ dependency scan عندك بيطلّع CVEs في Protobuf، فيه FAQ من فريق Kotlin يساعدك تعرف أنهي منها بيأثر عليك فعلًا.\n\nمين في فريقكم مسؤول يتابع الثغرات في الـ dependencies، ولا محدش؟",
+    "summary_en": "JetBrains published the first Kotlin Ecosystem Security Digest. Kotlin 2.5.0 fixes four issues, including a high-severity path traversal in KMP dependency metadata and possible code execution via KAPT classpath snapshots. Ktor 3.6.2 has seven fixes (LDAP authentication bypass, JWT issuer validation, nested authentication bypass, client cache and CIO proxy credential disclosure), after 3.6.1 fixed a high-severity session forgery and request smuggling. kotlinx . serialization before 1.12.0 has a JSON recursion DoS, kotlinx-io before 0.9.3 a Node . js disclosure issue, and Exposed before 1.5.1 a critical SQL injection. Update to the latest release that includes every fix you need.",
+    "url": "https://blog.jetbrains.com/kotlin/2026/12/kotlin-ecosystem-security-digest-1-copy/",
+    "image": "assets/images/articles/kw540-aw756-kotlin-ecosystem-security-digest-1.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-kotlin-ecosystem-security-digest-1.svg"
+    ],
+    "explainers": [
+      {
+        "term": "CVE",
+        "explanation": "رقم تعريفي عالمي لكل ثغرة أمنية متعلن عنها."
+      },
+      {
+        "term": "path traversal",
+        "explanation": "ثغرة بتخلي اسم ملف يطلع برّه الفولدر المسموح ويكتب أو يقرا في مكان تاني."
+      },
+      {
+        "term": "request smuggling",
+        "explanation": "إن طلب HTTP يتفهم بشكل مختلف بين طبقتين، فحد يدخّل طلب مخفي."
+      },
+      {
+        "term": "denial of service",
+        "explanation": "هجوم بيخلي الخدمة تقع أو تبطّأ لحد ما متردّش على حد."
+      },
+      {
+        "term": "SQL injection",
+        "explanation": "إن مدخلات المستخدم تتحط في الـ query بشكل يغيّر معناها."
+      }
+    ],
+    "linkedin_body": "إمتى آخر مرة رقّيت مكتبة عشان ثغرة أمنية، مش عشان feature جديدة؟ JetBrains بدأت تنشر ملخص شهري بالثغرات اللي اتصلحت في Kotlin والمكتبات حواليها، وأول عدد فيه حاجات تستاهل تبص عليها النهارده 🛡️\n\nالكاتبة Alina Dolgikh من JetBrains بتعرض أول عدد. Kotlin 2.5.0 بيصلّح ٤ ثغرات: path traversal في metadata الـ dependencies بتاعة KMP بدرجة high، واحتمال تنفيذ كود عن طريق KAPT classpath snapshots، و path traversal وإنت بتفك توزيعة Kotlin/Native، وواحدة تانية مع أسماء packages مكتبات Kotlin/JS. وكل النسخ قبل 2.5.0 متأثرة.\n\nو Ktor 3.6.2 فيه ٧ إصلاحات: تجاوز LDAP authentication، و JWT issuer مش متشيّك عليه صح، وتجاوز authentication في الـ blocks المتداخلة أو لما أكتر من provider يبقوا مطلوبين، وتسريب بيانات من الـ shared client cache وكلمة سر الـ proxy في engine اسمه CIO. وقبلها 3.6.1 صلّح session forgery بدرجة high، و request smuggling في CIO.\n\nو kotlinx . serialization قبل 1.12.0 فيه denial of service في فك JSON متداخل بشكل recursive، و kotlinx-io قبل 0.9.3 فيه تسريب محتمل مع الكتابة الجزئية للملفات على Node . js. ومن الثغرات الأقدم: Exposed قبل 1.5.1 فيه SQL injection درجته critical، وأدوات البناء قبل Kotlin 2.4.20 فيها مشكلة في الـ build cache ممكن توصل لتنفيذ كود.\n\nخد بالك إن الـ digest بينصح تختار آخر release فيه كل الإصلاحات اللي محتاجها، مش أول واحد صلّح ثغرة معينة، لأن بعض الإصلاحات نزلت على خطوط 3.5 و 3.4 من Ktor وبعضها لأ. ولو الـ dependency scan عندك بيطلّع CVEs في Protobuf، فيه FAQ من فريق Kotlin يساعدك تعرف أنهي منها بيأثر عليك فعلًا.\n\nافتح ملف الـ versions في مشروعك دلوقتي وقارن ٤ أرقام: Kotlin و Ktor و kotlinx . serialization و Exposed لو بتستخدمه. ولو عندك backend بـ Ktor فيه LDAP أو JWT أو authentication متداخل، دي أولوية النهارده مش الأسبوع الجاي.\n\nمين في فريقكم مسؤول يتابع الثغرات في الـ dependencies، ولا محدش؟\n\nزكاة العلم نشره.\n\n#Kotlin #Security #Backend #KotlinSerialization #mo3talogy"
+  },
+  {
+    "title": "مشاكل الـ PWA اللي مش هتعرف تحلها من جوه التطبيق: insets و deep links ومتصفح مربوط بيه",
+    "date": "2026-12-07T08:45:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "PWA",
+      "Web",
+      "Kotlin/Wasm"
+    ],
+    "content": "فكرة الـ PWA حلوة: تطبيق ويب يتثبّت على الموبايل ويبان زي أي تطبيق native، من غير store ولا review. بس فيه مشاكل مش في الكود بتاعك ولا في الـ framework، مشاكل في المتصفح نفسه 🌐\n\nالكاتب Konstantin Tskhovrebov، اللي بيكتب كتير عن الويب بـ Kotlin، بيعدّ المشاكل دي. أولها الـ insets: Android و iPhone بقوا محتاجين edge-to-edge حوالين الـ cutouts وورا الـ system bars، بس مفيش متصفح طبّق دعم الـ insets كويس، و Safari هو الأقرب. وكمان الـ launcher الافتراضي على Android بيحط badge صغيرة بأيقونة المتصفح على أيقونة الـ PWA، فتبان تطبيق درجة تانية.\n\nوالـ PWA مربوطة بالمتصفح اللي ثبّتها: لو مسحت الـ cache وإنت قافل المتصفح، داتا كل الـ PWAs بتتمسح معاه، ولو غيّرت المتصفح أو شلته، التطبيقات بتختفي من غير تحذير. والـ splash screen المتصفح هو اللي بيتحكم فيها، ولو التطبيق فيه Wasm، المتصفح بيعمله compile تاني قبل كل تشغيل، فالمستخدم بيبص على الـ splash وقت أطول.\n\nوفيه كمان: مفيش طريقة تخصّص بيها animation الرجوع بالـ gesture، ومش هتقدر تقرا ملف من الجهاز من غير ما تحمّله كله في الذاكرة، ومش هتقدر تستخدم خطوط النظام من جوه Wasm فلازم كل مستخدم يحمّل خط. والكاتب ما لقاش طريقة يعمل بيها deep links للـ PWA، دايمًا المتصفح هو اللي بيفتح. و Firefox ما بيدعمش الـ PWA خالص.\n\nخد بالك إن المقال ده مش ضد الـ PWA. الكاتب لسه شايفها أفضل طريقة للمشاريع الجانبية، وموعود بمقال جاي عن مميزاتها. بس لو هتبني منتج حقيقي بـ Compose على الويب، اعرف من الأول إن فيه حاجات هتبان «مش native» ومش هتقدر تصلحها، زي ما حصل لما Safari كسر كل تطبيقات Wasm في نسخة RC.\n\nإنت جرّبت تطلّع تطبيقك كـ PWA؟ إيه أكتر حاجة ضايقتك؟\n\nزكاة العلم نشره.\n\n#Web #ComposeWeb #Wasm #Kotlin #mo3talogy",
+    "summary_ar": "فكرة الـ PWA حلوة: تطبيق ويب يتثبّت على الموبايل ويبان زي أي تطبيق native، من غير store ولا review. بس فيه مشاكل مش في الكود بتاعك ولا في الـ framework، مشاكل في المتصفح نفسه 🌐\n\nالكاتب Konstantin Tskhovrebov، اللي بيكتب كتير عن الويب بـ Kotlin، بيعدّ المشاكل دي. أولها الـ insets: Android و iPhone بقوا محتاجين edge-to-edge حوالين الـ cutouts وورا الـ system bars، بس مفيش متصفح طبّق دعم الـ insets كويس، و Safari هو الأقرب. وكمان الـ launcher الافتراضي على Android بيحط badge صغيرة بأيقونة المتصفح على أيقونة الـ PWA، فتبان تطبيق درجة تانية.\n\nوالـ PWA مربوطة بالمتصفح اللي ثبّتها: لو مسحت الـ cache وإنت قافل المتصفح، داتا كل الـ PWAs بتتمسح معاه، ولو غيّرت المتصفح أو شلته، التطبيقات بتختفي من غير تحذير. والـ splash screen المتصفح هو اللي بيتحكم فيها، ولو التطبيق فيه Wasm، المتصفح بيعمله compile تاني قبل كل تشغيل، فالمستخدم بيبص على الـ splash وقت أطول.\n\nخد بالك إن المقال ده مش ضد الـ PWA. الكاتب لسه شايفها أفضل طريقة للمشاريع الجانبية، وموعود بمقال جاي عن مميزاتها. بس لو هتبني منتج حقيقي بـ Compose على الويب، اعرف من الأول إن فيه حاجات هتبان «مش native» ومش هتقدر تصلحها، زي ما حصل لما Safari كسر كل تطبيقات Wasm في نسخة RC.\n\nإنت جرّبت تطلّع تطبيقك كـ PWA؟ إيه أكتر حاجة ضايقتك؟",
+    "summary_en": "Konstantin Tskhovrebov lists PWA problems you cannot fix from Kotlin or any UI framework because they come from browsers: no proper support for edge-to-edge insets (Safari comes closest), a browser badge on PWA icons in the default Android launcher, clearing browser data wiping every installed PWA, PWAs tied to and removed with the installing browser, no custom splash screen, Wasm recompiled before every launch, no custom back-gesture transitions, files loaded fully into memory, no system fonts inside Wasm, no deep links into PWAs, janky window resizing, no PWA support in Firefox, and a Safari RC that broke all Wasm apps. He still prefers PWAs for side projects.",
+    "url": "https://terrablog.pages.dev/blog/pwa-problems/",
+    "image": "assets/images/articles/kw540-aw756-problems-of-pwas-that-you-can-t-fix-from-inside-the-app.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-problems-of-pwas-that-you-can-t-fix-from-inside-the-app.svg"
+    ],
+    "explainers": [
+      {
+        "term": "PWA",
+        "explanation": "تطبيق ويب تقدر تثبّته على الجهاز ويفتح في نافذة لوحده زي التطبيقات العادية."
+      },
+      {
+        "term": "insets",
+        "explanation": "المساحات اللي الـ system bars والـ cutouts واخدينها من الشاشة."
+      },
+      {
+        "term": "edge-to-edge",
+        "explanation": "إن التطبيق يرسم تحت الـ status bar والـ navigation bar ويتعامل مع مساحتهم."
+      },
+      {
+        "term": "deep link",
+        "explanation": "لينك بيفتح شاشة معينة جوه التطبيق بدل الصفحة الرئيسية."
+      },
+      {
+        "term": "Wasm",
+        "explanation": "صيغة كود سريعة بتشتغل في المتصفح، و Kotlin بيقدر يتحوّل لها."
+      }
+    ],
+    "linkedin_body": "فكرة الـ PWA حلوة: تطبيق ويب يتثبّت على الموبايل ويبان زي أي تطبيق native، من غير store ولا review. بس فيه مشاكل مش في الكود بتاعك ولا في الـ framework، مشاكل في المتصفح نفسه 🌐\n\nالكاتب Konstantin Tskhovrebov، اللي بيكتب كتير عن الويب بـ Kotlin، بيعدّ المشاكل دي. أولها الـ insets: Android و iPhone بقوا محتاجين edge-to-edge حوالين الـ cutouts وورا الـ system bars، بس مفيش متصفح طبّق دعم الـ insets كويس، و Safari هو الأقرب. وكمان الـ launcher الافتراضي على Android بيحط badge صغيرة بأيقونة المتصفح على أيقونة الـ PWA، فتبان تطبيق درجة تانية.\n\nوالـ PWA مربوطة بالمتصفح اللي ثبّتها: لو مسحت الـ cache وإنت قافل المتصفح، داتا كل الـ PWAs بتتمسح معاه، ولو غيّرت المتصفح أو شلته، التطبيقات بتختفي من غير تحذير. والـ splash screen المتصفح هو اللي بيتحكم فيها، ولو التطبيق فيه Wasm، المتصفح بيعمله compile تاني قبل كل تشغيل، فالمستخدم بيبص على الـ splash وقت أطول.\n\nوفيه كمان: مفيش طريقة تخصّص بيها animation الرجوع بالـ gesture، ومش هتقدر تقرا ملف من الجهاز من غير ما تحمّله كله في الذاكرة، ومش هتقدر تستخدم خطوط النظام من جوه Wasm فلازم كل مستخدم يحمّل خط. والكاتب ما لقاش طريقة يعمل بيها deep links للـ PWA، دايمًا المتصفح هو اللي بيفتح. و Firefox ما بيدعمش الـ PWA خالص.\n\nخد بالك إن المقال ده مش ضد الـ PWA. الكاتب لسه شايفها أفضل طريقة للمشاريع الجانبية، وموعود بمقال جاي عن مميزاتها. بس لو هتبني منتج حقيقي بـ Compose على الويب، اعرف من الأول إن فيه حاجات هتبان «مش native» ومش هتقدر تصلحها، زي ما حصل لما Safari كسر كل تطبيقات Wasm في نسخة RC.\n\nلو بتفكر تطلّع نسخة ويب من تطبيقك بـ Compose، اعمل ليستة بالحاجات اللي المستخدمين متعودين عليها في الـ native، زي deep links والرجوع بالـ gesture، وجرّبها على Chrome و Safari و Samsung Internet قبل ما تقرر PWA ولا تطبيق في الـ store.\n\nإنت جرّبت تطلّع تطبيقك كـ PWA؟ إيه أكتر حاجة ضايقتك؟\n\nزكاة العلم نشره.\n\n#Web #ComposeWeb #Wasm #Kotlin #mo3talogy"
+  },
+  {
+    "title": "الـ init block في Kotlin بيشتغل إمتى؟ وليه property من نوع String ممكن تطلع null",
+    "date": "2026-12-07T08:44:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Kotlin",
+      "Constructors",
+      "Null safety"
+    ],
+    "content": "عندك property من نوع String، يعني مستحيل تبقى null، والـ log بيقول greeting null. من غير compile error ولا warning. الموضوع ده سببه حاجة بسيطة في ترتيب تشغيل الـ init block 🧩\n\nالكاتب Mayank Kumar بيشرح إن الـ init block بيشتغل مع كل object جديد كجزء من الـ primary constructor. والـ properties اللي في الـ header بتتظبط الأول، وبعدها الـ property initializers والـ init blocks بيشتغلوا من فوق لتحت بالترتيب اللي كتبتهم بيه، متلخبطين مع بعض. يعني الـ init مش بيشتغل بعد الـ properties كلها، بيشتغل في النص.\n\nفلو الـ init نادى function بتقرا property لسه سطرها ما اشتغلش، الـ compiler مش هيشوف ده لأنه مبيبصّش جوه الـ function. وفي الـ bytecode الـ property دي field عادي في Java، وقيمته الافتراضية null للـ objects وصفر للأرقام، فالـ null safety مش هتحميك. والحل بسيط: اكتب الـ properties فوق الـ init اللي بيستخدمها.\n\nوالـ secondary constructor لازم ينادي الـ primary الأول، فكل الـ init blocks بتشتغل قبل جسمه. والـ compiler بينسخ كود الـ init جوه الـ primary constructor مرة واحدة، ومفيش function اسمها init. ولو الـ class معندوش primary constructor، ساعتها بس كل secondary بينادي super بياخد نسخة من الـ init.\n\nوخد بالك من فخ الوراثة: الـ init بتاع الـ parent بيشتغل قبل أي property في الـ child. فلو الـ parent نادى open function والـ child عملها override وبيقرا property عنده، هتطلع null برضه من غير warning. وعشان كده التوثيق بيقول متناديش open members من الـ constructors. وخلي الـ init صغير: require وقيم من الـ parameters بس، والشغل التقيل في lazy.\n\nوقعت قبل كده في null جاي من ترتيب الـ init؟\n\nزكاة العلم نشره.\n\n#Kotlin #Android #NullSafety #Learning #mo3talogy",
+    "summary_ar": "عندك property من نوع String، يعني مستحيل تبقى null، والـ log بيقول greeting null. من غير compile error ولا warning. الموضوع ده سببه حاجة بسيطة في ترتيب تشغيل الـ init block 🧩\n\nالكاتب Mayank Kumar بيشرح إن الـ init block بيشتغل مع كل object جديد كجزء من الـ primary constructor. والـ properties اللي في الـ header بتتظبط الأول، وبعدها الـ property initializers والـ init blocks بيشتغلوا من فوق لتحت بالترتيب اللي كتبتهم بيه، متلخبطين مع بعض. يعني الـ init مش بيشتغل بعد الـ properties كلها، بيشتغل في النص.\n\nفلو الـ init نادى function بتقرا property لسه سطرها ما اشتغلش، الـ compiler مش هيشوف ده لأنه مبيبصّش جوه الـ function. وفي الـ bytecode الـ property دي field عادي في Java، وقيمته الافتراضية null للـ objects وصفر للأرقام، فالـ null safety مش هتحميك. والحل بسيط: اكتب الـ properties فوق الـ init اللي بيستخدمها.\n\nوخد بالك من فخ الوراثة: الـ init بتاع الـ parent بيشتغل قبل أي property في الـ child. فلو الـ parent نادى open function والـ child عملها override وبيقرا property عنده، هتطلع null برضه من غير warning. وعشان كده التوثيق بيقول متناديش open members من الـ constructors. وخلي الـ init صغير: require وقيم من الـ parameters بس، والشغل التقيل في lazy.\n\nوقعت قبل كده في null جاي من ترتيب الـ init؟",
+    "summary_en": "Mayank Kumar explains that an init block runs as part of the primary constructor for every new object, and that property initializers and init blocks run top to bottom in source order, interleaved. A function called from init can read a property whose line has not run yet and see the JVM default, so a non-null String prints null with no warning; declare properties above the init that uses them. A secondary constructor's body runs after the primary constructor and all init blocks, init code is copied into the primary constructor once, and a parent's init runs before child properties, so calling open members from init is a trap. Keep init small: require checks and values from parameters.",
+    "url": "https://imayankkumar.com/blog/kotlin-init-block/",
+    "image": "assets/images/articles/kw540-aw756-when-does-the-init-block-run-in-kotlin.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-when-does-the-init-block-run-in-kotlin.svg"
+    ],
+    "explainers": [
+      {
+        "term": "init block",
+        "explanation": "كود بيشتغل وقت إنشاء الـ object كجزء من الـ primary constructor."
+      },
+      {
+        "term": "primary constructor",
+        "explanation": "الـ constructor اللي مكتوب في سطر تعريف الـ class نفسه."
+      },
+      {
+        "term": "property initializer",
+        "explanation": "القيمة اللي بتديها للـ property في نفس سطر تعريفها."
+      },
+      {
+        "term": "lateinit",
+        "explanation": "خاصية بتوعد بيها الـ compiler إنك هتديها قيمة بعدين قبل ما تستخدمها."
+      },
+      {
+        "term": "open member",
+        "explanation": "الـ function أو الـ property اللي الـ subclass يقدر يعملها override."
+      }
+    ],
+    "linkedin_body": "عندك property من نوع String، يعني مستحيل تبقى null، والـ log بيقول greeting null. من غير compile error ولا warning. الموضوع ده سببه حاجة بسيطة في ترتيب تشغيل الـ init block 🧩\n\nالكاتب Mayank Kumar بيشرح إن الـ init block بيشتغل مع كل object جديد كجزء من الـ primary constructor. والـ properties اللي في الـ header بتتظبط الأول، وبعدها الـ property initializers والـ init blocks بيشتغلوا من فوق لتحت بالترتيب اللي كتبتهم بيه، متلخبطين مع بعض. يعني الـ init مش بيشتغل بعد الـ properties كلها، بيشتغل في النص.\n\nفلو الـ init نادى function بتقرا property لسه سطرها ما اشتغلش، الـ compiler مش هيشوف ده لأنه مبيبصّش جوه الـ function. وفي الـ bytecode الـ property دي field عادي في Java، وقيمته الافتراضية null للـ objects وصفر للأرقام، فالـ null safety مش هتحميك. والحل بسيط: اكتب الـ properties فوق الـ init اللي بيستخدمها.\n\nوالـ secondary constructor لازم ينادي الـ primary الأول، فكل الـ init blocks بتشتغل قبل جسمه. والـ compiler بينسخ كود الـ init جوه الـ primary constructor مرة واحدة، ومفيش function اسمها init. ولو الـ class معندوش primary constructor، ساعتها بس كل secondary بينادي super بياخد نسخة من الـ init.\n\nوخد بالك من فخ الوراثة: الـ init بتاع الـ parent بيشتغل قبل أي property في الـ child. فلو الـ parent نادى open function والـ child عملها override وبيقرا property عنده، هتطلع null برضه من غير warning. وعشان كده التوثيق بيقول متناديش open members من الـ constructors. وخلي الـ init صغير: require وقيم من الـ parameters بس، والشغل التقيل في lazy.\n\nدوّر في الكود عندك على أي init بينادي function في نفس الـ class، أو base class بتنادي open function في الـ init. دي أماكن الـ null اللي مش متوقّع. ولو لقيت network call أو قراية من الـ disk جوه init، انقلها لـ function منفصلة عشان الـ class يبقى سهل في الـ unit tests.\n\nوقعت قبل كده في null جاي من ترتيب الـ init؟\n\nزكاة العلم نشره.\n\n#Kotlin #Android #NullSafety #Learning #mo3talogy"
+  },
+  {
+    "title": "الفرق بين public و private و protected و internal في Kotlin، والـ internal بيتحول لإيه في الـ bytecode",
+    "date": "2026-12-07T08:43:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Kotlin",
+      "Visibility",
+      "Modules"
+    ],
+    "content": "عندك module اسمه network، وجواه helper محدش المفروض يستخدمه غير ApiClient. ومن غير ما تكتب modifier، الـ helper بقى public، ويوم ما تغيّره تلاقي شاشة الـ checkout اتكسرت. الـ visibility modifiers معمولة عشان اللحظة دي 🔑\n\nالكاتب Mayank Kumar بيشرح الأربعة. الـ public هو الافتراضي في Kotlin، ومفيش package-private زي Java. والـ private جوه class معناه الـ class ده بس، وفي أول الملف معناه الملف ده بس، حتى لو فيه ملف تاني في نفس الـ package. وتقدر تخلي الـ setter بس private، فالكل يقرا والـ class بس هو اللي يغيّر.\n\nوالـ protected زي private بس الـ subclasses تقدر تستخدمه، ومينفعش في أول الملف لأن مفيش class يتورث. والـ internal معناه أي حد في نفس الـ module، يعني على Android كل Gradle module لوحده زي app و core:network. والـ unit tests في src/test في نفس الـ module تقدر تستخدم الكود اللي internal.\n\nوالمفاجأة في الـ bytecode: الـ JVM ماتعرفش يعني إيه Kotlin module، فالـ internal بيبقى public. والـ top-level function بتفضل باسمها، والـ member جوه class اسمه بيتغير ويتضاف له $ واسم الـ module، زي sendRequest$network. ومن Java في module تاني الاتنين بيتنادوا عادي، لأن الـ Java compiler مبيقراش قواعد Kotlin.\n\nخد بالك إن الـ protected في الـ bytecode هو protected بتاع Java، فـ class مكتوب بـ Java في نفس الـ package يقدر ينادي عليه. ولو عايز Java يبعد خالص عن internal function، ضيف @JvmSynthetic. ولو بتبني مكتبة، شغّل explicit API mode عشان الـ compiler يطلب منك تكتب public بنية، ومفيش حاجة تبقى public بالغلط.\n\nالافتراضي في مشروعك public ولا بتبدأ بـ internal وتفتح على حسب الحاجة؟\n\nزكاة العلم نشره.\n\n#Kotlin #Android #Java #Learning #mo3talogy",
+    "summary_ar": "عندك module اسمه network، وجواه helper محدش المفروض يستخدمه غير ApiClient. ومن غير ما تكتب modifier، الـ helper بقى public، ويوم ما تغيّره تلاقي شاشة الـ checkout اتكسرت. الـ visibility modifiers معمولة عشان اللحظة دي 🔑\n\nالكاتب Mayank Kumar بيشرح الأربعة. الـ public هو الافتراضي في Kotlin، ومفيش package-private زي Java. والـ private جوه class معناه الـ class ده بس، وفي أول الملف معناه الملف ده بس، حتى لو فيه ملف تاني في نفس الـ package. وتقدر تخلي الـ setter بس private، فالكل يقرا والـ class بس هو اللي يغيّر.\n\nوالـ protected زي private بس الـ subclasses تقدر تستخدمه، ومينفعش في أول الملف لأن مفيش class يتورث. والـ internal معناه أي حد في نفس الـ module، يعني على Android كل Gradle module لوحده زي app و core:network. والـ unit tests في src/test في نفس الـ module تقدر تستخدم الكود اللي internal.\n\nخد بالك إن الـ protected في الـ bytecode هو protected بتاع Java، فـ class مكتوب بـ Java في نفس الـ package يقدر ينادي عليه. ولو عايز Java يبعد خالص عن internal function، ضيف @JvmSynthetic. ولو بتبني مكتبة، شغّل explicit API mode عشان الـ compiler يطلب منك تكتب public بنية، ومفيش حاجة تبقى public بالغلط.\n\nالافتراضي في مشروعك public ولا بتبدأ بـ internal وتفتح على حسب الحاجة؟",
+    "summary_en": "Mayank Kumar covers Kotlin's four visibility modifiers. public is the default and Kotlin has no package-private; private means the class, or the file for top-level code; protected adds subclasses and cannot be used at top level; internal means the same module, such as one Gradle module, with an exception for its unit tests. In bytecode internal becomes public: top-level functions keep their names, while internal members get a $module suffix, so Java code in another module can still call both. protected stays Java protected, so same-package Java classes can call it. @JvmSynthetic hides internal functions from Java, and explicit API mode stops accidental public APIs in libraries.",
+    "url": "https://imayankkumar.com/blog/kotlin-visibility-modifiers/",
+    "image": "assets/images/articles/kw540-aw756-public-private-protected-and-internal-in-kotlin-and-what-internal-becomes-in-bytecode.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-public-private-protected-and-internal-in-kotlin-and-what-internal-becomes-in-bytecode.svg"
+    ],
+    "explainers": [
+      {
+        "term": "visibility modifier",
+        "explanation": "كلمة بتحدد مين يقدر يستخدم الـ class أو الـ function أو الـ property."
+      },
+      {
+        "term": "module",
+        "explanation": "مجموعة ملفات Kotlin بتتعمل لها compile مع بعض، زي Gradle module."
+      },
+      {
+        "term": "package-private",
+        "explanation": "الافتراضي في Java، ومعناه نفس الـ package بس، ومش موجود في Kotlin."
+      },
+      {
+        "term": "@JvmSynthetic",
+        "explanation": "علامة بتخفي الـ function عن الـ Java compiler."
+      },
+      {
+        "term": "name mangling",
+        "explanation": "إن الـ compiler يغيّر اسم الـ function في الـ bytecode عشان يمنع التعارض."
+      }
+    ],
+    "linkedin_body": "عندك module اسمه network، وجواه helper محدش المفروض يستخدمه غير ApiClient. ومن غير ما تكتب modifier، الـ helper بقى public، ويوم ما تغيّره تلاقي شاشة الـ checkout اتكسرت. الـ visibility modifiers معمولة عشان اللحظة دي 🔑\n\nالكاتب Mayank Kumar بيشرح الأربعة. الـ public هو الافتراضي في Kotlin، ومفيش package-private زي Java. والـ private جوه class معناه الـ class ده بس، وفي أول الملف معناه الملف ده بس، حتى لو فيه ملف تاني في نفس الـ package. وتقدر تخلي الـ setter بس private، فالكل يقرا والـ class بس هو اللي يغيّر.\n\nوالـ protected زي private بس الـ subclasses تقدر تستخدمه، ومينفعش في أول الملف لأن مفيش class يتورث. والـ internal معناه أي حد في نفس الـ module، يعني على Android كل Gradle module لوحده زي app و core:network. والـ unit tests في src/test في نفس الـ module تقدر تستخدم الكود اللي internal.\n\nوالمفاجأة في الـ bytecode: الـ JVM ماتعرفش يعني إيه Kotlin module، فالـ internal بيبقى public. والـ top-level function بتفضل باسمها، والـ member جوه class اسمه بيتغير ويتضاف له $ واسم الـ module، زي sendRequest$network. ومن Java في module تاني الاتنين بيتنادوا عادي، لأن الـ Java compiler مبيقراش قواعد Kotlin.\n\nخد بالك إن الـ protected في الـ bytecode هو protected بتاع Java، فـ class مكتوب بـ Java في نفس الـ package يقدر ينادي عليه. ولو عايز Java يبعد خالص عن internal function، ضيف @JvmSynthetic. ولو بتبني مكتبة، شغّل explicit API mode عشان الـ compiler يطلب منك تكتب public بنية، ومفيش حاجة تبقى public بالغلط.\n\nراجع الـ modules عندك وابحث عن helpers عامة مستخدمة من module واحد بس، وحوّلها لـ internal. ولو فيه كود Java في المشروع، دوّر على أي نداء فيه علامة $ في اسم الـ method، ده معناه إن حد بيستخدم internal من برّه الـ module.\n\nالافتراضي في مشروعك public ولا بتبدأ بـ internal وتفتح على حسب الحاجة؟\n\nزكاة العلم نشره.\n\n#Kotlin #Android #Java #Learning #mo3talogy"
+  },
+  {
+    "title": "الترجمة مش localization: الـ plurals والأرقام والتواريخ في Compose Multiplatform",
+    "date": "2026-12-07T08:42:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Compose Multiplatform",
+      "Localization",
+      "iOS"
+    ],
+    "content": "ترجمت كل الـ labels للبرتغالي وقلت خلصت، وبعدين الـ cart كتب «0 item» والإجمالي ظهر 1,234.50 في بلد بتكتبه 1.234,50. الكلام مترجم، بس التطبيق مش localized، ودول شغلانتين مختلفين 🌍\n\nالكاتب من KMP Bits بيشرح الفرق. الـ strings والـ plurals مكانها Compose Resources: الافتراضي في values، وكل لغة في فولدر زي values-pt، وبتقراها في الـ composable بـ pluralStringResource. وخد بالك إن الـ count بيتكتب مرتين، مرة عشان يختار صيغة الجمع ومرة عشان يتحط مكان الـ placeholder، والكاتب نسي التانية مرة ونزّل نص فيه الـ placeholder زي ما هو.\n\nوصيغ الجمع بتختلف حسب اللغة والبلد مش حسب التطبيق. في البرتغالي البرازيلي الصفر بيتعامل كمفرد، وفي برتغالي البرتغال بيبقى جمع، و Compose Resources بتختار القاعدة من locale الجهاز بالـ region. والعربي فيه ٦ صيغ، فمتبنيش الجمع بشرط إن العدد واحد، ومتلزقش رقم في اسم.\n\nأما الأرقام والعملات والتواريخ فمش مكانها ملفات الـ resources. و kotlinx-datetime بيحسب الوقت صح بس مبيعملش format حسب اللغة عن قصد. فالحل expect/actual: على Android بـ NumberFormat و DateFormat، وعلى iOS بـ NSNumberFormatter و NSDateFormatter، والاتنين بيقروا locale الجهاز لوحدهم. ورمز العملة data مش locale، فمستخدم في البرتغال ممكن يشوف سعر بالدولار.\n\nخد بالك من فخ تغيير اللغة من جوه التطبيق: على Android الطريقة الموثّقة بتنادي Locale . setDefault فالـ formatter بيمشي معاها، لكن على iOS الـ NSNumberFormatter بيفضل يقرا locale النظام. فمرّر نفس اللغة للـ formatter، وإلا هتلاقي «Finalizar compra» جنب سعر مكتوب بالطريقة الإنجليزي. وكمان اعمل diff للـ keys بين الفولدرات في الـ CI، لأن الترجمة الناقصة بتظهر إنجليزي من غير أي error.\n\nتطبيقك بيدعم العربي؟ والـ plurals بتاعته مظبوطة ولا لسه «١ عناصر»؟\n\nزكاة العلم نشره.\n\n#ComposeMultiplatform #KMP #iOS #Android #mo3talogy",
+    "summary_ar": "ترجمت كل الـ labels للبرتغالي وقلت خلصت، وبعدين الـ cart كتب «0 item» والإجمالي ظهر 1,234.50 في بلد بتكتبه 1.234,50. الكلام مترجم، بس التطبيق مش localized، ودول شغلانتين مختلفين 🌍\n\nالكاتب من KMP Bits بيشرح الفرق. الـ strings والـ plurals مكانها Compose Resources: الافتراضي في values، وكل لغة في فولدر زي values-pt، وبتقراها في الـ composable بـ pluralStringResource. وخد بالك إن الـ count بيتكتب مرتين، مرة عشان يختار صيغة الجمع ومرة عشان يتحط مكان الـ placeholder، والكاتب نسي التانية مرة ونزّل نص فيه الـ placeholder زي ما هو.\n\nوصيغ الجمع بتختلف حسب اللغة والبلد مش حسب التطبيق. في البرتغالي البرازيلي الصفر بيتعامل كمفرد، وفي برتغالي البرتغال بيبقى جمع، و Compose Resources بتختار القاعدة من locale الجهاز بالـ region. والعربي فيه ٦ صيغ، فمتبنيش الجمع بشرط إن العدد واحد، ومتلزقش رقم في اسم.\n\nخد بالك من فخ تغيير اللغة من جوه التطبيق: على Android الطريقة الموثّقة بتنادي Locale . setDefault فالـ formatter بيمشي معاها، لكن على iOS الـ NSNumberFormatter بيفضل يقرا locale النظام. فمرّر نفس اللغة للـ formatter، وإلا هتلاقي «Finalizar compra» جنب سعر مكتوب بالطريقة الإنجليزي. وكمان اعمل diff للـ keys بين الفولدرات في الـ CI، لأن الترجمة الناقصة بتظهر إنجليزي من غير أي error.\n\nتطبيقك بيدعم العربي؟ والـ plurals بتاعته مظبوطة ولا لسه «١ عناصر»؟",
+    "summary_en": "KMP Bits separates translation from localization in Compose Multiplatform. Strings and plurals live in composeResources with locale-qualified folders and are read late, in the UI, with pluralStringResource, passing the count twice: once to pick the form and once to fill the placeholder. Plural rules follow CLDR and the device locale including region, so Brazilian and European Portuguese differ for zero. Numbers, currencies and dates are not resources: kotlinx-datetime does not format for a locale, so use expect/actual with NumberFormat and DateFormat on Android and NSNumberFormatter and NSDateFormatter on iOS. In-app language overrides behave differently per platform, and missing keys fall back silently.",
+    "url": "https://medium.com/@kmpbits/local-rules-localization-and-locale-aware-formatting-in-compose-multiplatform-kmp-bits-96b534b25425",
+    "image": "assets/images/articles/kw540-aw756-localization-and-locale-aware-formatting-in-compose-multiplatform.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-localization-and-locale-aware-formatting-in-compose-multiplatform.svg"
+    ],
+    "explainers": [
+      {
+        "term": "localization",
+        "explanation": "تجهيز التطبيق للغة وبلد معين: الكلام والجمع والأرقام والتواريخ والعملة."
+      },
+      {
+        "term": "plurals",
+        "explanation": "صيغ الكلمة حسب العدد، وبتختلف من لغة للتانية."
+      },
+      {
+        "term": "locale",
+        "explanation": "اللغة والبلد اللي الجهاز متظبط عليهم، وبيحددوا شكل الأرقام والتواريخ."
+      },
+      {
+        "term": "expect/actual",
+        "explanation": "طريقة في KMP تعرّف بيها API مشترك وكل منصة تكتب تنفيذه."
+      },
+      {
+        "term": "CLDR",
+        "explanation": "قاعدة بيانات Unicode لقواعد اللغات، ومنها قواعد الجمع."
+      }
+    ],
+    "linkedin_body": "ترجمت كل الـ labels للبرتغالي وقلت خلصت، وبعدين الـ cart كتب «0 item» والإجمالي ظهر 1,234.50 في بلد بتكتبه 1.234,50. الكلام مترجم، بس التطبيق مش localized، ودول شغلانتين مختلفين 🌍\n\nالكاتب من KMP Bits بيشرح الفرق. الـ strings والـ plurals مكانها Compose Resources: الافتراضي في values، وكل لغة في فولدر زي values-pt، وبتقراها في الـ composable بـ pluralStringResource. وخد بالك إن الـ count بيتكتب مرتين، مرة عشان يختار صيغة الجمع ومرة عشان يتحط مكان الـ placeholder، والكاتب نسي التانية مرة ونزّل نص فيه الـ placeholder زي ما هو.\n\nوصيغ الجمع بتختلف حسب اللغة والبلد مش حسب التطبيق. في البرتغالي البرازيلي الصفر بيتعامل كمفرد، وفي برتغالي البرتغال بيبقى جمع، و Compose Resources بتختار القاعدة من locale الجهاز بالـ region. والعربي فيه ٦ صيغ، فمتبنيش الجمع بشرط إن العدد واحد، ومتلزقش رقم في اسم.\n\nأما الأرقام والعملات والتواريخ فمش مكانها ملفات الـ resources. و kotlinx-datetime بيحسب الوقت صح بس مبيعملش format حسب اللغة عن قصد. فالحل expect/actual: على Android بـ NumberFormat و DateFormat، وعلى iOS بـ NSNumberFormatter و NSDateFormatter، والاتنين بيقروا locale الجهاز لوحدهم. ورمز العملة data مش locale، فمستخدم في البرتغال ممكن يشوف سعر بالدولار.\n\nخد بالك من فخ تغيير اللغة من جوه التطبيق: على Android الطريقة الموثّقة بتنادي Locale . setDefault فالـ formatter بيمشي معاها، لكن على iOS الـ NSNumberFormatter بيفضل يقرا locale النظام. فمرّر نفس اللغة للـ formatter، وإلا هتلاقي «Finalizar compra» جنب سعر مكتوب بالطريقة الإنجليزي. وكمان اعمل diff للـ keys بين الفولدرات في الـ CI، لأن الترجمة الناقصة بتظهر إنجليزي من غير أي error.\n\nشغّل على الأقل test واحد من الـ UI tests بـ locale غير الافتراضي، ويفضّل لغة فيها plurals كتير زي العربي، وجرّب أطول لغة عندك على الزراير. ولو الـ ViewModel بينادي getString، انقل القرار ده للـ composable عشان اللغة تتغير لو المستخدم غيّرها والشاشة مفتوحة.\n\nتطبيقك بيدعم العربي؟ والـ plurals بتاعته مظبوطة ولا لسه «١ عناصر»؟\n\nزكاة العلم نشره.\n\n#ComposeMultiplatform #KMP #iOS #Android #mo3talogy"
+  },
+  {
+    "title": "ليه Vulkan بقى الأساس للألعاب على Android: أقل stutter وحرارة وبطارية، بأرقام من Square Enix",
+    "date": "2026-12-07T08:41:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Vulkan",
+      "Games",
+      "Performance"
+    ],
+    "content": "آخر دايرة في ماتش ranked، واللعبة تقف نص ثانية، فاللاعب يخسر. أو الموبايل يسخن في إيدك وإنت في نص مرحلة. الـ stutter والحرارة والبطارية هما أكتر حاجات اللاعب بيحسها، وده بالظبط اللي جوجل بتقول إن Vulkan بيحله 🎮\n\nالكاتب Dohyun Kim من فريق Android بيشرح إن Vulkan بينقل التحكم من الـ driver للتطبيق. الـ validation اللي كانت بتحصل وقت التشغيل بقت وقت التطوير بس، فالـ CPU بيشتغل أقل مع كل draw call. ومع تحكم صريح في الذاكرة والـ synchronization، الـ stutter اللي سببه الـ driver بيقل، والجهاز بيفضل أبرد.\n\nولو بتستخدم Unity 2023 أو أحدث، أو Unreal 4.25 أو أحدث، فالموضوع checkbox في إعدادات الـ build. والأأمن إنك تسيب الاتنين، Vulkan الأول و OpenGL ES 3 كـ fallback، وتضيف plugin جوجل اسمه vkQuality، اللي بيشيّك على الجهاز والـ GPU والـ driver قبل ما Unity يبدأ ويختار Vulkan بس لو هيشتغل كويس. وسخّن الـ shaders وقت التحميل عشان أول effect ما يعملش hitch.\n\nوالأرقام: Square Enix نقلت Dragon Quest Walk لـ Vulkan بعد ٨ سنين شغالة، فاستهلاك البطارية قل ١٢٪، والفريمات اللي مش بتلحق ٦٠ fps نزلت من ٥٩٪ لـ ٤٪، واختفى الـ flickering على وشوش الشخصيات. و Vertigo Games في Critical Strike نزّلت الـ frame time على الأجهزة المتوسطة من ٢١٫٨ لـ ١٧٫٩ ملّي ثانية، والـ stutter في أول ماتش قل ٨٢٪.\n\nخد بالك إن المقال من جوجل نفسها، والأرقام من استوديوهات اختارت تنشر نجاحها. ولو عندك engine قديم ومش قادر تعيد كتابته، فيه ANGLE بيشغّل نداءات OpenGL ES فوق Vulkan بـ meta-data tag واحد في الـ manifest، كحل مؤقت مش هدف نهائي. و Square Enix عملت deny-list تقدر ترجّع بيها جهاز معين لـ OpenGL من غير update للتطبيق.\n\nلعبتك شغالة على Vulkan ولا لسه على OpenGL ES؟\n\nزكاة العلم نشره.\n\n#Android #Graphics #Performance #Unity #mo3talogy",
+    "summary_ar": "آخر دايرة في ماتش ranked، واللعبة تقف نص ثانية، فاللاعب يخسر. أو الموبايل يسخن في إيدك وإنت في نص مرحلة. الـ stutter والحرارة والبطارية هما أكتر حاجات اللاعب بيحسها، وده بالظبط اللي جوجل بتقول إن Vulkan بيحله 🎮\n\nالكاتب Dohyun Kim من فريق Android بيشرح إن Vulkan بينقل التحكم من الـ driver للتطبيق. الـ validation اللي كانت بتحصل وقت التشغيل بقت وقت التطوير بس، فالـ CPU بيشتغل أقل مع كل draw call. ومع تحكم صريح في الذاكرة والـ synchronization، الـ stutter اللي سببه الـ driver بيقل، والجهاز بيفضل أبرد.\n\nولو بتستخدم Unity 2023 أو أحدث، أو Unreal 4.25 أو أحدث، فالموضوع checkbox في إعدادات الـ build. والأأمن إنك تسيب الاتنين، Vulkan الأول و OpenGL ES 3 كـ fallback، وتضيف plugin جوجل اسمه vkQuality، اللي بيشيّك على الجهاز والـ GPU والـ driver قبل ما Unity يبدأ ويختار Vulkan بس لو هيشتغل كويس. وسخّن الـ shaders وقت التحميل عشان أول effect ما يعملش hitch.\n\nخد بالك إن المقال من جوجل نفسها، والأرقام من استوديوهات اختارت تنشر نجاحها. ولو عندك engine قديم ومش قادر تعيد كتابته، فيه ANGLE بيشغّل نداءات OpenGL ES فوق Vulkan بـ meta-data tag واحد في الـ manifest، كحل مؤقت مش هدف نهائي. و Square Enix عملت deny-list تقدر ترجّع بيها جهاز معين لـ OpenGL من غير update للتطبيق.\n\nلعبتك شغالة على Vulkan ولا لسه على OpenGL ES؟",
+    "summary_en": "Google's Dohyun Kim argues Vulkan should be the default graphics API for Android games: it moves validation out of the runtime, cuts CPU overhead per draw call, and gives explicit control over memory and synchronization, which reduces stutter, heat and battery drain. Unity 2023+ and Unreal 4.25+ enable it with a setting; Google's vkQuality plugin picks Vulkan only on devices and drivers known to work, with OpenGL ES 3 as fallback. Square Enix's Dragon Quest Walk cut battery use 12% and frames missing 60 fps from 59% to 4%; Vertigo Games cut mid-range frame times 18% and match-start stutters 82%. ANGLE is an interim bridge for legacy engines.",
+    "url": "https://developer.android.com/blog/posts/vulkan-high-performance-android-gaming",
+    "image": "assets/images/articles/kw540-aw756-vulkan-the-essential-standard-for-high-performance-android-gaming.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-vulkan-the-essential-standard-for-high-performance-android-gaming.svg"
+    ],
+    "explainers": [
+      {
+        "term": "Vulkan",
+        "explanation": "واجهة رسوميات حديثة بيدّي التطبيق تحكم مباشر في الـ GPU."
+      },
+      {
+        "term": "draw call",
+        "explanation": "أمر بيبعته التطبيق للـ GPU عشان يرسم حاجة."
+      },
+      {
+        "term": "stutter",
+        "explanation": "وقفة قصيرة في اللعبة لما فريم ياخد وقت أطول من المعتاد."
+      },
+      {
+        "term": "shader warm-up",
+        "explanation": "تجهيز الـ shaders وقت التحميل بدل أول مرة تتستخدم في اللعب."
+      },
+      {
+        "term": "ANGLE",
+        "explanation": "طبقة بتحوّل نداءات OpenGL ES لـ Vulkan."
+      }
+    ],
+    "linkedin_body": "آخر دايرة في ماتش ranked، واللعبة تقف نص ثانية، فاللاعب يخسر. أو الموبايل يسخن في إيدك وإنت في نص مرحلة. الـ stutter والحرارة والبطارية هما أكتر حاجات اللاعب بيحسها، وده بالظبط اللي جوجل بتقول إن Vulkan بيحله 🎮\n\nالكاتب Dohyun Kim من فريق Android بيشرح إن Vulkan بينقل التحكم من الـ driver للتطبيق. الـ validation اللي كانت بتحصل وقت التشغيل بقت وقت التطوير بس، فالـ CPU بيشتغل أقل مع كل draw call. ومع تحكم صريح في الذاكرة والـ synchronization، الـ stutter اللي سببه الـ driver بيقل، والجهاز بيفضل أبرد.\n\nولو بتستخدم Unity 2023 أو أحدث، أو Unreal 4.25 أو أحدث، فالموضوع checkbox في إعدادات الـ build. والأأمن إنك تسيب الاتنين، Vulkan الأول و OpenGL ES 3 كـ fallback، وتضيف plugin جوجل اسمه vkQuality، اللي بيشيّك على الجهاز والـ GPU والـ driver قبل ما Unity يبدأ ويختار Vulkan بس لو هيشتغل كويس. وسخّن الـ shaders وقت التحميل عشان أول effect ما يعملش hitch.\n\nوالأرقام: Square Enix نقلت Dragon Quest Walk لـ Vulkan بعد ٨ سنين شغالة، فاستهلاك البطارية قل ١٢٪، والفريمات اللي مش بتلحق ٦٠ fps نزلت من ٥٩٪ لـ ٤٪، واختفى الـ flickering على وشوش الشخصيات. و Vertigo Games في Critical Strike نزّلت الـ frame time على الأجهزة المتوسطة من ٢١٫٨ لـ ١٧٫٩ ملّي ثانية، والـ stutter في أول ماتش قل ٨٢٪.\n\nخد بالك إن المقال من جوجل نفسها، والأرقام من استوديوهات اختارت تنشر نجاحها. ولو عندك engine قديم ومش قادر تعيد كتابته، فيه ANGLE بيشغّل نداءات OpenGL ES فوق Vulkan بـ meta-data tag واحد في الـ manifest، كحل مؤقت مش هدف نهائي. و Square Enix عملت deny-list تقدر ترجّع بيها جهاز معين لـ OpenGL من غير update للتطبيق.\n\nلو عندك لعبة على Unity، فعّل Vulkan مع vkQuality في build داخلي، وقيس على ٣ أجهزة: قديم ومتوسط وجديد، وراقب الحرارة والبطارية بعد نص ساعة لعب مش أول دقيقة بس. وجهّز طريقة ترجّع بيها جهاز معين لـ OpenGL من الـ server.\n\nلعبتك شغالة على Vulkan ولا لسه على OpenGL ES؟\n\nزكاة العلم نشره.\n\n#Android #Graphics #Performance #Unity #mo3talogy"
+  },
+  {
+    "title": "أخطاء في تطبيق shared element transitions في Compose: من bug في Navigation3 لـ scope لكل ليستة",
+    "date": "2026-12-07T08:40:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Jetpack Compose",
+      "Animation",
+      "Navigation3"
+    ],
+    "content": "آخر مرة شفت shared element transition في تطبيق مش sample من جوجل كانت إمتى؟ زمان كانت متعبة ومربوطة بالـ Fragments، و Compose سهّلها كتير، بس برضه فيه أخطاء هتقع فيها في أول محاولة ✨\n\nالكاتب Harsh Shandilya بيحكي محاولاته في تطبيق Lobsters بتاعه. أول مرة مشي ورا التوثيق الرسمي ومفيش animation خالص. السبب طلع bug في Navigation3 نسخة 1.3.0-alpha04، ولما رجع لـ 1.2.0 الحركة ظهرت. فلو بتستخدم آخر alpha من Jetpack، شك في المكتبة قبل ما تشك في نفسك، وابعت bug report.\n\nالحركة اشتغلت بس شكلها مش حلو، والحل كان إنه يقرا اسم الـ feature تاني: shared element مش shared container. كان عامل الـ animation من الكارت كله لـ header البوست كله، فلما خلّاها على العناصر نفسها، الاسم والصورة كل واحد لوحده، الشكل بقى أنضف بكتير.\n\nبس الـ tags، زي elixir و erlang، لما كل واحد اتحرك لوحده عملت مشاكل غريبة، والحل كان العكس: يحرّك الـ TagRow كله بدل كل Tag. فالـ container أحيانًا هو الصح، المهم تختار الـ granularity المناسبة لكل جزء.\n\nوخد بالك من مشكلة تانية: لو نفس البوست موجود في ليستة Hottest وليستة Newest، كان بيعمل animation وإنت بتنقل بين الليستتين. والحل إن كل ليستة تاخد transition scope بتاعها، فيبقوا جزر منفصلة ومحدش يأثر على التاني.\n\nإنت عامل shared element transitions في تطبيقك ولا شايفها رفاهية؟\n\nزكاة العلم نشره.\n\n#JetpackCompose #Animation #Navigation3 #Android #mo3talogy",
+    "summary_ar": "آخر مرة شفت shared element transition في تطبيق مش sample من جوجل كانت إمتى؟ زمان كانت متعبة ومربوطة بالـ Fragments، و Compose سهّلها كتير، بس برضه فيه أخطاء هتقع فيها في أول محاولة ✨\n\nالكاتب Harsh Shandilya بيحكي محاولاته في تطبيق Lobsters بتاعه. أول مرة مشي ورا التوثيق الرسمي ومفيش animation خالص. السبب طلع bug في Navigation3 نسخة 1.3.0-alpha04، ولما رجع لـ 1.2.0 الحركة ظهرت. فلو بتستخدم آخر alpha من Jetpack، شك في المكتبة قبل ما تشك في نفسك، وابعت bug report.\n\nالحركة اشتغلت بس شكلها مش حلو، والحل كان إنه يقرا اسم الـ feature تاني: shared element مش shared container. كان عامل الـ animation من الكارت كله لـ header البوست كله، فلما خلّاها على العناصر نفسها، الاسم والصورة كل واحد لوحده، الشكل بقى أنضف بكتير.\n\nوخد بالك من مشكلة تانية: لو نفس البوست موجود في ليستة Hottest وليستة Newest، كان بيعمل animation وإنت بتنقل بين الليستتين. والحل إن كل ليستة تاخد transition scope بتاعها، فيبقوا جزر منفصلة ومحدش يأثر على التاني.\n\nإنت عامل shared element transitions في تطبيقك ولا شايفها رفاهية؟",
+    "summary_en": "Harsh Shandilya walks through adding shared element transitions to his Lobsters client in Compose. Following the official docs produced no animation at all, which turned out to be a bug in Navigation3 1.3.0-alpha04; downgrading to 1.2.0 fixed it. Animating the whole card into the whole post header worked but looked poor, and animating individual elements looked much better, except for tags, where animating the whole TagRow avoided glitches. Posts present in both the Hottest and Newest feeds animated when switching lists, fixed by giving each list its own transition scope.",
+    "url": "https://msfjarvis.dev/posts/mistakes-i-made-with-shared-transitions-in-compose/",
+    "image": "assets/images/articles/kw540-aw756-mistakes-i-made-implementing-shared-transitions-in-compose.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-mistakes-i-made-implementing-shared-transitions-in-compose.svg"
+    ],
+    "explainers": [
+      {
+        "term": "shared element transition",
+        "explanation": "حركة بتنقل عنصر موجود في شاشتين من مكانه في الأولى لمكانه في التانية."
+      },
+      {
+        "term": "Navigation3",
+        "explanation": "مكتبة الـ navigation الجديدة لـ Compose من Jetpack."
+      },
+      {
+        "term": "transition scope",
+        "explanation": "النطاق اللي العناصر المشتركة بتدوّر فيه على شبيهها."
+      },
+      {
+        "term": "granularity",
+        "explanation": "حجم الجزء اللي بتتعامل معاه كوحدة واحدة، عنصر صغير ولا مجموعة."
+      },
+      {
+        "term": "alpha",
+        "explanation": "نسخة مبكرة من المكتبة ممكن يكون فيها bugs و API بيتغير."
+      }
+    ],
+    "linkedin_body": "آخر مرة شفت shared element transition في تطبيق مش sample من جوجل كانت إمتى؟ زمان كانت متعبة ومربوطة بالـ Fragments، و Compose سهّلها كتير، بس برضه فيه أخطاء هتقع فيها في أول محاولة ✨\n\nالكاتب Harsh Shandilya بيحكي محاولاته في تطبيق Lobsters بتاعه. أول مرة مشي ورا التوثيق الرسمي ومفيش animation خالص. السبب طلع bug في Navigation3 نسخة 1.3.0-alpha04، ولما رجع لـ 1.2.0 الحركة ظهرت. فلو بتستخدم آخر alpha من Jetpack، شك في المكتبة قبل ما تشك في نفسك، وابعت bug report.\n\nالحركة اشتغلت بس شكلها مش حلو، والحل كان إنه يقرا اسم الـ feature تاني: shared element مش shared container. كان عامل الـ animation من الكارت كله لـ header البوست كله، فلما خلّاها على العناصر نفسها، الاسم والصورة كل واحد لوحده، الشكل بقى أنضف بكتير.\n\nبس الـ tags، زي elixir و erlang، لما كل واحد اتحرك لوحده عملت مشاكل غريبة، والحل كان العكس: يحرّك الـ TagRow كله بدل كل Tag. فالـ container أحيانًا هو الصح، المهم تختار الـ granularity المناسبة لكل جزء.\n\nوخد بالك من مشكلة تانية: لو نفس البوست موجود في ليستة Hottest وليستة Newest، كان بيعمل animation وإنت بتنقل بين الليستتين. والحل إن كل ليستة تاخد transition scope بتاعها، فيبقوا جزر منفصلة ومحدش يأثر على التاني.\n\nلو هتضيف shared transitions، ابدأ بعنصر واحد واضح زي الصورة، وبعدين ضيف العنوان، وبعدين قرّر الـ chips والـ tags يتحركوا كمجموعة ولا كل واحد لوحده. ولو عندك أكتر من ليستة فيها نفس العناصر، ادّي كل ليستة scope من الأول.\n\nإنت عامل shared element transitions في تطبيقك ولا شايفها رفاهية؟\n\nزكاة العلم نشره.\n\n#JetpackCompose #Animation #Navigation3 #Android #mo3talogy"
+  },
+  {
+    "title": "محتاج design system: إزاي ٣٤ نسخة من نفس الـ box بقوا module واحد في Compose Multiplatform",
+    "date": "2026-12-07T08:39:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Design system",
+      "Compose Multiplatform",
+      "Wasm"
+    ],
+    "content": "زراير بنفس الألوان بس بمقاسات مختلفة في كل شاشة، وأزرار الأيقونات لوحدها ٥ مقاسات. محدش قرر ده، كل شاشة اختارت اللي شايفاه منطقي، والنتيجة تطبيق مش شبه نفسه 🎨\n\nالكاتب Kevin Desai لقى ده في PokeCollect، تطبيق KMP بشكل neubrutalist: borders سودا تخينة وظل حاد وألوان فاقعة. ونفس الـ box كان مكتوب ٣٤ مرة، كل مرة بـ border أو shadow مختلف شوية. فعمل module اسمه designsystem فيه الألوان والخطوط والأشكال والـ components، ومفيش فيه navigation ولا ViewModels ولا database.\n\nأول خطوة كانت التسمية: ٤ مستويات للظل والـ border هما Flat و Raised و Lifted و High، والزوايا Small و Medium و Large. وقبل وبعد كل خطوة كان بياخد screenshots لكل الشاشات ويقارنها pixel بـ pixel. وبعدين نقل الـ components عيلة عيلة، والـ ٥ مقاسات بقوا ٣، وكل مقاس اسمه بيقول مكانه فين، زي Small للـ top bars.\n\nوالقاعدة اللي بتحافظ على كل ده: الـ components قابلة للتظبيط بس حازمة في شكلها. الشكل بييجي من enums مقفولة بس: size و style و state. مفيش parameter للون ولا للشكل ولا للـ padding، والـ modifier للمكان بس. ولو شاشة محتاجة حاجة جديدة، تدخل الـ design system كقيمة enum جديدة أو component جديد.\n\nوأحلى جزء الـ catalogue: module صغير الـ target بتاعه wasm بس، بيرسم الـ components الحقيقية في المتصفح، وبيتنشر على GitHub Pages مع كل push فيه تغيير في الـ design system. فالـ UX يراجع بلينك بدل ما يثبّت build على موبايلين. وخد بالك إنه ما نقلش ترتيب الشاشات للـ design system، نقل الـ components الحقيقية بس.\n\nتطبيقك عنده design system ولا كل شاشة بترسم الـ components بتاعتها؟\n\nزكاة العلم نشره.\n\n#ComposeMultiplatform #DesignSystem #KMP #Wasm #mo3talogy",
+    "summary_ar": "زراير بنفس الألوان بس بمقاسات مختلفة في كل شاشة، وأزرار الأيقونات لوحدها ٥ مقاسات. محدش قرر ده، كل شاشة اختارت اللي شايفاه منطقي، والنتيجة تطبيق مش شبه نفسه 🎨\n\nالكاتب Kevin Desai لقى ده في PokeCollect، تطبيق KMP بشكل neubrutalist: borders سودا تخينة وظل حاد وألوان فاقعة. ونفس الـ box كان مكتوب ٣٤ مرة، كل مرة بـ border أو shadow مختلف شوية. فعمل module اسمه designsystem فيه الألوان والخطوط والأشكال والـ components، ومفيش فيه navigation ولا ViewModels ولا database.\n\nأول خطوة كانت التسمية: ٤ مستويات للظل والـ border هما Flat و Raised و Lifted و High، والزوايا Small و Medium و Large. وقبل وبعد كل خطوة كان بياخد screenshots لكل الشاشات ويقارنها pixel بـ pixel. وبعدين نقل الـ components عيلة عيلة، والـ ٥ مقاسات بقوا ٣، وكل مقاس اسمه بيقول مكانه فين، زي Small للـ top bars.\n\nوأحلى جزء الـ catalogue: module صغير الـ target بتاعه wasm بس، بيرسم الـ components الحقيقية في المتصفح، وبيتنشر على GitHub Pages مع كل push فيه تغيير في الـ design system. فالـ UX يراجع بلينك بدل ما يثبّت build على موبايلين. وخد بالك إنه ما نقلش ترتيب الشاشات للـ design system، نقل الـ components الحقيقية بس.\n\nتطبيقك عنده design system ولا كل شاشة بترسم الـ components بتاعتها؟",
+    "summary_en": "Kevin Desai found his KMP app PokeCollect had five icon-button sizes and the same neubrutalist box written 34 times. He moved colors, fonts, shapes and components into a UI-only :designsystem module, named four elevation levels and three corner sizes, and verified each step with pixel-by-pixel screenshot comparisons. Components are configurable but firm: appearance comes only through closed enums for size, style and state, with no color, shape or padding parameters, and modifier only places them. A small wasm-only catalogue module renders the real components in the browser and is published to GitHub Pages on every design-system change, so reviewers open a link instead of installing builds.",
+    "url": "https://androidadventures.dev/you-need-a-design-system-consistent-uis-with-compose-multiplatform-851995cdcfd6",
+    "image": "assets/images/articles/kw540-aw756-you-need-a-design-system-consistent-uis-with-compose-multiplatform.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-you-need-a-design-system-consistent-uis-with-compose-multiplatform.svg"
+    ],
+    "explainers": [
+      {
+        "term": "design system",
+        "explanation": "الـ module اللي فيه كل الألوان والخطوط والـ components اللي التطبيق بيستخدمها."
+      },
+      {
+        "term": "component",
+        "explanation": "حتة UI بتتكرر، زي زرار أو كارت أو text field."
+      },
+      {
+        "term": "catalogue",
+        "explanation": "صفحة بتعرض كل الـ components بحالاتها عشان المراجعة."
+      },
+      {
+        "term": "enum",
+        "explanation": "نوع ليه قيم محددة مقفولة، فمحدش يقدر يدخّل قيمة من برّه."
+      },
+      {
+        "term": "neubrutalism",
+        "explanation": "ستايل تصميم فيه borders تخينة وظلال حادة وألوان فاقعة."
+      }
+    ],
+    "linkedin_body": "زراير بنفس الألوان بس بمقاسات مختلفة في كل شاشة، وأزرار الأيقونات لوحدها ٥ مقاسات. محدش قرر ده، كل شاشة اختارت اللي شايفاه منطقي، والنتيجة تطبيق مش شبه نفسه 🎨\n\nالكاتب Kevin Desai لقى ده في PokeCollect، تطبيق KMP بشكل neubrutalist: borders سودا تخينة وظل حاد وألوان فاقعة. ونفس الـ box كان مكتوب ٣٤ مرة، كل مرة بـ border أو shadow مختلف شوية. فعمل module اسمه designsystem فيه الألوان والخطوط والأشكال والـ components، ومفيش فيه navigation ولا ViewModels ولا database.\n\nأول خطوة كانت التسمية: ٤ مستويات للظل والـ border هما Flat و Raised و Lifted و High، والزوايا Small و Medium و Large. وقبل وبعد كل خطوة كان بياخد screenshots لكل الشاشات ويقارنها pixel بـ pixel. وبعدين نقل الـ components عيلة عيلة، والـ ٥ مقاسات بقوا ٣، وكل مقاس اسمه بيقول مكانه فين، زي Small للـ top bars.\n\nوالقاعدة اللي بتحافظ على كل ده: الـ components قابلة للتظبيط بس حازمة في شكلها. الشكل بييجي من enums مقفولة بس: size و style و state. مفيش parameter للون ولا للشكل ولا للـ padding، والـ modifier للمكان بس. ولو شاشة محتاجة حاجة جديدة، تدخل الـ design system كقيمة enum جديدة أو component جديد.\n\nوأحلى جزء الـ catalogue: module صغير الـ target بتاعه wasm بس، بيرسم الـ components الحقيقية في المتصفح، وبيتنشر على GitHub Pages مع كل push فيه تغيير في الـ design system. فالـ UX يراجع بلينك بدل ما يثبّت build على موبايلين. وخد بالك إنه ما نقلش ترتيب الشاشات للـ design system، نقل الـ components الحقيقية بس.\n\nعدّ مقاسات الـ icon buttons في تطبيقك النهارده، لو أكتر من ٣ فده مكان كويس تبدأ منه. اعمل enum للمقاسات بأسماء بتقول المكان، وشيل parameters الألوان من الـ component، ولو تطبيقك KMP جرّب catalogue بـ wasm على GitHub Pages.\n\nتطبيقك عنده design system ولا كل شاشة بترسم الـ components بتاعتها؟\n\nزكاة العلم نشره.\n\n#ComposeMultiplatform #DesignSystem #KMP #Wasm #mo3talogy"
+  },
+  {
+    "title": "أداة Compose HotSwan بقت open source، ومعاها CLI بيدّي الـ AI agent نتيجة كل hot reload",
+    "date": "2026-12-07T08:38:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "أدوات المطورين",
+    "tags": [
+      "Jetpack Compose",
+      "Hot reload",
+      "Open source"
+    ],
+    "content": "من أسبوع HotSwan بقت مجانية، والنهارده خطوة أكبر: الكود كله بقى open source. والسؤال المهم: إيه اللي هتستفيده إنت لما أداة بتدخل جوه الـ compiler والـ build والتطبيق تبقى مفتوحة؟ 🦢\n\nالكاتب Jaewoong Eum، المعروف بـ skydoves، بيقول إن شركات كتير كانت عايزة تشتري المشروع، وهو اختار يفتحه تحت Apache 2.0. والـ repository فيه كل حاجة: plugin الـ IDE لـ Android Studio و IntelliJ، و Gradle plugin، و ٢ compiler plugins واحد منهم بيشتغل قبل Compose compiler، والـ runtimes لـ Android والـ desktop ومحاكي iOS، و MCP server، والـ CLI.\n\nوليه open source؟ أول سبب الثقة: الـ hot reload شغال جوه الـ debug app بتاعك، فمن حقك تعرف ليه حصلت حاجة مش متوقعة. التاني إن اللي يقابل مشكلة يقدر يصلّحها ويبعت PR. والتالت إن الشغل ده، structural hot reload على runtime بتاع Android وعلى Kotlin/Native، أغلبه مش مكتوب في أي مكان تاني.\n\nوالجديد كمان الـ CLI من نسخة 2.4.0: أمر run بيبني ويثبّت ويشغّل، وأمر reload بيبعت التعديل ويرجّع حكم: screenshot قبل وبعد، والنص اللي ظهر أو اختفى، وهل حصل crash. ولو فيه compile error بيرجع بالملف والسطر والعمود. وفيه أمر ui بيقرا الشاشة كنص ويدوس ويكتب، وكل الأوامر ليها output بـ JSON، وفيه أمر بيكتب Claude Code skill في مشروعك.\n\nخد بالك إن مفيش حاجة اتغيرت في طريقة استخدامك: الـ plugin لسه على JetBrains Marketplace، والمكتبات على Maven Central بنفس الـ coordinates. ولو قابلت reload مش شغال زي ما متوقع، أهم مساهمة issue فيها نسخ HotSwan والـ IDE و Kotlin وأصغر مشروع بيوضّح المشكلة. والإصدار الجاي فيه أمر setup يركّب الـ Gradle plugin لوحده.\n\nإنت بتستخدم hot reload في Compose ولا لسه على Preview و Apply Changes؟\n\nزكاة العلم نشره.\n\n#JetpackCompose #HotReload #OpenSource #AIAgents #mo3talogy",
+    "summary_ar": "من أسبوع HotSwan بقت مجانية، والنهارده خطوة أكبر: الكود كله بقى open source. والسؤال المهم: إيه اللي هتستفيده إنت لما أداة بتدخل جوه الـ compiler والـ build والتطبيق تبقى مفتوحة؟ 🦢\n\nالكاتب Jaewoong Eum، المعروف بـ skydoves، بيقول إن شركات كتير كانت عايزة تشتري المشروع، وهو اختار يفتحه تحت Apache 2.0. والـ repository فيه كل حاجة: plugin الـ IDE لـ Android Studio و IntelliJ، و Gradle plugin، و ٢ compiler plugins واحد منهم بيشتغل قبل Compose compiler، والـ runtimes لـ Android والـ desktop ومحاكي iOS، و MCP server، والـ CLI.\n\nوليه open source؟ أول سبب الثقة: الـ hot reload شغال جوه الـ debug app بتاعك، فمن حقك تعرف ليه حصلت حاجة مش متوقعة. التاني إن اللي يقابل مشكلة يقدر يصلّحها ويبعت PR. والتالت إن الشغل ده، structural hot reload على runtime بتاع Android وعلى Kotlin/Native، أغلبه مش مكتوب في أي مكان تاني.\n\nخد بالك إن مفيش حاجة اتغيرت في طريقة استخدامك: الـ plugin لسه على JetBrains Marketplace، والمكتبات على Maven Central بنفس الـ coordinates. ولو قابلت reload مش شغال زي ما متوقع، أهم مساهمة issue فيها نسخ HotSwan والـ IDE و Kotlin وأصغر مشروع بيوضّح المشكلة. والإصدار الجاي فيه أمر setup يركّب الـ Gradle plugin لوحده.\n\nإنت بتستخدم hot reload في Compose ولا لسه على Preview و Apply Changes؟",
+    "summary_en": "Jaewoong Eum (skydoves) open-sourced Compose HotSwan under Apache 2.0 a week after making it free: the IDE plugin, Gradle plugin, two Kotlin compiler plugins, runtimes for Android, Compose Desktop and the iOS simulator, the MCP server and the hotswan CLI are all in skydoves/compose-hotswan. Reasons: trust in a tool that runs inside your debug app, letting users fix what they hit, and sharing undocumented work on structural hot reload. The CLI (since 2.4.0) runs the reload loop without an IDE and returns a verdict per reload: screenshot diff, text changes, crash check, or file:line:column for compile errors, with JSON output for agents. Distribution is unchanged.",
+    "url": "https://hotswan.dev/blog/compose-hotswan-is-open-source",
+    "image": "assets/images/articles/kw540-aw756-compose-hotswan-is-now-open-source.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-compose-hotswan-is-now-open-source.svg"
+    ],
+    "explainers": [
+      {
+        "term": "hot reload",
+        "explanation": "إن التعديل يوصل للتطبيق وهو شغال من غير ما يقفل ويفتح تاني."
+      },
+      {
+        "term": "structural change",
+        "explanation": "تعديل بيضيف functions أو classes جديدة مش بس بيغيّر قيمة."
+      },
+      {
+        "term": "compiler plugin",
+        "explanation": "إضافة بتشتغل جوه الـ Kotlin compiler وبتغيّر الكود المتولّد."
+      },
+      {
+        "term": "Apache 2.0",
+        "explanation": "رخصة open source بتسمح بالاستخدام التجاري والتعديل."
+      },
+      {
+        "term": "verdict",
+        "explanation": "النتيجة اللي الأداة بترجّعها بعد كل reload: نجح ولا فشل وإيه اللي اتغير."
+      }
+    ],
+    "linkedin_body": "من أسبوع HotSwan بقت مجانية، والنهارده خطوة أكبر: الكود كله بقى open source. والسؤال المهم: إيه اللي هتستفيده إنت لما أداة بتدخل جوه الـ compiler والـ build والتطبيق تبقى مفتوحة؟ 🦢\n\nالكاتب Jaewoong Eum، المعروف بـ skydoves، بيقول إن شركات كتير كانت عايزة تشتري المشروع، وهو اختار يفتحه تحت Apache 2.0. والـ repository فيه كل حاجة: plugin الـ IDE لـ Android Studio و IntelliJ، و Gradle plugin، و ٢ compiler plugins واحد منهم بيشتغل قبل Compose compiler، والـ runtimes لـ Android والـ desktop ومحاكي iOS، و MCP server، والـ CLI.\n\nوليه open source؟ أول سبب الثقة: الـ hot reload شغال جوه الـ debug app بتاعك، فمن حقك تعرف ليه حصلت حاجة مش متوقعة. التاني إن اللي يقابل مشكلة يقدر يصلّحها ويبعت PR. والتالت إن الشغل ده، structural hot reload على runtime بتاع Android وعلى Kotlin/Native، أغلبه مش مكتوب في أي مكان تاني.\n\nوالجديد كمان الـ CLI من نسخة 2.4.0: أمر run بيبني ويثبّت ويشغّل، وأمر reload بيبعت التعديل ويرجّع حكم: screenshot قبل وبعد، والنص اللي ظهر أو اختفى، وهل حصل crash. ولو فيه compile error بيرجع بالملف والسطر والعمود. وفيه أمر ui بيقرا الشاشة كنص ويدوس ويكتب، وكل الأوامر ليها output بـ JSON، وفيه أمر بيكتب Claude Code skill في مشروعك.\n\nخد بالك إن مفيش حاجة اتغيرت في طريقة استخدامك: الـ plugin لسه على JetBrains Marketplace، والمكتبات على Maven Central بنفس الـ coordinates. ولو قابلت reload مش شغال زي ما متوقع، أهم مساهمة issue فيها نسخ HotSwan والـ IDE و Kotlin وأصغر مشروع بيوضّح المشكلة. والإصدار الجاي فيه أمر setup يركّب الـ Gradle plugin لوحده.\n\nلو بتشتغل مع AI agent على UI، جرّب الدورة دي: run مرة، وبعدين خلي الـ agent يعدّل ويعمل reload ويقرا الحكم قبل الخطوة الجاية، بدل ما يكتب التغيير كله ويستنى build في الآخر. وراجع إن الـ runtime بتاعه داخل الـ debug build بس.\n\nإنت بتستخدم hot reload في Compose ولا لسه على Preview و Apply Changes؟\n\nزكاة العلم نشره.\n\n#JetpackCompose #HotReload #OpenSource #AIAgents #mo3talogy"
+  },
+  {
+    "title": "الوصول لـ ٩٠٫٦٤٪ كود مشترك في Kotlin Multiplatform: الحدود بين الـ modules من أول يوم",
+    "date": "2026-12-07T08:37:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "KMP",
+      "Architecture",
+      "Sync"
+    ],
+    "content": "نسبة الكود المشترك في مشاريع KMP غالبًا بتتحكي كرقم في الآخر، كأنها جايزة. بس في المشروع ده الرقم كان نتيجة قاعدة واحدة الكاتب رفض يكسرها من أول يوم 📊\n\nالكاتب WolfOf420Street بنى SnapLedger لمسابقة الطلبة في KotlinConf، تطبيق local-first لتتبع الإيصالات والمصاريف على Android و iOS والـ desktop، ومعاه server ومركز sync على الشبكة المحلية. وقاس النسبة بـ script جوه الـ repo: ٧٣٩٦ سطر مشترك من ٨١٦٠ سطر في الـ clients، يعني ٩٠٫٦٤٪.\n\nأهم قرار إن module اسمه core يفضل خالي من أي dependency على Android أو الـ UI، وفيه الـ domain models والمنطق: حساب التحليلات، وتوليد CSV و HTML، وقراية الإيصالات، وقواعد الـ sync. وكلها Kotlin صافية فالـ tests مش محتاجة نسخ لكل منصة. ونصيحته: افرض الحدود دي على مستوى Gradle modules من أول يوم، مش في آخر المشروع.\n\nبس الملفات والصور شغل منصات حقيقي: ReceiptImageStore عقد مشترك، و Android بيكتب في فولدر خاص مع رفض الـ symlinks و atomic moves، و iOS بـ NSFileManager. والـ sync على الشبكة المحلية ٤ مراحل: يبعت الـ entries ويحل التعارض بـ Last-Write-Wins، وبعدين يرفع الصور، وبعدين ينزّل الناقص، وفشل الصور مايرجّعش sync الـ ledger الناجح.\n\nخد بالك من النقطة اللي اتقالت في الكومنتات: Last-Write-Wins بين موبايل و desktop، ساعة مين اللي بتحدد «الأخير»؟ لو الموبايل ساعته متأخرة ممكن يمسح تعديل أحدث ومحدش ياخد باله. والحل sequence number من الـ hub أو hybrid logical clock، والكاتب قال إنه هيضيفه. وكمان عنده quality gate: Detekt بحد complexity ١٠، وأي ملف فوق ٣٠٠ سطر بيترفض.\n\nنسبة الكود المشترك في مشروع KMP بتاعك كام تقريبًا؟\n\nزكاة العلم نشره.\n\n#KMP #Kotlin #Architecture #ComposeDesktop #mo3talogy",
+    "summary_ar": "نسبة الكود المشترك في مشاريع KMP غالبًا بتتحكي كرقم في الآخر، كأنها جايزة. بس في المشروع ده الرقم كان نتيجة قاعدة واحدة الكاتب رفض يكسرها من أول يوم 📊\n\nالكاتب WolfOf420Street بنى SnapLedger لمسابقة الطلبة في KotlinConf، تطبيق local-first لتتبع الإيصالات والمصاريف على Android و iOS والـ desktop، ومعاه server ومركز sync على الشبكة المحلية. وقاس النسبة بـ script جوه الـ repo: ٧٣٩٦ سطر مشترك من ٨١٦٠ سطر في الـ clients، يعني ٩٠٫٦٤٪.\n\nأهم قرار إن module اسمه core يفضل خالي من أي dependency على Android أو الـ UI، وفيه الـ domain models والمنطق: حساب التحليلات، وتوليد CSV و HTML، وقراية الإيصالات، وقواعد الـ sync. وكلها Kotlin صافية فالـ tests مش محتاجة نسخ لكل منصة. ونصيحته: افرض الحدود دي على مستوى Gradle modules من أول يوم، مش في آخر المشروع.\n\nخد بالك من النقطة اللي اتقالت في الكومنتات: Last-Write-Wins بين موبايل و desktop، ساعة مين اللي بتحدد «الأخير»؟ لو الموبايل ساعته متأخرة ممكن يمسح تعديل أحدث ومحدش ياخد باله. والحل sequence number من الـ hub أو hybrid logical clock، والكاتب قال إنه هيضيفه. وكمان عنده quality gate: Detekt بحد complexity ١٠، وأي ملف فوق ٣٠٠ سطر بيترفض.\n\nنسبة الكود المشترك في مشروع KMP بتاعك كام تقريبًا؟",
+    "summary_en": "SnapLedger, a local-first receipt and expense tracker built for the KotlinConf Student Coding Competition, runs on Android, iOS and Desktop with a server and a Desktop LAN sync hub; its own script measures 7,396 of 8,160 client lines as shared, or 90.64%. The key decision was a :core module free of Android and UI dependencies holding domain logic, analytics, CSV and HTML export, parsing and sync rules, with boundaries enforced at the Gradle module level from day one. Receipt storage and image decoding stay behind thin platform seams. Sync runs in four phases with Last-Write-Wins; a commenter points out clock drift, and the author plans hub-assigned sequence numbers. Quality gates include Detekt and a 300-line file limit.",
+    "url": "https://dev.to/wolfof420street/how-i-reached-9064-shared-code-in-kotlin-multiplatform-across-android-ios-desktop-and-lan-sync-gj0",
+    "image": "assets/images/articles/kw540-aw756-how-i-reached-90-64-shared-code-in-kotlin-multiplatform.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-how-i-reached-90-64-shared-code-in-kotlin-multiplatform.svg"
+    ],
+    "explainers": [
+      {
+        "term": "local-first",
+        "explanation": "التطبيق بيشتغل ويحفظ على الجهاز الأول، والـ sync بيحصل لما يكون فيه اتصال."
+      },
+      {
+        "term": "Last-Write-Wins",
+        "explanation": "قاعدة sync بتختار آخر تعديل حسب الوقت لما يحصل تعارض."
+      },
+      {
+        "term": "hybrid logical clock",
+        "explanation": "ساعة بتجمع الوقت الحقيقي مع عدّاد عشان الترتيب يفضل صح حتى لو الساعات مختلفة."
+      },
+      {
+        "term": "domain logic",
+        "explanation": "قواعد شغل التطبيق نفسها بعيد عن الـ UI والمنصة."
+      },
+      {
+        "term": "quality gate",
+        "explanation": "مجموعة checks لازم الكود يعدّيها قبل ما يتقبل."
+      }
+    ],
+    "linkedin_body": "نسبة الكود المشترك في مشاريع KMP غالبًا بتتحكي كرقم في الآخر، كأنها جايزة. بس في المشروع ده الرقم كان نتيجة قاعدة واحدة الكاتب رفض يكسرها من أول يوم 📊\n\nالكاتب WolfOf420Street بنى SnapLedger لمسابقة الطلبة في KotlinConf، تطبيق local-first لتتبع الإيصالات والمصاريف على Android و iOS والـ desktop، ومعاه server ومركز sync على الشبكة المحلية. وقاس النسبة بـ script جوه الـ repo: ٧٣٩٦ سطر مشترك من ٨١٦٠ سطر في الـ clients، يعني ٩٠٫٦٤٪.\n\nأهم قرار إن module اسمه core يفضل خالي من أي dependency على Android أو الـ UI، وفيه الـ domain models والمنطق: حساب التحليلات، وتوليد CSV و HTML، وقراية الإيصالات، وقواعد الـ sync. وكلها Kotlin صافية فالـ tests مش محتاجة نسخ لكل منصة. ونصيحته: افرض الحدود دي على مستوى Gradle modules من أول يوم، مش في آخر المشروع.\n\nبس الملفات والصور شغل منصات حقيقي: ReceiptImageStore عقد مشترك، و Android بيكتب في فولدر خاص مع رفض الـ symlinks و atomic moves، و iOS بـ NSFileManager. والـ sync على الشبكة المحلية ٤ مراحل: يبعت الـ entries ويحل التعارض بـ Last-Write-Wins، وبعدين يرفع الصور، وبعدين ينزّل الناقص، وفشل الصور مايرجّعش sync الـ ledger الناجح.\n\nخد بالك من النقطة اللي اتقالت في الكومنتات: Last-Write-Wins بين موبايل و desktop، ساعة مين اللي بتحدد «الأخير»؟ لو الموبايل ساعته متأخرة ممكن يمسح تعديل أحدث ومحدش ياخد باله. والحل sequence number من الـ hub أو hybrid logical clock، والكاتب قال إنه هيضيفه. وكمان عنده quality gate: Detekt بحد complexity ١٠، وأي ملف فوق ٣٠٠ سطر بيترفض.\n\nلو عندك مشروع KMP، افتح الـ dependencies بتاعة الـ shared module وشوف فيه حاجة من Android أو Compose ممكن تتنقل لـ module أنقى. ولو بتعمل sync بـ timestamps من الأجهزة، راجع مين بيحدد الوقت، قبل ما مستخدم يخسر تعديل.\n\nنسبة الكود المشترك في مشروع KMP بتاعك كام تقريبًا؟\n\nزكاة العلم نشره.\n\n#KMP #Kotlin #Architecture #ComposeDesktop #mo3talogy"
+  },
+  {
+    "title": "الـ progressive blur في Jetpack Compose 1.13: ٤ أنماط تفاعلية تستاهل تنزل في تطبيقك",
+    "date": "2026-12-07T08:36:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Jetpack Compose",
+      "Blur",
+      "Animation"
+    ],
+    "content": "نص أبيض فوق صورة زحمة، والحل المعتاد gradient أسود يخلي كل صورة شكلها متصورة بالليل. Compose 1.13 جاب طريقة تانية: blur بيزيد تدريجي من غير خط فاصل، والسؤال بقى فين ينفع فعلًا في منتج حقيقي؟ 🌫️\n\nالكاتب Arda Kazancı كان غطّى الـ API ده في فقرة واحدة في مقاله عن رسوميات Compose 1.13، فرجع بنى Blur Lab جوه تطبيق أخبار وجرّب ٤ أنماط. الـ Modifier . blur القديم بيدّي radius واحد للـ composable كله، و Compose UI 1.13 ضاف BlurRadiusSpec، فالـ radius يتغير رأسي أو أفقي أو بزاوية أو من نقطة لبرّه، ولحد ١٦ BlurStop.\n\nالقاعدة الأهم: اقرا القيم المتحركة جوه الـ block. لما تستخدم Modifier . blur بالـ block، الكود بيشتغل في مرحلة الـ graphics layer بعد الـ measure والـ layout، فأي قيمة متحركة بتتقري جواه بتبعت RenderEffect جديد للـ layer بس، من غير recomposition. وعشان كده كل preset بياخد القيم كـ lambdas. وخلي بالك إن مكتبات 1.13 محتاجة compileSdk 37 بـ minor 1.\n\nوالأنماط: hero horizon، الصورة واضحة من فوق وبتدوب في blur تحت العنوان بالظبط. و locked article، أول فقرة مقرية وبعدها النص بيفقد التركيز تدريجي، فالقارئ شايف إن فيه محتوى مستنيه. و focus lens، نقطة واضحة والباقي بيتغبّش حواليها بدل overlay غامق. و depth carousel، الكروت اللي على الجناب في الـ pager بتتغبّش حسب بعدها.\n\nخد بالك من الحدود: ده blur للمحتوى نفسه مش backdrop blur زي app bar بتاع iOS، والـ gradients محتاجة API 33 وعلى الأقدم المحتوى بيترسم واضح، فصمّم الـ fallback الأول. والـ radius المتغير أقصاه ١٥٠ px، وكل composable متغبّش بياخد layer لوحده، فـ ٣ كروت تمام بس كل عنصر في LazyColumn غالبًا لأ.\n\nأنهي نمط من الأربعة ممكن تستخدمه في تطبيقك؟\n\nزكاة العلم نشره.\n\n#JetpackCompose #Compose113 #Animation #Graphics #mo3talogy",
+    "summary_ar": "نص أبيض فوق صورة زحمة، والحل المعتاد gradient أسود يخلي كل صورة شكلها متصورة بالليل. Compose 1.13 جاب طريقة تانية: blur بيزيد تدريجي من غير خط فاصل، والسؤال بقى فين ينفع فعلًا في منتج حقيقي؟ 🌫️\n\nالكاتب Arda Kazancı كان غطّى الـ API ده في فقرة واحدة في مقاله عن رسوميات Compose 1.13، فرجع بنى Blur Lab جوه تطبيق أخبار وجرّب ٤ أنماط. الـ Modifier . blur القديم بيدّي radius واحد للـ composable كله، و Compose UI 1.13 ضاف BlurRadiusSpec، فالـ radius يتغير رأسي أو أفقي أو بزاوية أو من نقطة لبرّه، ولحد ١٦ BlurStop.\n\nالقاعدة الأهم: اقرا القيم المتحركة جوه الـ block. لما تستخدم Modifier . blur بالـ block، الكود بيشتغل في مرحلة الـ graphics layer بعد الـ measure والـ layout، فأي قيمة متحركة بتتقري جواه بتبعت RenderEffect جديد للـ layer بس، من غير recomposition. وعشان كده كل preset بياخد القيم كـ lambdas. وخلي بالك إن مكتبات 1.13 محتاجة compileSdk 37 بـ minor 1.\n\nخد بالك من الحدود: ده blur للمحتوى نفسه مش backdrop blur زي app bar بتاع iOS، والـ gradients محتاجة API 33 وعلى الأقدم المحتوى بيترسم واضح، فصمّم الـ fallback الأول. والـ radius المتغير أقصاه ١٥٠ px، وكل composable متغبّش بياخد layer لوحده، فـ ٣ كروت تمام بس كل عنصر في LazyColumn غالبًا لأ.\n\nأنهي نمط من الأربعة ممكن تستخدمه في تطبيقك؟",
+    "summary_en": "Arda Kazancı builds a Blur Lab to test progressive blur from Compose UI 1.13, where BlurRadiusSpec lets the radius vary vertically, horizontally, along an angle or radially, with up to 16 BlurStops. The key rule is to read animated values inside the Modifier . blur block, which runs in the graphics layer phase and updates the RenderEffect without recomposition. Four patterns: hero horizon behind a headline, a locked article that loses focus, a focus lens, and a depth carousel blurring side cards in a pager. Limits: it blurs the content itself, not the backdrop; gradients need API 33; varying radii cap at 150 px; each blurred composable gets its own layer. Compose 1.13 needs compileSdk 37.1.",
+    "url": "https://ardakazanci.com/posts/progressive-blur-jetpack-compose-four-patterns/",
+    "image": "assets/images/articles/kw540-aw756-progressive-blur-in-jetpack-compose-1-13-four-interactive-patterns.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-progressive-blur-in-jetpack-compose-1-13-four-interactive-patterns.svg"
+    ],
+    "explainers": [
+      {
+        "term": "progressive blur",
+        "explanation": "تغبيش قوته بتتغير تدريجي على مساحة العنصر بدل قيمة واحدة."
+      },
+      {
+        "term": "scrim",
+        "explanation": "طبقة لون شفافة بتتحط فوق صورة عشان النص يبان."
+      },
+      {
+        "term": "graphics layer",
+        "explanation": "المرحلة اللي Compose بيرسم فيها بعد ما يحسب المقاسات والأماكن."
+      },
+      {
+        "term": "RenderEffect",
+        "explanation": "تأثير رسومي زي الـ blur بيتطبق على layer كاملة."
+      },
+      {
+        "term": "backdrop blur",
+        "explanation": "تغبيش اللي ورا العنصر، زي الزجاج فوق محتوى بيعمل scroll."
+      }
+    ],
+    "linkedin_body": "نص أبيض فوق صورة زحمة، والحل المعتاد gradient أسود يخلي كل صورة شكلها متصورة بالليل. Compose 1.13 جاب طريقة تانية: blur بيزيد تدريجي من غير خط فاصل، والسؤال بقى فين ينفع فعلًا في منتج حقيقي؟ 🌫️\n\nالكاتب Arda Kazancı كان غطّى الـ API ده في فقرة واحدة في مقاله عن رسوميات Compose 1.13، فرجع بنى Blur Lab جوه تطبيق أخبار وجرّب ٤ أنماط. الـ Modifier . blur القديم بيدّي radius واحد للـ composable كله، و Compose UI 1.13 ضاف BlurRadiusSpec، فالـ radius يتغير رأسي أو أفقي أو بزاوية أو من نقطة لبرّه، ولحد ١٦ BlurStop.\n\nالقاعدة الأهم: اقرا القيم المتحركة جوه الـ block. لما تستخدم Modifier . blur بالـ block، الكود بيشتغل في مرحلة الـ graphics layer بعد الـ measure والـ layout، فأي قيمة متحركة بتتقري جواه بتبعت RenderEffect جديد للـ layer بس، من غير recomposition. وعشان كده كل preset بياخد القيم كـ lambdas. وخلي بالك إن مكتبات 1.13 محتاجة compileSdk 37 بـ minor 1.\n\nوالأنماط: hero horizon، الصورة واضحة من فوق وبتدوب في blur تحت العنوان بالظبط. و locked article، أول فقرة مقرية وبعدها النص بيفقد التركيز تدريجي، فالقارئ شايف إن فيه محتوى مستنيه. و focus lens، نقطة واضحة والباقي بيتغبّش حواليها بدل overlay غامق. و depth carousel، الكروت اللي على الجناب في الـ pager بتتغبّش حسب بعدها.\n\nخد بالك من الحدود: ده blur للمحتوى نفسه مش backdrop blur زي app bar بتاع iOS، والـ gradients محتاجة API 33 وعلى الأقدم المحتوى بيترسم واضح، فصمّم الـ fallback الأول. والـ radius المتغير أقصاه ١٥٠ px، وكل composable متغبّش بياخد layer لوحده، فـ ٣ كروت تمام بس كل عنصر في LazyColumn غالبًا لأ.\n\nابدأ بالـ hero horizon في شاشة تفاصيل فيها صورة كبيرة، لأنه أسهل مكسب وبيرجع بشكل لطيف على الأجهزة القديمة. وخلي الـ scrim القديم موجود كـ fallback تحت API 33، واعمل profiling قبل ما تحط blur في أي ليستة طويلة.\n\nأنهي نمط من الأربعة ممكن تستخدمه في تطبيقك؟\n\nزكاة العلم نشره.\n\n#JetpackCompose #Compose113 #Animation #Graphics #mo3talogy"
+  },
+  {
+    "title": "مكتبة Foxlet Translate: ترجمة offline على جهاز Android بموديلات Mozilla ومحرك Bergamot",
+    "date": "2026-12-07T08:35:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "AI",
+    "tags": [
+      "On-device AI",
+      "Translation",
+      "Privacy"
+    ],
+    "content": "عايز تضيف ترجمة في تطبيقك من غير ما النص يخرج من الجهاز، ومن غير ما تدفع لكل request؟ فيه مكتبة جديدة بتعمل ده بنفس المحرك اللي Firefox بيترجم بيه 🦊\n\nمكتبة Foxlet Translate من المطوّر yinvoke بتضيف ترجمة offline لتطبيقات Android. مبنية على محرك Bergamot اللي بيستخدمه Firefox Translations، و runtime اسمه Marian، وموديلات Mozilla المفتوحة، ومعاها Kotlin API و AAR جاهز. بتدعم ٥٤ لغة و١٠٦ اتجاه ترجمة، ولو مفيش موديل مباشر بتترجم عن طريق الإنجليزي، زي ياباني لإنجليزي لصيني.\n\nوالـ SDK نفسه حوالي ٢٫٨ ميجا، والموديلات بتتحمّل وقت الحاجة مش جوه الـ AAR، ومش محتاج NDK ولا CMake. والـ network بيُستخدم بس لتحميل الموديلات وفحص التحديثات، والترجمة نفسها مفيهاش أي request. وفيه إدارة للموديلات: تحميل بيكمّل لو اتقطع، ومسح، وتحديث، و suspend API للترجمة بالـ batch، وترجمة HTML تجريبية.\n\nوفيه شغل كتير على الأداء: بيختار الـ kernel حسب الـ CPU، يعني I8MM لو موجود وإلا DotProd وإلا NEON، وبيستخدم int8 للـ embeddings، وبيحمّل الموديل وقت الحاجة ويفرّغه لما يبقى خامل أو لما onTrimMemory تتنادى، وبيختار عدد الـ threads حسب الذاكرة وعدد الـ cores السريعة. ومدعوم 16 KB page size.\n\nخد بالك من المتطلبات: Android 9 وطالع، و arm64-v8a بس، و RAM ٤ جيجا على الأقل، ويفضّل ٨ أو أكتر، و١٢ لو هتشغّل أكتر من thread. يعني مش هتشتغل على الأجهزة الـ 32-bit ولا على emulator من نوع x86. والـ README أغلبه بالصيني مع نسخة إنجليزي، والمكتبة جديدة، فاختبرها كويس على أجهزة المستخدمين الحقيقيين.\n\nتطبيقك محتاج ترجمة؟ بتعملها على الجهاز ولا بـ API في الـ cloud؟\n\nزكاة العلم نشره.\n\n#Android #OnDeviceAI #Privacy #Kotlin #mo3talogy",
+    "summary_ar": "عايز تضيف ترجمة في تطبيقك من غير ما النص يخرج من الجهاز، ومن غير ما تدفع لكل request؟ فيه مكتبة جديدة بتعمل ده بنفس المحرك اللي Firefox بيترجم بيه 🦊\n\nمكتبة Foxlet Translate من المطوّر yinvoke بتضيف ترجمة offline لتطبيقات Android. مبنية على محرك Bergamot اللي بيستخدمه Firefox Translations، و runtime اسمه Marian، وموديلات Mozilla المفتوحة، ومعاها Kotlin API و AAR جاهز. بتدعم ٥٤ لغة و١٠٦ اتجاه ترجمة، ولو مفيش موديل مباشر بتترجم عن طريق الإنجليزي، زي ياباني لإنجليزي لصيني.\n\nوالـ SDK نفسه حوالي ٢٫٨ ميجا، والموديلات بتتحمّل وقت الحاجة مش جوه الـ AAR، ومش محتاج NDK ولا CMake. والـ network بيُستخدم بس لتحميل الموديلات وفحص التحديثات، والترجمة نفسها مفيهاش أي request. وفيه إدارة للموديلات: تحميل بيكمّل لو اتقطع، ومسح، وتحديث، و suspend API للترجمة بالـ batch، وترجمة HTML تجريبية.\n\nخد بالك من المتطلبات: Android 9 وطالع، و arm64-v8a بس، و RAM ٤ جيجا على الأقل، ويفضّل ٨ أو أكتر، و١٢ لو هتشغّل أكتر من thread. يعني مش هتشتغل على الأجهزة الـ 32-bit ولا على emulator من نوع x86. والـ README أغلبه بالصيني مع نسخة إنجليزي، والمكتبة جديدة، فاختبرها كويس على أجهزة المستخدمين الحقيقيين.\n\nتطبيقك محتاج ترجمة؟ بتعملها على الجهاز ولا بـ API في الـ cloud؟",
+    "summary_en": "Foxlet Translate adds offline translation to Android apps using the Bergamot engine from Firefox Translations, the Marian runtime and Mozilla's open models, with a Kotlin API and a ready AAR. It covers 54 languages and 106 directions, pivoting through English where needed. The SDK is about 2.8 MB, models download on demand, and translation makes no network requests. It manages models with resumable downloads and updates, offers suspend and batch APIs and experimental HTML-aware translation, selects I8MM, DotProd or NEON kernels at runtime, uses int8 paths, unloads idle models, and supports 16 KB pages. It needs Android 9+, arm64-v8a and at least 4 GB of RAM.",
+    "url": "https://github.com/yinvoke/foxlet-translate",
+    "image": "assets/images/articles/kw540-aw756-foxlet-translate-offline-on-device-translation-for-android.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-foxlet-translate-offline-on-device-translation-for-android.svg"
+    ],
+    "explainers": [
+      {
+        "term": "offline translation",
+        "explanation": "ترجمة بتحصل على الجهاز من غير ما النص يتبعت لـ server."
+      },
+      {
+        "term": "pivot translation",
+        "explanation": "ترجمة على مرحلتين عن طريق لغة وسيطة زي الإنجليزي."
+      },
+      {
+        "term": "int8",
+        "explanation": "تخزين أرقام الموديل في بايت واحد بدل أربعة عشان الحجم والسرعة."
+      },
+      {
+        "term": "NEON",
+        "explanation": "تعليمات في معالجات ARM بتعمل نفس العملية على كذا رقم مرة واحدة."
+      },
+      {
+        "term": "onTrimMemory",
+        "explanation": "نداء من النظام بيقول للتطبيق يحرر ذاكرة."
+      }
+    ],
+    "linkedin_body": "عايز تضيف ترجمة في تطبيقك من غير ما النص يخرج من الجهاز، ومن غير ما تدفع لكل request؟ فيه مكتبة جديدة بتعمل ده بنفس المحرك اللي Firefox بيترجم بيه 🦊\n\nمكتبة Foxlet Translate من المطوّر yinvoke بتضيف ترجمة offline لتطبيقات Android. مبنية على محرك Bergamot اللي بيستخدمه Firefox Translations، و runtime اسمه Marian، وموديلات Mozilla المفتوحة، ومعاها Kotlin API و AAR جاهز. بتدعم ٥٤ لغة و١٠٦ اتجاه ترجمة، ولو مفيش موديل مباشر بتترجم عن طريق الإنجليزي، زي ياباني لإنجليزي لصيني.\n\nوالـ SDK نفسه حوالي ٢٫٨ ميجا، والموديلات بتتحمّل وقت الحاجة مش جوه الـ AAR، ومش محتاج NDK ولا CMake. والـ network بيُستخدم بس لتحميل الموديلات وفحص التحديثات، والترجمة نفسها مفيهاش أي request. وفيه إدارة للموديلات: تحميل بيكمّل لو اتقطع، ومسح، وتحديث، و suspend API للترجمة بالـ batch، وترجمة HTML تجريبية.\n\nوفيه شغل كتير على الأداء: بيختار الـ kernel حسب الـ CPU، يعني I8MM لو موجود وإلا DotProd وإلا NEON، وبيستخدم int8 للـ embeddings، وبيحمّل الموديل وقت الحاجة ويفرّغه لما يبقى خامل أو لما onTrimMemory تتنادى، وبيختار عدد الـ threads حسب الذاكرة وعدد الـ cores السريعة. ومدعوم 16 KB page size.\n\nخد بالك من المتطلبات: Android 9 وطالع، و arm64-v8a بس، و RAM ٤ جيجا على الأقل، ويفضّل ٨ أو أكتر، و١٢ لو هتشغّل أكتر من thread. يعني مش هتشتغل على الأجهزة الـ 32-bit ولا على emulator من نوع x86. والـ README أغلبه بالصيني مع نسخة إنجليزي، والمكتبة جديدة، فاختبرها كويس على أجهزة المستخدمين الحقيقيين.\n\nلو تطبيقك فيه محتوى من المستخدمين بلغات مختلفة، جرّب Foxlet على اتجاه ترجمة واحد مهم، وقيس الوقت والذاكرة على موبايل متوسط بـ ٤ جيجا. ووضّح للمستخدم حجم الموديل قبل التحميل، واسأله قبل ما تحمّل على mobile data.\n\nتطبيقك محتاج ترجمة؟ بتعملها على الجهاز ولا بـ API في الـ cloud؟\n\nزكاة العلم نشره.\n\n#Android #OnDeviceAI #Privacy #Kotlin #mo3talogy"
+  },
+  {
+    "title": "أداة Emuly: Android emulator في GitHub Codespace بتاعك، والـ AI agent هو اللي بيشغّله",
+    "date": "2026-12-07T08:34:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "أدوات المطورين",
+    "tags": [
+      "Android emulator",
+      "AI agents",
+      "Codespaces"
+    ],
+    "content": "الـ AI agent بيكتب الكود كويس، بس عشان يختبر التطبيق محتاج موبايل. ولو بتشتغل على جهاز ضعيف أو من الـ cloud، الـ emulator نفسه بقى مشكلة. فكرة Emuly إن الـ emulator يشتغل في مكان إنت بتدفع تمنه أصلًا 📱\n\nأداة Emuly من المطوّر codewarnab بتشغّل Android emulator جوه GitHub Codespace على حسابك، على الساعات اللي خطة GitHub بتاعتك فيها: حوالي ٣٠ ساعة في الشهر على الخطة المجانية و٤٥ على Pro، من غير كارت. بتسجّل دخول بـ GitHub، و Emuly بيعمل codespace ويشغّل Android جواه، والـ agent أو المتصفح بيتحكموا في الموبايل عن طريق Emuly API.\n\nوالفكرة الأساسية إنها معمولة للـ agents: بتحط prompt واحد في الـ coding agent بتاعك وهو بيكمّل الباقي، يشغّل الموبايل ويحرّكه ويختبر، وإنت بتوافق على تسجيل الدخول بس. والتشغيل بـ KVM يعني hardware acceleration مش emulation بطيئة، وتقدر تتفرج وتلمس في المتصفح أو توصّل adb و scrcpy.\n\nوالموبايل اللي مش بيتستخدم بيقف ويحتفظ بحالته، ومش بيتمسح غير لما تمسحه إنت. وبيطلب من GitHub صلاحية codespace بس، مش repo. ولو مش عايز تعتمد على الخدمة، فيه container واحد بـ Docker تشغّل بيه التطبيق كله على جهازك بحساب GitHub بتاعك. والمشروع برخصة MIT.\n\nخد بالك إن ساعات الـ Codespaces دي نفسها اللي بتستخدمها في التطوير، فلو الـ agent ساب emulator شغال هتخلص بسرعة. وإنك بتدّي خدمة خارجية صلاحية codespace على حسابك، فاقرا الصلاحيات كويس، أو استخدم نسخة الـ self-host. والمشروع لسه صغير، حوالي ٥٦ نجمة، فاعتبره تجربة مش أساس الـ CI بتاعك.\n\nالـ AI agent بتاعك بيختبر التطبيق على emulator ولا بيكتب الكود وخلاص؟\n\nزكاة العلم نشره.\n\n#Android #AIAgents #DevTools #Testing #mo3talogy",
+    "summary_ar": "الـ AI agent بيكتب الكود كويس، بس عشان يختبر التطبيق محتاج موبايل. ولو بتشتغل على جهاز ضعيف أو من الـ cloud، الـ emulator نفسه بقى مشكلة. فكرة Emuly إن الـ emulator يشتغل في مكان إنت بتدفع تمنه أصلًا 📱\n\nأداة Emuly من المطوّر codewarnab بتشغّل Android emulator جوه GitHub Codespace على حسابك، على الساعات اللي خطة GitHub بتاعتك فيها: حوالي ٣٠ ساعة في الشهر على الخطة المجانية و٤٥ على Pro، من غير كارت. بتسجّل دخول بـ GitHub، و Emuly بيعمل codespace ويشغّل Android جواه، والـ agent أو المتصفح بيتحكموا في الموبايل عن طريق Emuly API.\n\nوالفكرة الأساسية إنها معمولة للـ agents: بتحط prompt واحد في الـ coding agent بتاعك وهو بيكمّل الباقي، يشغّل الموبايل ويحرّكه ويختبر، وإنت بتوافق على تسجيل الدخول بس. والتشغيل بـ KVM يعني hardware acceleration مش emulation بطيئة، وتقدر تتفرج وتلمس في المتصفح أو توصّل adb و scrcpy.\n\nخد بالك إن ساعات الـ Codespaces دي نفسها اللي بتستخدمها في التطوير، فلو الـ agent ساب emulator شغال هتخلص بسرعة. وإنك بتدّي خدمة خارجية صلاحية codespace على حسابك، فاقرا الصلاحيات كويس، أو استخدم نسخة الـ self-host. والمشروع لسه صغير، حوالي ٥٦ نجمة، فاعتبره تجربة مش أساس الـ CI بتاعك.\n\nالـ AI agent بتاعك بيختبر التطبيق على emulator ولا بيكتب الكود وخلاص؟",
+    "summary_en": "Emuly runs an Android emulator inside a GitHub Codespace on your own account, using the hours your GitHub plan already includes (about 30 a month on Free, 45 on Pro). After a GitHub sign-in it creates the codespace, boots Android with KVM hardware acceleration, and exposes the phone through the Emuly API so a coding agent can start, drive and test it from a single prompt, while you can watch in the browser or connect adb and scrcpy. Idle phones stop and keep their state, it requests only the codespace scope, and a single Docker container lets you self-host it. It is MIT-licensed and still small, so watch Codespaces hours and permissions.",
+    "url": "https://github.com/codewarnab/emuly",
+    "image": "assets/images/articles/kw540-aw756-emuly-run-an-android-emulator-in-your-own-github-codespace.svg",
+    "images": [
+      "assets/images/articles/kw540-aw756-emuly-run-an-android-emulator-in-your-own-github-codespace.svg"
+    ],
+    "explainers": [
+      {
+        "term": "GitHub Codespaces",
+        "explanation": "بيئة تطوير شغالة على servers بتاعة GitHub وبتفتحها من المتصفح."
+      },
+      {
+        "term": "KVM",
+        "explanation": "تقنية في Linux بتخلي الـ emulator يستخدم المعالج مباشرة فيبقى أسرع بكتير."
+      },
+      {
+        "term": "scrcpy",
+        "explanation": "أداة بتعرض شاشة Android على الكمبيوتر وتتحكم فيها."
+      },
+      {
+        "term": "scope",
+        "explanation": "الصلاحيات اللي التطبيق بيطلبها من حسابك."
+      },
+      {
+        "term": "self-host",
+        "explanation": "إنك تشغّل الخدمة على جهازك أو server بتاعك بدل نسختهم."
+      }
+    ],
+    "linkedin_body": "الـ AI agent بيكتب الكود كويس، بس عشان يختبر التطبيق محتاج موبايل. ولو بتشتغل على جهاز ضعيف أو من الـ cloud، الـ emulator نفسه بقى مشكلة. فكرة Emuly إن الـ emulator يشتغل في مكان إنت بتدفع تمنه أصلًا 📱\n\nأداة Emuly من المطوّر codewarnab بتشغّل Android emulator جوه GitHub Codespace على حسابك، على الساعات اللي خطة GitHub بتاعتك فيها: حوالي ٣٠ ساعة في الشهر على الخطة المجانية و٤٥ على Pro، من غير كارت. بتسجّل دخول بـ GitHub، و Emuly بيعمل codespace ويشغّل Android جواه، والـ agent أو المتصفح بيتحكموا في الموبايل عن طريق Emuly API.\n\nوالفكرة الأساسية إنها معمولة للـ agents: بتحط prompt واحد في الـ coding agent بتاعك وهو بيكمّل الباقي، يشغّل الموبايل ويحرّكه ويختبر، وإنت بتوافق على تسجيل الدخول بس. والتشغيل بـ KVM يعني hardware acceleration مش emulation بطيئة، وتقدر تتفرج وتلمس في المتصفح أو توصّل adb و scrcpy.\n\nوالموبايل اللي مش بيتستخدم بيقف ويحتفظ بحالته، ومش بيتمسح غير لما تمسحه إنت. وبيطلب من GitHub صلاحية codespace بس، مش repo. ولو مش عايز تعتمد على الخدمة، فيه container واحد بـ Docker تشغّل بيه التطبيق كله على جهازك بحساب GitHub بتاعك. والمشروع برخصة MIT.\n\nخد بالك إن ساعات الـ Codespaces دي نفسها اللي بتستخدمها في التطوير، فلو الـ agent ساب emulator شغال هتخلص بسرعة. وإنك بتدّي خدمة خارجية صلاحية codespace على حسابك، فاقرا الصلاحيات كويس، أو استخدم نسخة الـ self-host. والمشروع لسه صغير، حوالي ٥٦ نجمة، فاعتبره تجربة مش أساس الـ CI بتاعك.\n\nلو عايز تجرّبه، استخدمه الأول بنسخة الـ self-host أو بحساب GitHub منفصل للتجارب، وخلي الـ agent يشغّل سيناريو واحد قصير ويقفل الموبايل بعده. وراقب استهلاك ساعات الـ Codespaces أول أسبوع قبل ما تعتمد عليه.\n\nالـ AI agent بتاعك بيختبر التطبيق على emulator ولا بيكتب الكود وخلاص؟\n\nزكاة العلم نشره.\n\n#Android #AIAgents #DevTools #Testing #mo3talogy"
+  },
+  {
     "title": "إصدار Kotlin Benchmark 2.0: الـ AI coding agents بيعملوا إيه مع مهام أصعب وكود مقفول؟",
     "date": "2026-11-30T08:59:00+02:00",
     "source": "نشرة التكنولوجيا",
