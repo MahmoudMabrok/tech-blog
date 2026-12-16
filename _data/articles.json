@@ -1,5 +1,698 @@
 [
   {
+    "title": "إصدار Dokka 2.3.0: دعم الـ companion blocks، ومنع declarations بالـ annotation، و٣ مكتبات أمان اتحدّثت",
+    "date": "2026-12-16T19:59:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Dokka",
+      "Documentation",
+      "Security"
+    ],
+    "content": "لو بتولّد توثيق مكتبتك بـ Dokka، الترقية دي مش بس features جديدة، فيها كمان إصلاحات أمان لمكتبات بتتشحن جوه Dokka نفسه، ومنها ثغرة critical 🔐\n\nفريق Kotlin نزّل Dokka 2.3.0، والجديد فيه إنه بقى يفهم الـ companion blocks والـ companion modifier على الـ extensions، وهي feature تجريبية جاية في Kotlin 2.5. يعني لو كتبت extension function بتتنادى باسم الـ type من غير companion object، صفحة التوثيق هتعرضها في مكانها الصح بدل ما تتجاهلها أو تطلع بشكل غلط.\n\nوفيه option جديدة اسمها suppressAnnotatedWith، بتحدد بيها annotation، وأي declaration عليه الـ annotation دي بيتشال من التوثيق. مثال عملي: عندك annotation اسمها InternalApi على functions مش جزء من الـ API العام، فتحط suppressAnnotatedWith بالـ annotation دي، والتوثيق المنشور يفضل فيه اللي المستخدم محتاجه بس.\n\nوكمان Dokka بقى يدعم منصات WasmWasi و WasmJs، وبقى يقرا الـ Markdown doc comments بتاعة Javadoc من JEP 467 و tag الـ snippet من JEP 413، فالتعليقات المكتوبة بـ Markdown في كود Java هتتعرض صح. والـ KDoc resolution الجديد حسب KEEP 389 بقى شغال by default، وتحليل K1 القديم اتشال خالص.\n\nأما الأمان، فمكتبة FreeMarker اتحدّثت من 2.3.32 لـ 2.3.35 عشان تقفل CVE-2026-84939 وهي critical path traversal في تحميل الـ templates، و jsoup اتحدّث لـ 1.23.2 بسبب ثغرتين منهم DoS باستهلاك الذاكرة، و Jackson اتحدّث لـ 2.22.2 بسبب ٣ ثغرات high. وفي الـ Gradle plugin بقى فيه دعم Project Isolation وتوافق مع الـ Configuration Cache.\n\nإنت بتولّد توثيق مكتباتك بـ Dokka، ولا لسه مش عامل توثيق أصلاً؟\n\nزكاة العلم نشره.\n\n#Kotlin #Dokka #Documentation #Security #mo3talogy",
+    "summary_ar": "لو بتولّد توثيق مكتبتك بـ Dokka، الترقية دي مش بس features جديدة، فيها كمان إصلاحات أمان لمكتبات بتتشحن جوه Dokka نفسه، ومنها ثغرة critical 🔐\n\nفريق Kotlin نزّل Dokka 2.3.0، والجديد فيه إنه بقى يفهم الـ companion blocks والـ companion modifier على الـ extensions، وهي feature تجريبية جاية في Kotlin 2.5. يعني لو كتبت extension function بتتنادى باسم الـ type من غير companion object، صفحة التوثيق هتعرضها في مكانها الصح بدل ما تتجاهلها أو تطلع بشكل غلط.\n\nوفيه option جديدة اسمها suppressAnnotatedWith، بتحدد بيها annotation، وأي declaration عليه الـ annotation دي بيتشال من التوثيق. مثال عملي: عندك annotation اسمها InternalApi على functions مش جزء من الـ API العام، فتحط suppressAnnotatedWith بالـ annotation دي، والتوثيق المنشور يفضل فيه اللي المستخدم محتاجه بس.\n\nأما الأمان، فمكتبة FreeMarker اتحدّثت من 2.3.32 لـ 2.3.35 عشان تقفل CVE-2026-84939 وهي critical path traversal في تحميل الـ templates، و jsoup اتحدّث لـ 1.23.2 بسبب ثغرتين منهم DoS باستهلاك الذاكرة، و Jackson اتحدّث لـ 2.22.2 بسبب ٣ ثغرات high. وفي الـ Gradle plugin بقى فيه دعم Project Isolation وتوافق مع الـ Configuration Cache.\n\nإنت بتولّد توثيق مكتباتك بـ Dokka، ولا لسه مش عامل توثيق أصلاً؟",
+    "summary_en": "Dokka 2.3.0 adds support for companion blocks and the companion modifier on extensions, a new suppressAnnotatedWith option that hides annotated declarations from the docs, and the WasmWasi and WasmJs platforms. It also reads Javadoc Markdown doc comments and the @snippet tag, enables the new KDoc resolution by default and removes K1 analysis. On security, FreeMarker, jsoup and Jackson are updated to fix several vulnerabilities, including a critical path traversal in FreeMarker. The Gradle plugin gains Project Isolation support and Configuration Cache compatibility.",
+    "url": "https://github.com/Kotlin/dokka/releases/tag/v2.3.0",
+    "image": "assets/images/articles/kw541-aw757-dokka-2-3-0-companion-blocks-suppressannotatedwith-and-security-updates.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-dokka-2-3-0-companion-blocks-suppressannotatedwith-and-security-updates.svg"
+    ],
+    "explainers": [
+      {
+        "term": "Dokka",
+        "explanation": "أداة فريق Kotlin اللي بتولّد موقع توثيق من تعليقات KDoc و Javadoc في الكود."
+      },
+      {
+        "term": "suppressAnnotatedWith",
+        "explanation": "إعداد option بتخلي Dokka يشيل من التوثيق أي declaration عليه annotation معينة."
+      },
+      {
+        "term": "path traversal",
+        "explanation": "ثغرة بتسمح بقراءة ملفات بره المجلد المسموح عن طريق مسارات فيها نقطتين."
+      },
+      {
+        "term": "Configuration Cache",
+        "explanation": "ميزة في Gradle بتخزّن نتيجة مرحلة الـ configuration عشان الـ build الجاي يبقى أسرع."
+      }
+    ],
+    "linkedin_body": "لو بتولّد توثيق مكتبتك بـ Dokka، الترقية دي مش بس features جديدة، فيها كمان إصلاحات أمان لمكتبات بتتشحن جوه Dokka نفسه، ومنها ثغرة critical 🔐\n\nفريق Kotlin نزّل Dokka 2.3.0، والجديد فيه إنه بقى يفهم الـ companion blocks والـ companion modifier على الـ extensions، وهي feature تجريبية جاية في Kotlin 2.5. يعني لو كتبت extension function بتتنادى باسم الـ type من غير companion object، صفحة التوثيق هتعرضها في مكانها الصح بدل ما تتجاهلها أو تطلع بشكل غلط.\n\nوفيه option جديدة اسمها suppressAnnotatedWith، بتحدد بيها annotation، وأي declaration عليه الـ annotation دي بيتشال من التوثيق. مثال عملي: عندك annotation اسمها InternalApi على functions مش جزء من الـ API العام، فتحط suppressAnnotatedWith بالـ annotation دي، والتوثيق المنشور يفضل فيه اللي المستخدم محتاجه بس.\n\nوكمان Dokka بقى يدعم منصات WasmWasi و WasmJs، وبقى يقرا الـ Markdown doc comments بتاعة Javadoc من JEP 467 و tag الـ snippet من JEP 413، فالتعليقات المكتوبة بـ Markdown في كود Java هتتعرض صح. والـ KDoc resolution الجديد حسب KEEP 389 بقى شغال by default، وتحليل K1 القديم اتشال خالص.\n\nأما الأمان، فمكتبة FreeMarker اتحدّثت من 2.3.32 لـ 2.3.35 عشان تقفل CVE-2026-84939 وهي critical path traversal في تحميل الـ templates، و jsoup اتحدّث لـ 1.23.2 بسبب ثغرتين منهم DoS باستهلاك الذاكرة، و Jackson اتحدّث لـ 2.22.2 بسبب ٣ ثغرات high. وفي الـ Gradle plugin بقى فيه دعم Project Isolation وتوافق مع الـ Configuration Cache.\n\nلو عندك CI بيولّد التوثيق وينشره، راجع نسخة Dokka هناك كمان مش في جهازك بس، لأن المكتبات اللي فيها الثغرات بتتشحن مع Dokka نفسه. وجرّب suppressAnnotatedWith على annotation واحدة الأول وشوف الفرق في الصفحات قبل ما تعمّمها.\n\nإنت بتولّد توثيق مكتباتك بـ Dokka، ولا لسه مش عامل توثيق أصلاً؟\n\nزكاة العلم نشره.\n\n#Kotlin #Dokka #Documentation #Security #mo3talogy"
+  },
+  {
+    "title": "صفحات ويب بـ Compose HTML جوه Spring: الـ server يرسم الصفحة، والمتصفح يعمل hydrate للأجزاء التفاعلية بس",
+    "date": "2026-12-16T19:58:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Spring",
+      "Compose HTML",
+      "Server-side rendering"
+    ],
+    "content": "لو عندك موقع Spring ومش محتاج React ولا Angular عشان كام زرار تفاعلي، فيه تجربة جديدة بتخليك تكتب الصفحة كلها بـ Kotlin، والـ server هو اللي يرسم الـ HTML 🌐\n\nالكاتب Sébastien Deleuze من فريق Spring قدّم spring-compose-html، وهو integration تجريبي مع Compose HTML اللي لسه Early Access Preview. الفكرة إن @Composable functions بتترسم كصفحات HTML على الـ server بـ Spring MVC أو WebFlux، ولو فيه أجزاء تفاعلية، المتصفح يعملها hydrate بـ Kotlin/Wasm اللي بقى Stable أو بـ Kotlin/JS.\n\nليه Compose HTML؟ الصفحات دي Kotlin functions عادية بتتجمع وقت الـ build، مفيش template بيتقري ولا expression language بتتنفذ وقت التشغيل، فمحمي بالتصميم من ثغرات الـ server-side template injection. وكمان الـ parameters typed، فلو كتبت اسم property غلط الـ compiler يمسكه، والنصوص بتتعملها HTML escaping by default. ومن ناحية السرعة، بيرسم صفحات أكتر من Thymeleaf أو JMustache بحوالي ٥ لـ ١٠ أضعاف.\n\nمثال: controller بيرجّع composeDocument، وجواه Html و Head و Body و H1 و Ul، والـ todos بتتجاب من الـ repository وتتعرض بـ forEach. والاستايل نفسه typed جوه StyleSheet. ولو مشروعك Java، الـ controllers والـ services تفضل Java، وتكتب الـ view بس في ملف Kotlin عليه file annotation باسم JvmName عشان يتنادى من Java بسهولة.\n\nولما تحتاج تفاعل، المشروع بيتقسم ٣ modules: shared فيه الـ components ومبني لـ jvm و wasmJs، و server فيه تطبيق Spring، و frontend تطبيق Kotlin/Wasm بينادي hydrateRoot. وخد بالك إن المشروع تجريبي والـ APIs هتتغير، وفريق Spring هيقرر يضمه لما Compose HTML يستقر.\n\nإنت بتستخدم template engine زي Thymeleaf، ولا frontend منفصل زي React؟\n\nزكاة العلم نشره.\n\n#Kotlin #Spring #ComposeHTML #Web #mo3talogy",
+    "summary_ar": "لو عندك موقع Spring ومش محتاج React ولا Angular عشان كام زرار تفاعلي، فيه تجربة جديدة بتخليك تكتب الصفحة كلها بـ Kotlin، والـ server هو اللي يرسم الـ HTML 🌐\n\nالكاتب Sébastien Deleuze من فريق Spring قدّم spring-compose-html، وهو integration تجريبي مع Compose HTML اللي لسه Early Access Preview. الفكرة إن @Composable functions بتترسم كصفحات HTML على الـ server بـ Spring MVC أو WebFlux، ولو فيه أجزاء تفاعلية، المتصفح يعملها hydrate بـ Kotlin/Wasm اللي بقى Stable أو بـ Kotlin/JS.\n\nليه Compose HTML؟ الصفحات دي Kotlin functions عادية بتتجمع وقت الـ build، مفيش template بيتقري ولا expression language بتتنفذ وقت التشغيل، فمحمي بالتصميم من ثغرات الـ server-side template injection. وكمان الـ parameters typed، فلو كتبت اسم property غلط الـ compiler يمسكه، والنصوص بتتعملها HTML escaping by default. ومن ناحية السرعة، بيرسم صفحات أكتر من Thymeleaf أو JMustache بحوالي ٥ لـ ١٠ أضعاف.\n\nولما تحتاج تفاعل، المشروع بيتقسم ٣ modules: shared فيه الـ components ومبني لـ jvm و wasmJs، و server فيه تطبيق Spring، و frontend تطبيق Kotlin/Wasm بينادي hydrateRoot. وخد بالك إن المشروع تجريبي والـ APIs هتتغير، وفريق Spring هيقرر يضمه لما Compose HTML يستقر.\n\nإنت بتستخدم template engine زي Thymeleaf، ولا frontend منفصل زي React؟",
+    "summary_en": "Spring introduced spring-compose-html, an experimental integration that renders typed Compose HTML composables as server-side HTML with Spring MVC or WebFlux, with optional hydration in the browser using Kotlin/Wasm or Kotlin/JS. Pages are compiled Kotlin functions, so there are no runtime templates and no server-side template injection, values are escaped by default, and rendering is about 5 to 10 times faster than Thymeleaf or JMustache. Java apps can keep their controllers in Java and call a Kotlin view function. Interactive parts are shared in a KMP module and hydrated as islands. The project is experimental and APIs will change.",
+    "url": "https://spring.io/blog/2026/12/08/fullstack-rendering-with-spring-and-compose-html",
+    "image": "assets/images/articles/kw541-aw757-fullstack-rendering-with-spring-and-compose-html.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-fullstack-rendering-with-spring-and-compose-html.svg"
+    ],
+    "explainers": [
+      {
+        "term": "Compose HTML",
+        "explanation": "نسخة من Compose بتكتب بيها عناصر HTML و CSS بدل مكونات الموبايل."
+      },
+      {
+        "term": "hydration",
+        "explanation": "إن المتصفح يشغّل الكود على HTML جاهز جاي من الـ server عشان يبقى تفاعلي."
+      },
+      {
+        "term": "islands",
+        "explanation": "أجزاء تفاعلية صغيرة جوه صفحة أغلبها static."
+      },
+      {
+        "term": "server-side template injection",
+        "explanation": "ثغرة بتحصل لما مدخلات المستخدم توصل لـ template engine يتنفذ على الـ server."
+      }
+    ],
+    "linkedin_body": "لو عندك موقع Spring ومش محتاج React ولا Angular عشان كام زرار تفاعلي، فيه تجربة جديدة بتخليك تكتب الصفحة كلها بـ Kotlin، والـ server هو اللي يرسم الـ HTML 🌐\n\nالكاتب Sébastien Deleuze من فريق Spring قدّم spring-compose-html، وهو integration تجريبي مع Compose HTML اللي لسه Early Access Preview. الفكرة إن @Composable functions بتترسم كصفحات HTML على الـ server بـ Spring MVC أو WebFlux، ولو فيه أجزاء تفاعلية، المتصفح يعملها hydrate بـ Kotlin/Wasm اللي بقى Stable أو بـ Kotlin/JS.\n\nليه Compose HTML؟ الصفحات دي Kotlin functions عادية بتتجمع وقت الـ build، مفيش template بيتقري ولا expression language بتتنفذ وقت التشغيل، فمحمي بالتصميم من ثغرات الـ server-side template injection. وكمان الـ parameters typed، فلو كتبت اسم property غلط الـ compiler يمسكه، والنصوص بتتعملها HTML escaping by default. ومن ناحية السرعة، بيرسم صفحات أكتر من Thymeleaf أو JMustache بحوالي ٥ لـ ١٠ أضعاف.\n\nمثال: controller بيرجّع composeDocument، وجواه Html و Head و Body و H1 و Ul، والـ todos بتتجاب من الـ repository وتتعرض بـ forEach. والاستايل نفسه typed جوه StyleSheet. ولو مشروعك Java، الـ controllers والـ services تفضل Java، وتكتب الـ view بس في ملف Kotlin عليه file annotation باسم JvmName عشان يتنادى من Java بسهولة.\n\nولما تحتاج تفاعل، المشروع بيتقسم ٣ modules: shared فيه الـ components ومبني لـ jvm و wasmJs، و server فيه تطبيق Spring، و frontend تطبيق Kotlin/Wasm بينادي hydrateRoot. وخد بالك إن المشروع تجريبي والـ APIs هتتغير، وفريق Spring هيقرر يضمه لما Compose HTML يستقر.\n\nلو حابب تجرّب، ابدأ بصفحة static زي ليستة todos من غير hydration، وشوف الفرق في الأداء وسهولة المراجعة. وسيب الـ hydration للصفحات اللي فيها تفاعل حقيقي زي counter أو form، عشان ما تشيلش bundle المتصفح من غير داعي.\n\nإنت بتستخدم template engine زي Thymeleaf، ولا frontend منفصل زي React؟\n\nزكاة العلم نشره.\n\n#Kotlin #Spring #ComposeHTML #Web #mo3talogy"
+  },
+  {
+    "title": "من REST لـ Kafka بـ Kotlin و Spring Boot: events مكتوبة بأنواع، و retry و dead-letter topic",
+    "date": "2026-12-16T19:57:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Kafka",
+      "Spring Boot",
+      "Microservices"
+    ],
+    "content": "العميل بيعمل order، والـ Order Service بينادي Inventory وبعده Notification، ولو Notification واقع، الـ order كله يفشل. ده تمن إن الخدمات تستنى بعض في نفس الطلب 📦\n\nالكاتب Kumar Harsh في مقال على مدونة Kotlin بياخد تطبيق Kotlin و Spring Boot من نداءات REST المتزامنة لتصميم event-driven بـ Apache Kafka. في البداية الـ Order Service بيستخدم RestClient وينادي الخدمتين ورا بعض، فالطلب بيفضل مفتوح لحد ما الاتنين يخلصوا، ولو واحدة بطّأت أو وقعت، إنشاء الـ order يتأثر.\n\nالفكرة في الـ events إن الخدمة بدل ما تقول لخدمة تانية تعمل إيه وتستنى، بتنشر سجل بحاجة حصلت، والخدمات المهتمة تقراه كل واحدة لوحدها. والـ REST فاضل للـ API العام اللي بيعمل orders ويعرضها، اللي بيتشال هو السلسلة المتزامنة بين الخدمات التلاتة.\n\nالتطبيق بيبدأ بـ producer بسيط واثنين consumers، وبعدين بيضيف events بأنواع واضحة، وتأكيد النشر بالـ coroutines، وإعداد صريح للـ topics، و retry، و dead-letter topic للرسائل اللي فشلت كذا مرة، و concurrency على مستوى الـ partitions. والكود كامل على ٣ branches في GitHub: starter و simple-solution و improved-solution.\n\nمثال عملي: بعد ما الـ order يتسجل، الـ Order Service ينشر event اسمه OrderCreated، وخدمة المخزون تقراه وتحجز الكمية، وخدمة الإشعارات تقراه وتبعت رسالة للعميل. ولو خدمة الإشعارات واقعة ساعة، الـ event مستنيها في Kafka، والعميل أخد رد إن الـ order اتسجل.\n\nالخدمات عندك بتكلم بعض بـ REST متزامن، ولا عندك message broker زي Kafka؟\n\nزكاة العلم نشره.\n\n#Kotlin #Kafka #SpringBoot #Backend #mo3talogy",
+    "summary_ar": "العميل بيعمل order، والـ Order Service بينادي Inventory وبعده Notification، ولو Notification واقع، الـ order كله يفشل. ده تمن إن الخدمات تستنى بعض في نفس الطلب 📦\n\nالكاتب Kumar Harsh في مقال على مدونة Kotlin بياخد تطبيق Kotlin و Spring Boot من نداءات REST المتزامنة لتصميم event-driven بـ Apache Kafka. في البداية الـ Order Service بيستخدم RestClient وينادي الخدمتين ورا بعض، فالطلب بيفضل مفتوح لحد ما الاتنين يخلصوا، ولو واحدة بطّأت أو وقعت، إنشاء الـ order يتأثر.\n\nالفكرة في الـ events إن الخدمة بدل ما تقول لخدمة تانية تعمل إيه وتستنى، بتنشر سجل بحاجة حصلت، والخدمات المهتمة تقراه كل واحدة لوحدها. والـ REST فاضل للـ API العام اللي بيعمل orders ويعرضها، اللي بيتشال هو السلسلة المتزامنة بين الخدمات التلاتة.\n\nمثال عملي: بعد ما الـ order يتسجل، الـ Order Service ينشر event اسمه OrderCreated، وخدمة المخزون تقراه وتحجز الكمية، وخدمة الإشعارات تقراه وتبعت رسالة للعميل. ولو خدمة الإشعارات واقعة ساعة، الـ event مستنيها في Kafka، والعميل أخد رد إن الـ order اتسجل.\n\nالخدمات عندك بتكلم بعض بـ REST متزامن، ولا عندك message broker زي Kafka؟",
+    "summary_en": "A JetBrains Kotlin blog tutorial by Kumar Harsh evolves a Kotlin and Spring Boot e-commerce backend from synchronous REST calls between Order, Inventory and Notification services to an event-driven design with Apache Kafka. It starts with a simple producer and two consumers, then adds typed events, coroutine-based publish confirmation, explicit topic configuration, retries, a dead-letter topic and partition-level concurrency. REST stays as the public API; only the synchronous chain between services is removed. The code is on three GitHub branches: starter, simple-solution and improved-solution.",
+    "url": "https://blog.jetbrains.com/kotlin/2026/12/messaging-in-microservices-a-beginner-s-guide-to-apache-kafka/",
+    "image": "assets/images/articles/kw541-aw757-messaging-in-microservices-a-beginner-s-guide-to-apache-kafka-with-kotlin-and-spring-boot.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-messaging-in-microservices-a-beginner-s-guide-to-apache-kafka-with-kotlin-and-spring-boot.svg"
+    ],
+    "explainers": [
+      {
+        "term": "event-driven",
+        "explanation": "تصميم الخدمات فيه بتنشر أحداث حصلت، وخدمات تانية تقراها من غير ما المستدعي يستنى."
+      },
+      {
+        "term": "dead-letter topic",
+        "explanation": "مكان topic بتتحط فيه الرسائل اللي فشلت معالجتها بعد كذا محاولة عشان تتراجع بعدين."
+      },
+      {
+        "term": "partition",
+        "explanation": "جزء من الـ topic بيتقرا بالترتيب، والـ partitions المختلفة ممكن تتقرأ بالتوازي."
+      },
+      {
+        "term": "consumer",
+        "explanation": "الكود اللي بيقرا الرسائل من Kafka ويعالجها."
+      }
+    ],
+    "linkedin_body": "العميل بيعمل order، والـ Order Service بينادي Inventory وبعده Notification، ولو Notification واقع، الـ order كله يفشل. ده تمن إن الخدمات تستنى بعض في نفس الطلب 📦\n\nالكاتب Kumar Harsh في مقال على مدونة Kotlin بياخد تطبيق Kotlin و Spring Boot من نداءات REST المتزامنة لتصميم event-driven بـ Apache Kafka. في البداية الـ Order Service بيستخدم RestClient وينادي الخدمتين ورا بعض، فالطلب بيفضل مفتوح لحد ما الاتنين يخلصوا، ولو واحدة بطّأت أو وقعت، إنشاء الـ order يتأثر.\n\nالفكرة في الـ events إن الخدمة بدل ما تقول لخدمة تانية تعمل إيه وتستنى، بتنشر سجل بحاجة حصلت، والخدمات المهتمة تقراه كل واحدة لوحدها. والـ REST فاضل للـ API العام اللي بيعمل orders ويعرضها، اللي بيتشال هو السلسلة المتزامنة بين الخدمات التلاتة.\n\nالتطبيق بيبدأ بـ producer بسيط واثنين consumers، وبعدين بيضيف events بأنواع واضحة، وتأكيد النشر بالـ coroutines، وإعداد صريح للـ topics، و retry، و dead-letter topic للرسائل اللي فشلت كذا مرة، و concurrency على مستوى الـ partitions. والكود كامل على ٣ branches في GitHub: starter و simple-solution و improved-solution.\n\nمثال عملي: بعد ما الـ order يتسجل، الـ Order Service ينشر event اسمه OrderCreated، وخدمة المخزون تقراه وتحجز الكمية، وخدمة الإشعارات تقراه وتبعت رسالة للعميل. ولو خدمة الإشعارات واقعة ساعة، الـ event مستنيها في Kafka، والعميل أخد رد إن الـ order اتسجل.\n\nلو ناوي تجرّب، شغّل Kafka بـ Docker Compose زي ما المقال بيعمل، وابدأ بـ branch اسمه starter، وقارن سلوك إنشاء الـ order لما توقف خدمة الإشعارات قبل التحويل وبعده. وخلي بالك من ترتيب الأحداث والـ idempotency في الـ consumers، لأن الرسالة ممكن توصل أكتر من مرة.\n\nالخدمات عندك بتكلم بعض بـ REST متزامن، ولا عندك message broker زي Kafka؟\n\nزكاة العلم نشره.\n\n#Kotlin #Kafka #SpringBoot #Backend #mo3talogy"
+  },
+  {
+    "title": "نقل شاشات Views لـ Jetpack Compose من جوه Android Studio: الـ agent بيحوّل ويقارن screenshots قبل وبعد",
+    "date": "2026-12-16T19:56:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Android Studio",
+      "Compose",
+      "Migration",
+      "AI agents"
+    ],
+    "content": "عندك شاشات login وتفاصيل شغالة بقالها سنين بـ XML، و Views بقت في maintenance mode، بس نقلها بإيدك مش مستاهل وسط شغل الـ features الجديدة؟ فيه أداة جديدة بتشيل جزء كبير من الشغل ده 🔁\n\nالكاتب Burak Nehbit من فريق Android بيقدّم Views to Compose migration اللي بقت متاحة في Android Studio Rabbit 3. أكتر من ٧٢٪ من أكبر ١٠٠٠ تطبيق بيستخدموا Compose في production، وجوجل أعلنت إن Android بقى Compose first. والأداة بتشتغل على الـ AI coding agent اللي تختاره في Android Studio، زي Antigravity أو Claude أو Codex.\n\nتقدر تبدأ من layout واحد بضغطة يمين عليه واختيار Migrate to Compose، أو من المشروع كله من Code وبعدين Migrate Project to Compose، وساعتها الـ agent يراجع الـ layouts ويعمل roadmap مرتب ويقترح تبدأ منين. والنقل مش الـ layout بس: الـ XML بيبقى composable functions ومعاها previews، والـ themes والـ styles بتتربط بالـ Compose theme بتاعك، والكود اللي حواليها في الـ Activity أو الـ Fragment أو الـ RecyclerView adapter بيتعدّل، والـ tests الموجودة بتتكيّف بدل ما تتمسح، ولو الـ module مش فيه Compose بيضيف الـ dependencies.\n\nوأهم حاجة إنه بيراجع شغله: بيقارن screenshots قبل النقل وبعده، من اختباراتك لو موجودة أو من اختبار بيكتبه، وبيسجّل النتيجة في visual audit report. ولو الشاشتين مش شبه بعض، المفروض يقولك الفرق فين بدل ما يقول إن النقل خلص.\n\nوقبل ما يغيّر أي كود، بيكتب خطة نقل تقدر تعلّق عليها، وبيستنى موافقتك. وبعدها تختار تنزّل الشاشة الجديدة ورا feature flag والـ XML يفضل fallback، أو تستبدلها على طول. وتقدر تنقل شاشة شاشة وتفضل تنزّل تحديثات في النص، لأن Compose و Views بيشتغلوا مع بعض.\n\nعندك كام شاشة لسه بـ XML في تطبيقك، وهتبدأ بأنهي واحدة؟\n\nزكاة العلم نشره.\n\n#Android #JetpackCompose #AndroidStudio #AI #mo3talogy",
+    "summary_ar": "عندك شاشات login وتفاصيل شغالة بقالها سنين بـ XML، و Views بقت في maintenance mode، بس نقلها بإيدك مش مستاهل وسط شغل الـ features الجديدة؟ فيه أداة جديدة بتشيل جزء كبير من الشغل ده 🔁\n\nالكاتب Burak Nehbit من فريق Android بيقدّم Views to Compose migration اللي بقت متاحة في Android Studio Rabbit 3. أكتر من ٧٢٪ من أكبر ١٠٠٠ تطبيق بيستخدموا Compose في production، وجوجل أعلنت إن Android بقى Compose first. والأداة بتشتغل على الـ AI coding agent اللي تختاره في Android Studio، زي Antigravity أو Claude أو Codex.\n\nتقدر تبدأ من layout واحد بضغطة يمين عليه واختيار Migrate to Compose، أو من المشروع كله من Code وبعدين Migrate Project to Compose، وساعتها الـ agent يراجع الـ layouts ويعمل roadmap مرتب ويقترح تبدأ منين. والنقل مش الـ layout بس: الـ XML بيبقى composable functions ومعاها previews، والـ themes والـ styles بتتربط بالـ Compose theme بتاعك، والكود اللي حواليها في الـ Activity أو الـ Fragment أو الـ RecyclerView adapter بيتعدّل، والـ tests الموجودة بتتكيّف بدل ما تتمسح، ولو الـ module مش فيه Compose بيضيف الـ dependencies.\n\nوقبل ما يغيّر أي كود، بيكتب خطة نقل تقدر تعلّق عليها، وبيستنى موافقتك. وبعدها تختار تنزّل الشاشة الجديدة ورا feature flag والـ XML يفضل fallback، أو تستبدلها على طول. وتقدر تنقل شاشة شاشة وتفضل تنزّل تحديثات في النص، لأن Compose و Views بيشتغلوا مع بعض.\n\nعندك كام شاشة لسه بـ XML في تطبيقك، وهتبدأ بأنهي واحدة؟",
+    "summary_en": "Views to Compose migration is now available in Android Studio Rabbit 3. It runs on the AI coding agent you choose, such as Antigravity, Claude or Codex, and converts XML layouts, styles and themes into composables with previews, updates the surrounding Activity, Fragment or adapter code, adapts existing tests and adds Compose dependencies if needed. The agent compares screenshots before and after and writes a visual audit report, proposes a migration plan for your approval, and lets you roll out behind a feature flag with the XML kept as a fallback. Google suggests starting with two or three self-contained screens.",
+    "url": "https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose",
+    "image": "assets/images/articles/kw541-aw757-migrate-your-views-ui-to-jetpack-compose-with-android-studio.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-migrate-your-views-ui-to-jetpack-compose-with-android-studio.svg"
+    ],
+    "explainers": [
+      {
+        "term": "Views",
+        "explanation": "نظام الواجهات القديم في Android المبني على XML والـ views، وهو دلوقتي في maintenance mode."
+      },
+      {
+        "term": "feature flag",
+        "explanation": "مفتاح بيتحكم في تشغيل feature جديدة أو إيقافها من غير إصدار جديد."
+      },
+      {
+        "term": "visual audit report",
+        "explanation": "تقرير فيه مقارنة صور الشاشة قبل النقل وبعده."
+      },
+      {
+        "term": "migration plan",
+        "explanation": "خطة بيكتبها الـ agent قبل التعديل، وتقدر تراجعها وتعلّق عليها."
+      }
+    ],
+    "linkedin_body": "عندك شاشات login وتفاصيل شغالة بقالها سنين بـ XML، و Views بقت في maintenance mode، بس نقلها بإيدك مش مستاهل وسط شغل الـ features الجديدة؟ فيه أداة جديدة بتشيل جزء كبير من الشغل ده 🔁\n\nالكاتب Burak Nehbit من فريق Android بيقدّم Views to Compose migration اللي بقت متاحة في Android Studio Rabbit 3. أكتر من ٧٢٪ من أكبر ١٠٠٠ تطبيق بيستخدموا Compose في production، وجوجل أعلنت إن Android بقى Compose first. والأداة بتشتغل على الـ AI coding agent اللي تختاره في Android Studio، زي Antigravity أو Claude أو Codex.\n\nتقدر تبدأ من layout واحد بضغطة يمين عليه واختيار Migrate to Compose، أو من المشروع كله من Code وبعدين Migrate Project to Compose، وساعتها الـ agent يراجع الـ layouts ويعمل roadmap مرتب ويقترح تبدأ منين. والنقل مش الـ layout بس: الـ XML بيبقى composable functions ومعاها previews، والـ themes والـ styles بتتربط بالـ Compose theme بتاعك، والكود اللي حواليها في الـ Activity أو الـ Fragment أو الـ RecyclerView adapter بيتعدّل، والـ tests الموجودة بتتكيّف بدل ما تتمسح، ولو الـ module مش فيه Compose بيضيف الـ dependencies.\n\nوأهم حاجة إنه بيراجع شغله: بيقارن screenshots قبل النقل وبعده، من اختباراتك لو موجودة أو من اختبار بيكتبه، وبيسجّل النتيجة في visual audit report. ولو الشاشتين مش شبه بعض، المفروض يقولك الفرق فين بدل ما يقول إن النقل خلص.\n\nوقبل ما يغيّر أي كود، بيكتب خطة نقل تقدر تعلّق عليها، وبيستنى موافقتك. وبعدها تختار تنزّل الشاشة الجديدة ورا feature flag والـ XML يفضل fallback، أو تستبدلها على طول. وتقدر تنقل شاشة شاشة وتفضل تنزّل تحديثات في النص، لأن Compose و Views بيشتغلوا مع بعض.\n\nابدأ بشاشتين أو تلاتة مستقلين زي شاشة الإعدادات أو About، وراجع الناتج على الـ design system وقواعد Compose عندك قبل ما توسّع. ومتعتبرش تقرير المقارنة بديل عن مراجعة الكود نفسه في الـ code review.\n\nعندك كام شاشة لسه بـ XML في تطبيقك، وهتبدأ بأنهي واحدة؟\n\nزكاة العلم نشره.\n\n#Android #JetpackCompose #AndroidStudio #AI #mo3talogy"
+  },
+  {
+    "title": "إزاي Porter قلّلت الـ ANRs اللي المستخدم حاسس بيها ٥٦٪ والذاكرة ٣٥٪ بـ ProfilingManager",
+    "date": "2026-12-16T19:55:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "ProfilingManager",
+      "ANR",
+      "Memory",
+      "Performance"
+    ],
+    "content": "تطبيق السواقين شغال ساعات طويلة على موبايلات ضعيفة، والذاكرة بتزيد واحدة واحدة لحد ANR أو OOM، والـ logs والـ crash reports مش بتوري نمط واضح. المشكلة دي أخدت من فريق Porter أسابيع 📉\n\nمقال على مدونة Android Developers بيشرح إزاي Porter، واحدة من أكبر شركات نقل البضائع في الهند، استخدمت ProfilingManager عشان تجمع heap dumps و system traces من أجهزة المستخدمين الحقيقيين، ومعاه rate limiting من النظام. والنتيجة بعد التحسينات: الذاكرة في P99 قلت ٣٥٫٥٪، والـ user-perceived ANR قل ٥٦٪، والـ OOM crashes الأسبوعية قلت ٧١٫٥٪، والـ slow cold starts قلت ٣٦٪.\n\nالفريق ما شغّلش الأداة على طول. الأول جرّب كل إعداد جديد في shadow mode يشوف حجم الملفات وعدد مرات الجمع قبل ما يرفع حاجة، وضغط الملفات بـ gzip على الجهاز فالحجم قل من ٣٫٥ لـ ٤ مرات، ورفع على الشبكات غير المحدودة وبشروط الشحن. وكل الإعدادات جاية من الـ server، زي الحد اليومي لكل مجموعة ونسبة العيّنات.\n\nوأول مشكلة لقوها: طلب location مرة واحدة جوه suspendCancellableCoroutine كان بيستخدم CancellationToken مش بيطلب الإلغاء، فلما الـ coroutine تتلغي أو يخلص وقتها، الـ GMS Task يفضل شغال وماسك الـ callback، والـ callback ماسك MainActivity. والحل CancellationTokenSource يتلغي في invokeOnCancellation.\n\nوتاني مشكلة: SDK من طرف تالت كان بيفشل في التهيئة أحيانًا، ويرجّع الـ worker في WorkManager بـ ExistingWorkPolicy . REPLACE كل صفر ثانية في loop لا نهائية، فبعد ١٠ لـ ١٢ ساعة ممكن يعمل ملايين objects ويسبب OOM. وفي heap dumps لقوا أكتر من ٦٢٥ ألف object من worker اتنين واخدين حوالي ٦٥٪ من الـ Java heap. وتالت مشكلة: GIF متكرر حجمه ٤٫٥ ميجا جوه WebView كان بيعمل حوالي ٨٠٪ janky frames في حملة، واتشال.\n\nإنت بتجمع profiling من أجهزة المستخدمين، ولا بتستنى المشكلة تتكرر عندك على جهاز الاختبار؟\n\nزكاة العلم نشره.\n\n#Android #Performance #Memory #Profiling #mo3talogy",
+    "summary_ar": "تطبيق السواقين شغال ساعات طويلة على موبايلات ضعيفة، والذاكرة بتزيد واحدة واحدة لحد ANR أو OOM، والـ logs والـ crash reports مش بتوري نمط واضح. المشكلة دي أخدت من فريق Porter أسابيع 📉\n\nمقال على مدونة Android Developers بيشرح إزاي Porter، واحدة من أكبر شركات نقل البضائع في الهند، استخدمت ProfilingManager عشان تجمع heap dumps و system traces من أجهزة المستخدمين الحقيقيين، ومعاه rate limiting من النظام. والنتيجة بعد التحسينات: الذاكرة في P99 قلت ٣٥٫٥٪، والـ user-perceived ANR قل ٥٦٪، والـ OOM crashes الأسبوعية قلت ٧١٫٥٪، والـ slow cold starts قلت ٣٦٪.\n\nالفريق ما شغّلش الأداة على طول. الأول جرّب كل إعداد جديد في shadow mode يشوف حجم الملفات وعدد مرات الجمع قبل ما يرفع حاجة، وضغط الملفات بـ gzip على الجهاز فالحجم قل من ٣٫٥ لـ ٤ مرات، ورفع على الشبكات غير المحدودة وبشروط الشحن. وكل الإعدادات جاية من الـ server، زي الحد اليومي لكل مجموعة ونسبة العيّنات.\n\nوتاني مشكلة: SDK من طرف تالت كان بيفشل في التهيئة أحيانًا، ويرجّع الـ worker في WorkManager بـ ExistingWorkPolicy . REPLACE كل صفر ثانية في loop لا نهائية، فبعد ١٠ لـ ١٢ ساعة ممكن يعمل ملايين objects ويسبب OOM. وفي heap dumps لقوا أكتر من ٦٢٥ ألف object من worker اتنين واخدين حوالي ٦٥٪ من الـ Java heap. وتالت مشكلة: GIF متكرر حجمه ٤٫٥ ميجا جوه WebView كان بيعمل حوالي ٨٠٪ janky frames في حملة، واتشال.\n\nإنت بتجمع profiling من أجهزة المستخدمين، ولا بتستنى المشكلة تتكرر عندك على جهاز الاختبار؟",
+    "summary_en": "Porter used Android's ProfilingManager to collect heap dumps and system traces from devices in the field. After the fixes, P99 memory fell 35.5%, user-perceived ANRs fell 56%, weekly fatal OOM crashes fell 71.5% and slow cold starts fell 36%. Porter validated capture volume in shadow mode, compressed artifacts with gzip and controlled collection from the server. Heap analysis found a location request whose cancellation token never cancelled, leaving MainActivity retained, and a third-party SDK that re-enqueued a WorkManager worker in a zero-delay loop; some dumps had over 625,000 objects from two workers using about 65% of the Java heap. Trace analysis traced heavy jank to a looping 4.5 MB GIF inside a WebView.",
+    "url": "https://developer.android.com/blog/posts/porter-cut-anrs-memory-use-profiling-manager",
+    "image": "assets/images/articles/kw541-aw757-how-porter-cut-user-perceived-anrs-by-56-and-memory-use-by-35-with-profilingmanager.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-how-porter-cut-user-perceived-anrs-by-56-and-memory-use-by-35-with-profilingmanager.svg"
+    ],
+    "explainers": [
+      {
+        "term": "ProfilingManager",
+        "explanation": "واجهة API في Android بيسمح للتطبيق يجمع heap dumps و traces من أجهزة المستخدمين بحدود من النظام."
+      },
+      {
+        "term": "heap dump",
+        "explanation": "صورة من الذاكرة بتوري الـ objects الموجودة ومين ماسك مين."
+      },
+      {
+        "term": "ANR",
+        "explanation": "رسالة Application Not Responding لما الـ main thread يفضل مشغول أو مستني فترة طويلة."
+      },
+      {
+        "term": "P99",
+        "explanation": "القيمة اللي ٩٩٪ من القياسات أقل منها، يعني الحالات الأسوأ تقريبًا."
+      }
+    ],
+    "linkedin_body": "تطبيق السواقين شغال ساعات طويلة على موبايلات ضعيفة، والذاكرة بتزيد واحدة واحدة لحد ANR أو OOM، والـ logs والـ crash reports مش بتوري نمط واضح. المشكلة دي أخدت من فريق Porter أسابيع 📉\n\nمقال على مدونة Android Developers بيشرح إزاي Porter، واحدة من أكبر شركات نقل البضائع في الهند، استخدمت ProfilingManager عشان تجمع heap dumps و system traces من أجهزة المستخدمين الحقيقيين، ومعاه rate limiting من النظام. والنتيجة بعد التحسينات: الذاكرة في P99 قلت ٣٥٫٥٪، والـ user-perceived ANR قل ٥٦٪، والـ OOM crashes الأسبوعية قلت ٧١٫٥٪، والـ slow cold starts قلت ٣٦٪.\n\nالفريق ما شغّلش الأداة على طول. الأول جرّب كل إعداد جديد في shadow mode يشوف حجم الملفات وعدد مرات الجمع قبل ما يرفع حاجة، وضغط الملفات بـ gzip على الجهاز فالحجم قل من ٣٫٥ لـ ٤ مرات، ورفع على الشبكات غير المحدودة وبشروط الشحن. وكل الإعدادات جاية من الـ server، زي الحد اليومي لكل مجموعة ونسبة العيّنات.\n\nوأول مشكلة لقوها: طلب location مرة واحدة جوه suspendCancellableCoroutine كان بيستخدم CancellationToken مش بيطلب الإلغاء، فلما الـ coroutine تتلغي أو يخلص وقتها، الـ GMS Task يفضل شغال وماسك الـ callback، والـ callback ماسك MainActivity. والحل CancellationTokenSource يتلغي في invokeOnCancellation.\n\nوتاني مشكلة: SDK من طرف تالت كان بيفشل في التهيئة أحيانًا، ويرجّع الـ worker في WorkManager بـ ExistingWorkPolicy . REPLACE كل صفر ثانية في loop لا نهائية، فبعد ١٠ لـ ١٢ ساعة ممكن يعمل ملايين objects ويسبب OOM. وفي heap dumps لقوا أكتر من ٦٢٥ ألف object من worker اتنين واخدين حوالي ٦٥٪ من الـ Java heap. وتالت مشكلة: GIF متكرر حجمه ٤٫٥ ميجا جوه WebView كان بيعمل حوالي ٨٠٪ janky frames في حملة، واتشال.\n\nالدرس الأساسي من Porter: متشغّلش profiling على التطبيق كله على أمل إن البيانات تقولك حاجة. بص الأول على Android vitals واعمل فرضية، وبعدين اجمع من الشاشات أو الشروط اللي شايف إنها سبب المشكلة. ولو مش عايز تبني pipeline بنفسك، أدوات زي Datadog و Crashlytics و Sentry بقت بتدعم ProfilingManager.\n\nإنت بتجمع profiling من أجهزة المستخدمين، ولا بتستنى المشكلة تتكرر عندك على جهاز الاختبار؟\n\nزكاة العلم نشره.\n\n#Android #Performance #Memory #Profiling #mo3talogy"
+  },
+  {
+    "title": "دليل جوجل للـ builds في المشاريع الكبيرة: خصائص Gradle، و convention plugins، و modules بـ JVM بدل Android",
+    "date": "2026-12-16T19:54:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Gradle",
+      "Build",
+      "Large projects"
+    ],
+    "content": "المشروع كبر وبقى فيه مئات الـ modules، والـ build والـ sync بقوا بياخدوا دقايق، وكل module عنده build script بشكل مختلف؟ جوجل نزّلت دليل برأي واضح للمشكلة دي 🏗️\n\nالكاتب Aurimas Liutikas بيعلن دليل Best practices للمشاريع الكبيرة جدًا، ومعاه repository فيه الأمثلة، وكمان تحديث صفحات حل مشاكل سرعة الـ build وحل مشاكل الـ dependencies والـ Android Gradle plugin و Build Analyzer. الدليل مبني على خبرة مشاريع كبيرة في المجتمع.\n\nأول خطوة تفعيل خصائص الأداء في ملف gradle properties: الـ build cache، والتنفيذ المتوازي، والـ configuration cache ومعاه النسخة المتوازية، والـ isolated projects اللي لسه incubating. وكمان تظبط ذاكرة الـ JVM، والقيمة الافتراضية ٥١٢ ميجا بس، والدليل بيقترح تختار أقل قيمة تخلّي الـ build يخلص والـ garbage collection ياخد أقل من ٥٪ من الوقت.\n\nوتاني خطوة إنك تجمع إعدادات البناء في convention plugins جوه build-logic، والدليل بينصح بالـ binary plugins بدل الـ precompiled script plugins لأنها أسهل في التنظيم والاختبار. ومتطبّقش plugins على كل الـ modules، طبّقها بس فين ما محتاجها.\n\nونصيحة عملية بالأرقام: لو عندك business logic مش محتاج موارد Android، حطه في module بـ Kotlin/JVM مش Android library. في المثال، بناء نفس الكود كـ JVM module كان حوالي ١٥ task، وكـ Android library كان حوالي ٩٣ task. وكمان خلّي الـ app module صغير، ومتستخدمش product flavors لو مش محتاجها، واقفل الـ debug build type في مكتبات الـ library.\n\nالـ build عندك بياخد قد إيه، وجربت الـ configuration cache ولا لسه؟\n\nزكاة العلم نشره.\n\n#Android #Gradle #BuildSpeed #mo3talogy",
+    "summary_ar": "المشروع كبر وبقى فيه مئات الـ modules، والـ build والـ sync بقوا بياخدوا دقايق، وكل module عنده build script بشكل مختلف؟ جوجل نزّلت دليل برأي واضح للمشكلة دي 🏗️\n\nالكاتب Aurimas Liutikas بيعلن دليل Best practices للمشاريع الكبيرة جدًا، ومعاه repository فيه الأمثلة، وكمان تحديث صفحات حل مشاكل سرعة الـ build وحل مشاكل الـ dependencies والـ Android Gradle plugin و Build Analyzer. الدليل مبني على خبرة مشاريع كبيرة في المجتمع.\n\nأول خطوة تفعيل خصائص الأداء في ملف gradle properties: الـ build cache، والتنفيذ المتوازي، والـ configuration cache ومعاه النسخة المتوازية، والـ isolated projects اللي لسه incubating. وكمان تظبط ذاكرة الـ JVM، والقيمة الافتراضية ٥١٢ ميجا بس، والدليل بيقترح تختار أقل قيمة تخلّي الـ build يخلص والـ garbage collection ياخد أقل من ٥٪ من الوقت.\n\nونصيحة عملية بالأرقام: لو عندك business logic مش محتاج موارد Android، حطه في module بـ Kotlin/JVM مش Android library. في المثال، بناء نفس الكود كـ JVM module كان حوالي ١٥ task، وكـ Android library كان حوالي ٩٣ task. وكمان خلّي الـ app module صغير، ومتستخدمش product flavors لو مش محتاجها، واقفل الـ debug build type في مكتبات الـ library.\n\nالـ build عندك بياخد قد إيه، وجربت الـ configuration cache ولا لسه؟",
+    "summary_en": "Google published opinionated build guidance for very large Android projects, with a sample repository, and updated its build troubleshooting pages. The guide covers enabling Gradle performance properties such as the build cache, parallel execution, the configuration cache and isolated projects, and sizing the Gradle JVM. It recommends convention plugins written as binary plugins in a build-logic build, applying plugins only where needed, and keeping app modules minimal. Business logic that needs no Android resources belongs in Kotlin/JVM modules: the same code ran about 15 tasks as a JVM module versus about 93 as an Android library. It also advises against product flavors, disabling debug variants in library modules, and benchmarking with Gradle Profiler.",
+    "url": "https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects",
+    "image": "assets/images/articles/kw541-aw757-opinionated-build-guidance-for-large-android-projects.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-opinionated-build-guidance-for-large-android-projects.svg"
+    ],
+    "explainers": [
+      {
+        "term": "convention plugin",
+        "explanation": "نوع plugin خاص بفريقك بيجمع الإعدادات المشتركة للـ modules في مكان واحد."
+      },
+      {
+        "term": "configuration cache",
+        "explanation": "ميزة في Gradle بتخزّن نتيجة مرحلة الـ configuration عشان الـ builds الجاية تبدأ أسرع."
+      },
+      {
+        "term": "isolated projects",
+        "explanation": "ميزة incubating بتخلي إعداد المشاريع يتم بالتوازي وبcache أدق."
+      },
+      {
+        "term": "Gradle Profiler",
+        "explanation": "أداة لقياس وقت الـ build في سيناريوهات متكررة بشكل عادل."
+      }
+    ],
+    "linkedin_body": "المشروع كبر وبقى فيه مئات الـ modules، والـ build والـ sync بقوا بياخدوا دقايق، وكل module عنده build script بشكل مختلف؟ جوجل نزّلت دليل برأي واضح للمشكلة دي 🏗️\n\nالكاتب Aurimas Liutikas بيعلن دليل Best practices للمشاريع الكبيرة جدًا، ومعاه repository فيه الأمثلة، وكمان تحديث صفحات حل مشاكل سرعة الـ build وحل مشاكل الـ dependencies والـ Android Gradle plugin و Build Analyzer. الدليل مبني على خبرة مشاريع كبيرة في المجتمع.\n\nأول خطوة تفعيل خصائص الأداء في ملف gradle properties: الـ build cache، والتنفيذ المتوازي، والـ configuration cache ومعاه النسخة المتوازية، والـ isolated projects اللي لسه incubating. وكمان تظبط ذاكرة الـ JVM، والقيمة الافتراضية ٥١٢ ميجا بس، والدليل بيقترح تختار أقل قيمة تخلّي الـ build يخلص والـ garbage collection ياخد أقل من ٥٪ من الوقت.\n\nوتاني خطوة إنك تجمع إعدادات البناء في convention plugins جوه build-logic، والدليل بينصح بالـ binary plugins بدل الـ precompiled script plugins لأنها أسهل في التنظيم والاختبار. ومتطبّقش plugins على كل الـ modules، طبّقها بس فين ما محتاجها.\n\nونصيحة عملية بالأرقام: لو عندك business logic مش محتاج موارد Android، حطه في module بـ Kotlin/JVM مش Android library. في المثال، بناء نفس الكود كـ JVM module كان حوالي ١٥ task، وكـ Android library كان حوالي ٩٣ task. وكمان خلّي الـ app module صغير، ومتستخدمش product flavors لو مش محتاجها، واقفل الـ debug build type في مكتبات الـ library.\n\nابدأ بقياس: شغّل Gradle Profiler على سيناريوهات ثابتة قبل أي تغيير، وغيّر حاجة واحدة كل مرة. ولو هتفعّل isolated projects، جرّبه على branch لوحده لأنه لسه incubating وممكن يكسر plugins قديمة.\n\nالـ build عندك بياخد قد إيه، وجربت الـ configuration cache ولا لسه؟\n\nزكاة العلم نشره.\n\n#Android #Gradle #BuildSpeed #mo3talogy"
+  },
+  {
+    "title": "إصدار Android 17 QPR2 بقى في AOSP: ميزانية ذاكرة بيحددها التطبيق، وتحسينات في الـ jank والـ Picture-in-Picture",
+    "date": "2026-12-16T19:53:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Android 17",
+      "Memory",
+      "AOSP"
+    ],
+    "content": "تطبيقك بيستهلك ذاكرة أكتر من اللازم، والنظام يبدأ يشيل صفحات من الذاكرة ويبطّأ كل حاجة؟ في Android 17 QPR2 بقى ينفع التطبيق نفسه يحدد ميزانية ذاكرة ليه 🧠\n\nالكاتب Daniel Galpin أعلن إن كود Android 17 QPR2، وهو SDK 37.2، اترفع على AOSP. الإصدار ده مفيهوش behavior changes مرتبطة بالـ target SDK، بس فيه تغييرات في الـ runtime بتأثر على كل التطبيقات، زي توصيل الـ self-broadcasts وطلبات USSD لتحويل المكالمات وتعديل السطوع من Quick Settings، فتستاهل تتأكد منها.\n\nأهم إضافة هي App Memory Budgets. التطبيق يقدر يحدد هدف soft للذاكرة بتاعته أو لكل process، ولو عدّاه النظام مش بيقتل الـ process، لكنه بيوجّه استرجاع الصفحات الباردة للتطبيق ده: يشيل الصفحات النضيفة اللي جاية من ملفات، ويكتب الصفحات المتغيرة على التخزين، ويضغط صفحات الـ heap الخاملة في zRAM.\n\nوالطريقة المقترحة إنك تضيف عناصر memory budget جوه application في ملف الـ manifest، لكل حالة: foreground و perceptible و background. مثال: ١٨٠ ميجا للـ foreground مع زيادة حسب كثافة الشاشة، و١٢٠ للـ perceptible، و٤٨ للـ background. وحطها في نسخ الـ release بس، لأن نسخ الـ debug غير المحسّنة بتستهلك ذاكرة أكتر بكتير.\n\nوفي وقت التشغيل، MemoryBudgetManager بيديك الاستهلاك الحالي والحد الفعلي، ويسمحلك تقلل الميزانية، وتسجّل listener لما تتعدى الحد على HandlerThread في الخلفية عشان تفضّي الـ caches من غير ANR على الـ main thread. والمقال كمان بيغطي تشخيص خروج الـ processes، وتحسينات الـ jank ومسار الميديا، وشكل جديد للـ Picture-in-Picture.\n\nتطبيقك بيقيس استهلاك الذاكرة في كل حالة، ولا بتكتشف المشكلة من Android vitals بعد ما تحصل؟\n\nزكاة العلم نشره.\n\n#Android #Android17 #Memory #Performance #mo3talogy",
+    "summary_ar": "تطبيقك بيستهلك ذاكرة أكتر من اللازم، والنظام يبدأ يشيل صفحات من الذاكرة ويبطّأ كل حاجة؟ في Android 17 QPR2 بقى ينفع التطبيق نفسه يحدد ميزانية ذاكرة ليه 🧠\n\nالكاتب Daniel Galpin أعلن إن كود Android 17 QPR2، وهو SDK 37.2، اترفع على AOSP. الإصدار ده مفيهوش behavior changes مرتبطة بالـ target SDK، بس فيه تغييرات في الـ runtime بتأثر على كل التطبيقات، زي توصيل الـ self-broadcasts وطلبات USSD لتحويل المكالمات وتعديل السطوع من Quick Settings، فتستاهل تتأكد منها.\n\nأهم إضافة هي App Memory Budgets. التطبيق يقدر يحدد هدف soft للذاكرة بتاعته أو لكل process، ولو عدّاه النظام مش بيقتل الـ process، لكنه بيوجّه استرجاع الصفحات الباردة للتطبيق ده: يشيل الصفحات النضيفة اللي جاية من ملفات، ويكتب الصفحات المتغيرة على التخزين، ويضغط صفحات الـ heap الخاملة في zRAM.\n\nوفي وقت التشغيل، MemoryBudgetManager بيديك الاستهلاك الحالي والحد الفعلي، ويسمحلك تقلل الميزانية، وتسجّل listener لما تتعدى الحد على HandlerThread في الخلفية عشان تفضّي الـ caches من غير ANR على الـ main thread. والمقال كمان بيغطي تشخيص خروج الـ processes، وتحسينات الـ jank ومسار الميديا، وشكل جديد للـ Picture-in-Picture.\n\nتطبيقك بيقيس استهلاك الذاكرة في كل حالة، ولا بتكتشف المشكلة من Android vitals بعد ما تحصل؟",
+    "summary_en": "Android 17 QPR2 (SDK 37.2) source is now in AOSP. It has no target-SDK behavior changes, but some runtime updates apply to all apps, including self-broadcast delivery, call-forwarding USSD requests and Quick Settings brightness overrides. The main addition is App Memory Budgets: an app declares soft working-set targets per state in the manifest or at runtime through MemoryBudgetManager. Going over budget does not kill the process; the OS targets cold-page reclaim at that app. The post also covers process-exit diagnostics, display jank and media pipeline improvements, a redesigned Picture-in-Picture and privacy hardening.",
+    "url": "https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp",
+    "image": "assets/images/articles/kw541-aw757-android-17-qpr2-is-live-in-aosp-app-memory-budgets-and-runtime-changes.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-android-17-qpr2-is-live-in-aosp-app-memory-budgets-and-runtime-changes.svg"
+    ],
+    "explainers": [
+      {
+        "term": "App Memory Budgets",
+        "explanation": "أهداف ذاكرة soft بيعلنها التطبيق لنفسه، ولو عدّاها النظام يبدأ يسترجع صفحات من ذاكرته."
+      },
+      {
+        "term": "zRAM",
+        "explanation": "جزء مضغوط من الرام بيتحط فيه صفحات الذاكرة الخاملة بدل ما تتكتب على التخزين."
+      },
+      {
+        "term": "cold pages",
+        "explanation": "صفحات ذاكرة ما اتلمستش من فترة، فالنظام يقدر يشيلها أو يضغطها."
+      },
+      {
+        "term": "perceptible",
+        "explanation": "حالة التطبيق لما يكون بيعمل حاجة المستخدم حاسس بيها زي تشغيل صوت، من غير ما يكون ظاهر قدامه."
+      }
+    ],
+    "linkedin_body": "تطبيقك بيستهلك ذاكرة أكتر من اللازم، والنظام يبدأ يشيل صفحات من الذاكرة ويبطّأ كل حاجة؟ في Android 17 QPR2 بقى ينفع التطبيق نفسه يحدد ميزانية ذاكرة ليه 🧠\n\nالكاتب Daniel Galpin أعلن إن كود Android 17 QPR2، وهو SDK 37.2، اترفع على AOSP. الإصدار ده مفيهوش behavior changes مرتبطة بالـ target SDK، بس فيه تغييرات في الـ runtime بتأثر على كل التطبيقات، زي توصيل الـ self-broadcasts وطلبات USSD لتحويل المكالمات وتعديل السطوع من Quick Settings، فتستاهل تتأكد منها.\n\nأهم إضافة هي App Memory Budgets. التطبيق يقدر يحدد هدف soft للذاكرة بتاعته أو لكل process، ولو عدّاه النظام مش بيقتل الـ process، لكنه بيوجّه استرجاع الصفحات الباردة للتطبيق ده: يشيل الصفحات النضيفة اللي جاية من ملفات، ويكتب الصفحات المتغيرة على التخزين، ويضغط صفحات الـ heap الخاملة في zRAM.\n\nوالطريقة المقترحة إنك تضيف عناصر memory budget جوه application في ملف الـ manifest، لكل حالة: foreground و perceptible و background. مثال: ١٨٠ ميجا للـ foreground مع زيادة حسب كثافة الشاشة، و١٢٠ للـ perceptible، و٤٨ للـ background. وحطها في نسخ الـ release بس، لأن نسخ الـ debug غير المحسّنة بتستهلك ذاكرة أكتر بكتير.\n\nوفي وقت التشغيل، MemoryBudgetManager بيديك الاستهلاك الحالي والحد الفعلي، ويسمحلك تقلل الميزانية، وتسجّل listener لما تتعدى الحد على HandlerThread في الخلفية عشان تفضّي الـ caches من غير ANR على الـ main thread. والمقال كمان بيغطي تشخيص خروج الـ processes، وتحسينات الـ jank ومسار الميديا، وشكل جديد للـ Picture-in-Picture.\n\nخد بالك إن Android 18 Beta فيه كمان حدود ذاكرة soft، بس دي بيحطها النظام على الخدمات اللي في الخلفية، أما هنا فالميزانية التطبيق نفسه بيعلنها. ابدأ بقياس استهلاكك الحقيقي في كل حالة قبل ما تكتب أي رقم في الـ manifest.\n\nتطبيقك بيقيس استهلاك الذاكرة في كل حالة، ولا بتكتشف المشكلة من Android vitals بعد ما تحصل؟\n\nزكاة العلم نشره.\n\n#Android #Android17 #Memory #Performance #mo3talogy"
+  },
+  {
+    "title": "مشروع Luta: واجهات Compose Multiplatform بتترسم كعناصر HTML حقيقية بدل canvas، وحجم أصغر لحد ٦ أضعاف",
+    "date": "2026-12-16T19:52:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "KMP",
+    "tags": [
+      "Compose Multiplatform",
+      "Web",
+      "DOM",
+      "Kotlin/Wasm"
+    ],
+    "content": "فتحت تطبيق Compose Multiplatform على الويب، ولقيت الصفحة تقيلة، والبحث جوه الصفحة مش بيلاقي النص، و DevTools مش بيوريك غير canvas واحد؟ المشكلة دي هي اللي خلّت صاحب Luta يبدأ المشروع 🕸️\n\nمدونة Luta بتشرح إن Compose for Web العادي بيجمع Skia لـ WebAssembly ويرسم الشاشة كلها على canvas. ده كويس للرسومات المتطابقة والـ shaders، لكن للفورم والـ dashboards وصفحات المحتوى فيه مشاكل: مكتبة Skia لوحدها حوالي ٩ ميجا قبل الضغط و٣٫٣ ميجا بعده، والمتصفح مش بيقدر يحدد النص ولا يترجمه، والـ canvas مش بيتحسب في LCP.\n\nالحل في Luta إنه plugin واحد في Gradle بيبدّل تنفيذ الويب بس لتلات modules من Compose UI، وهي ui و ui-graphics و ui-text، فالـ commonMain والـ foundation و Material 3 بيفضلوا زي ما هم، و Android و iOS و Desktop مش بيتأثروا. وتقدر ترجع للـ canvas بـ flag واحد من غير ما تغيّر أي كود Kotlin.\n\nوالأرقام عبر ٦ تطبيقات من نفس الكود: تطبيق البداية نزل من ٣٫٨١ ميجا مضغوط لـ ٥٥٤ كيلوبايت، و Now in Android CMP نزل من ٥٫٥٢ ميجا لـ ٢٫٢٧ ميجا. ومقارنة بـ Compose Multiplatform 1.13 على الـ canvas، نسخة Luta كانت أصغر بحوالي ٦٫٤ مرة. وكمان التعديل وقت التطوير بيبدّل الكود من غير reload وبيحافظ على remember.\n\nبس المشروع لسه 0.0.3 ومبني على Compose Multiplatform 1.10.1 و Kotlin 2.3.21. ولسه ناقص دعم RTL والـ WindowInsets والرجوع في تاريخ المتصفح، والـ SSR. ولو عندك shaders أو لعبة، الأفضل تفضل على الـ canvas.\n\nجربت Compose Multiplatform على الويب قبل كده، وإيه أكتر حاجة ضايقتك؟\n\nزكاة العلم نشره.\n\n#Kotlin #ComposeMultiplatform #Web #KotlinWasm #mo3talogy",
+    "summary_ar": "فتحت تطبيق Compose Multiplatform على الويب، ولقيت الصفحة تقيلة، والبحث جوه الصفحة مش بيلاقي النص، و DevTools مش بيوريك غير canvas واحد؟ المشكلة دي هي اللي خلّت صاحب Luta يبدأ المشروع 🕸️\n\nمدونة Luta بتشرح إن Compose for Web العادي بيجمع Skia لـ WebAssembly ويرسم الشاشة كلها على canvas. ده كويس للرسومات المتطابقة والـ shaders، لكن للفورم والـ dashboards وصفحات المحتوى فيه مشاكل: مكتبة Skia لوحدها حوالي ٩ ميجا قبل الضغط و٣٫٣ ميجا بعده، والمتصفح مش بيقدر يحدد النص ولا يترجمه، والـ canvas مش بيتحسب في LCP.\n\nالحل في Luta إنه plugin واحد في Gradle بيبدّل تنفيذ الويب بس لتلات modules من Compose UI، وهي ui و ui-graphics و ui-text، فالـ commonMain والـ foundation و Material 3 بيفضلوا زي ما هم، و Android و iOS و Desktop مش بيتأثروا. وتقدر ترجع للـ canvas بـ flag واحد من غير ما تغيّر أي كود Kotlin.\n\nبس المشروع لسه 0.0.3 ومبني على Compose Multiplatform 1.10.1 و Kotlin 2.3.21. ولسه ناقص دعم RTL والـ WindowInsets والرجوع في تاريخ المتصفح، والـ SSR. ولو عندك shaders أو لعبة، الأفضل تفضل على الـ canvas.\n\nجربت Compose Multiplatform على الويب قبل كده، وإيه أكتر حاجة ضايقتك؟",
+    "summary_en": "Luta is an opt-in rendering engine that compiles shared Compose Multiplatform UI to real HTML DOM elements on the web instead of painting a Skia canvas. One Gradle plugin replaces only the web implementations of ui, ui-graphics and ui-text, leaving commonMain, Material 3 and other platforms untouched. Across six apps built from identical code, gzipped payloads dropped sharply, for example from 3.81 MiB to 554 KiB for the starter app, and the DOM build was about 6.4 times smaller than the CMP 1.13 canvas build in one comparison. Real DOM also restores text selection, find-in-page, DevTools inspection and LCP. Luta 0.0.3 still lacks RTL, WindowInsets, browser history integration and SSR.",
+    "url": "https://aryapreetam.github.io/luta/blog/2026/12/08/rendering-compose-multiplatform-to-native-html-dom",
+    "image": "assets/images/articles/kw541-aw757-luta-rendering-compose-multiplatform-to-native-html-dom.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-luta-rendering-compose-multiplatform-to-native-html-dom.svg"
+    ],
+    "explainers": [
+      {
+        "term": "canvas",
+        "explanation": "عنصر HTML بيرسم عليه التطبيق بالبكسل، فالمتصفح مش بيشوف العناصر اللي جواه."
+      },
+      {
+        "term": "DOM",
+        "explanation": "شجرة عناصر HTML الحقيقية اللي المتصفح بيعرضها ويقدر يفحصها."
+      },
+      {
+        "term": "LCP",
+        "explanation": "مقياس Largest Contentful Paint لزمن ظهور أكبر عنصر في الصفحة."
+      },
+      {
+        "term": "hydration",
+        "explanation": "تشغيل التفاعل على HTML جاهز، وده مخطط ليه في مرحلة جاية من Luta."
+      }
+    ],
+    "linkedin_body": "فتحت تطبيق Compose Multiplatform على الويب، ولقيت الصفحة تقيلة، والبحث جوه الصفحة مش بيلاقي النص، و DevTools مش بيوريك غير canvas واحد؟ المشكلة دي هي اللي خلّت صاحب Luta يبدأ المشروع 🕸️\n\nمدونة Luta بتشرح إن Compose for Web العادي بيجمع Skia لـ WebAssembly ويرسم الشاشة كلها على canvas. ده كويس للرسومات المتطابقة والـ shaders، لكن للفورم والـ dashboards وصفحات المحتوى فيه مشاكل: مكتبة Skia لوحدها حوالي ٩ ميجا قبل الضغط و٣٫٣ ميجا بعده، والمتصفح مش بيقدر يحدد النص ولا يترجمه، والـ canvas مش بيتحسب في LCP.\n\nالحل في Luta إنه plugin واحد في Gradle بيبدّل تنفيذ الويب بس لتلات modules من Compose UI، وهي ui و ui-graphics و ui-text، فالـ commonMain والـ foundation و Material 3 بيفضلوا زي ما هم، و Android و iOS و Desktop مش بيتأثروا. وتقدر ترجع للـ canvas بـ flag واحد من غير ما تغيّر أي كود Kotlin.\n\nوالأرقام عبر ٦ تطبيقات من نفس الكود: تطبيق البداية نزل من ٣٫٨١ ميجا مضغوط لـ ٥٥٤ كيلوبايت، و Now in Android CMP نزل من ٥٫٥٢ ميجا لـ ٢٫٢٧ ميجا. ومقارنة بـ Compose Multiplatform 1.13 على الـ canvas، نسخة Luta كانت أصغر بحوالي ٦٫٤ مرة. وكمان التعديل وقت التطوير بيبدّل الكود من غير reload وبيحافظ على remember.\n\nبس المشروع لسه 0.0.3 ومبني على Compose Multiplatform 1.10.1 و Kotlin 2.3.21. ولسه ناقص دعم RTL والـ WindowInsets والرجوع في تاريخ المتصفح، والـ SSR. ولو عندك shaders أو لعبة، الأفضل تفضل على الـ canvas.\n\nلو بتفكر تجرّبه، ابني نفس الكود مرتين، مرة بالـ DOM ومرة بالـ canvas، وقارن الحجم والشكل بنفسك. ومتحطوش في production قبل ما تتأكد إن الحاجات اللي ناقصة زي RTL مش مهمة لتطبيقك.\n\nجربت Compose Multiplatform على الويب قبل كده، وإيه أكتر حاجة ضايقتك؟\n\nزكاة العلم نشره.\n\n#Kotlin #ComposeMultiplatform #Web #KotlinWasm #mo3talogy"
+  },
+  {
+    "title": "مشغّل IPTV واحد على ٥ منصات: إيه اللي Kotlin Multiplatform بيشاركه، وإيه اللي مش بيقدر يشاركه",
+    "date": "2026-12-16T19:51:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "KMP",
+    "tags": [
+      "KMP",
+      "tvOS",
+      "Architecture",
+      "Testing"
+    ],
+    "content": "عندك تطبيق على الموبايل والتلفزيون والديسكتوب، وكل إصلاح بيتكرر في كل نسخة؟ تجربة Tuvora بتوري فين المشاركة بتنفع وفين بتقف 📺\n\nالكاتب Kushkumar Patel بيشرح Tuvora، مشغّل IPTV مفتوح المصدر بيشتغل على موبايلات Android و Android TV و iPhone و iPad و Apple TV والديسكتوب. يعني ٥ تطبيقات. و Android و iOS بواجهة Compose Multiplatform، و Apple TV بواجهة SwiftUI، والديسكتوب نسخة متفرعة من مشروع الموبايل، و Android TV ليه كود لوحده بـ Compose for TV.\n\nالقاعدة عندهم: المنطق الصافي مشترك، وأي حاجة بتلمس نظام التشغيل بتتكتب لكل منصة. فالـ parsers بتاعة القوايم، ومطابقة دليل البرامج، وبناء الروابط، وسياسات إعادة المحاولة والتجميد، كلها في commonMain وبتتختبر مرة واحدة. أما المشغلات والشغل في الخلفية ومسارات التخزين والإشعارات، فلكل نظام تنفيذ لوحده.\n\nو Apple TV ملهاش Compose Multiplatform، فواجهتها SwiftUI، بس مش بتعيد كتابة المنطق. module صغير بيجمع commonMain و iosMain بتوع الموبايل لأهداف tvOS، ويستبعد الملفات اللي مش بتتبني هناك، ويضيف واجهات رفيعة بيناديها SwiftUI. فإصلاح في كود القوايم بيوصل لـ Apple TV من غير شغل زيادة، لكن الشاشة الجديدة لازم تتبني مرتين.\n\nوالمشغلات نفسها مش بتتشارك: Android بيستخدم Media3 ومعاه libmpv، وأجهزة Apple بتستخدم AVPlayer أو libmpv، والديسكتوب libmpv. اللي مشترك هو طبقة القرار: إمتى الستريم يعتبر متجمد، وإمتى يعيد الاتصال، وإمتى يغيّر المشغّل. ومن القواعد اللي خلت التطبيقات ماشية مع بعض: الإصلاح مش بيخلص غير لما يوصل لكل تطبيق فيه الكود، وكل حالة تحميل ليها مهلة، والاختبارات بتشتغل على الـ JVM وعلى Kotlin/Native، لأن crash حصل على Native بس مرة والتستات على JVM كانت كلها ناجحة.\n\nإنت بتشارك الـ UI بين المنصات، ولا بتسيب الواجهة native وتشارك المنطق بس؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #ComposeMultiplatform #tvOS #mo3talogy",
+    "summary_ar": "عندك تطبيق على الموبايل والتلفزيون والديسكتوب، وكل إصلاح بيتكرر في كل نسخة؟ تجربة Tuvora بتوري فين المشاركة بتنفع وفين بتقف 📺\n\nالكاتب Kushkumar Patel بيشرح Tuvora، مشغّل IPTV مفتوح المصدر بيشتغل على موبايلات Android و Android TV و iPhone و iPad و Apple TV والديسكتوب. يعني ٥ تطبيقات. و Android و iOS بواجهة Compose Multiplatform، و Apple TV بواجهة SwiftUI، والديسكتوب نسخة متفرعة من مشروع الموبايل، و Android TV ليه كود لوحده بـ Compose for TV.\n\nالقاعدة عندهم: المنطق الصافي مشترك، وأي حاجة بتلمس نظام التشغيل بتتكتب لكل منصة. فالـ parsers بتاعة القوايم، ومطابقة دليل البرامج، وبناء الروابط، وسياسات إعادة المحاولة والتجميد، كلها في commonMain وبتتختبر مرة واحدة. أما المشغلات والشغل في الخلفية ومسارات التخزين والإشعارات، فلكل نظام تنفيذ لوحده.\n\nوالمشغلات نفسها مش بتتشارك: Android بيستخدم Media3 ومعاه libmpv، وأجهزة Apple بتستخدم AVPlayer أو libmpv، والديسكتوب libmpv. اللي مشترك هو طبقة القرار: إمتى الستريم يعتبر متجمد، وإمتى يعيد الاتصال، وإمتى يغيّر المشغّل. ومن القواعد اللي خلت التطبيقات ماشية مع بعض: الإصلاح مش بيخلص غير لما يوصل لكل تطبيق فيه الكود، وكل حالة تحميل ليها مهلة، والاختبارات بتشتغل على الـ JVM وعلى Kotlin/Native، لأن crash حصل على Native بس مرة والتستات على JVM كانت كلها ناجحة.\n\nإنت بتشارك الـ UI بين المنصات، ولا بتسيب الواجهة native وتشارك المنطق بس؟",
+    "summary_en": "Tuvora is an open-source IPTV player that ships on Android phones, Android TV, iPhone and iPad, Apple TV and desktop. The rule is that pure logic is shared while anything touching the OS is written per platform: parsers, EPG matching, URL builders and retry policies live in commonMain, while players, storage and notifications are platform-specific. Apple TV uses SwiftUI but compiles the mobile commonMain for tvOS through a small module with thin facades. Players differ per platform, but the decision layer for frozen streams, reconnects and fallbacks is shared pure Kotlin. Lessons include fixing bugs in every app that has the code, giving every loading state a deadline, and running tests on both JVM and Kotlin/Native.",
+    "url": "https://dev.to/paradox1612/one-iptv-player-five-platforms-what-kotlin-multiplatform-shares-and-what-it-cant-1aca",
+    "image": "assets/images/articles/kw541-aw757-one-iptv-player-five-platforms-what-kotlin-multiplatform-shares-and-what-it-can-t.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-one-iptv-player-five-platforms-what-kotlin-multiplatform-shares-and-what-it-can-t.svg"
+    ],
+    "explainers": [
+      {
+        "term": "commonMain",
+        "explanation": "الـ source set المشترك في مشروع KMP اللي بيتجمع لكل المنصات."
+      },
+      {
+        "term": "tvOS",
+        "explanation": "نظام تشغيل Apple TV."
+      },
+      {
+        "term": "EPG",
+        "explanation": "دليل البرامج الإلكتروني اللي بيعرض مواعيد البرامج على القنوات."
+      },
+      {
+        "term": "facade",
+        "explanation": "واجهة صغيرة بتغلّف كود مشترك عشان كود تاني زي SwiftUI يناديه بسهولة."
+      }
+    ],
+    "linkedin_body": "عندك تطبيق على الموبايل والتلفزيون والديسكتوب، وكل إصلاح بيتكرر في كل نسخة؟ تجربة Tuvora بتوري فين المشاركة بتنفع وفين بتقف 📺\n\nالكاتب Kushkumar Patel بيشرح Tuvora، مشغّل IPTV مفتوح المصدر بيشتغل على موبايلات Android و Android TV و iPhone و iPad و Apple TV والديسكتوب. يعني ٥ تطبيقات. و Android و iOS بواجهة Compose Multiplatform، و Apple TV بواجهة SwiftUI، والديسكتوب نسخة متفرعة من مشروع الموبايل، و Android TV ليه كود لوحده بـ Compose for TV.\n\nالقاعدة عندهم: المنطق الصافي مشترك، وأي حاجة بتلمس نظام التشغيل بتتكتب لكل منصة. فالـ parsers بتاعة القوايم، ومطابقة دليل البرامج، وبناء الروابط، وسياسات إعادة المحاولة والتجميد، كلها في commonMain وبتتختبر مرة واحدة. أما المشغلات والشغل في الخلفية ومسارات التخزين والإشعارات، فلكل نظام تنفيذ لوحده.\n\nو Apple TV ملهاش Compose Multiplatform، فواجهتها SwiftUI، بس مش بتعيد كتابة المنطق. module صغير بيجمع commonMain و iosMain بتوع الموبايل لأهداف tvOS، ويستبعد الملفات اللي مش بتتبني هناك، ويضيف واجهات رفيعة بيناديها SwiftUI. فإصلاح في كود القوايم بيوصل لـ Apple TV من غير شغل زيادة، لكن الشاشة الجديدة لازم تتبني مرتين.\n\nوالمشغلات نفسها مش بتتشارك: Android بيستخدم Media3 ومعاه libmpv، وأجهزة Apple بتستخدم AVPlayer أو libmpv، والديسكتوب libmpv. اللي مشترك هو طبقة القرار: إمتى الستريم يعتبر متجمد، وإمتى يعيد الاتصال، وإمتى يغيّر المشغّل. ومن القواعد اللي خلت التطبيقات ماشية مع بعض: الإصلاح مش بيخلص غير لما يوصل لكل تطبيق فيه الكود، وكل حالة تحميل ليها مهلة، والاختبارات بتشتغل على الـ JVM وعلى Kotlin/Native، لأن crash حصل على Native بس مرة والتستات على JVM كانت كلها ناجحة.\n\nلو عندك أكتر من تطبيق من نفس الكود، اعمل ليستة بالحاجات اللي بتلمس نظام التشغيل وافصلها بدري. وضيف اختبار على Kotlin/Native في الـ CI، حتى لو على جهاز macOS، عشان الأخطاء اللي مش بتظهر على الـ JVM.\n\nإنت بتشارك الـ UI بين المنصات، ولا بتسيب الواجهة native وتشارك المنطق بس؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #ComposeMultiplatform #tvOS #mo3talogy"
+  },
+  {
+    "title": "وداعًا CocoaPods في KMP: نقل مكتبات iOS لـ SwiftPM import خطوة بخطوة",
+    "date": "2026-12-16T19:50:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "KMP",
+    "tags": [
+      "KMP",
+      "SwiftPM",
+      "CocoaPods",
+      "iOS"
+    ],
+    "content": "مشروعك KMP لسه بيجيب مكتبات iOS زي Firebase عن طريق CocoaPods؟ CocoaPods بقى في طريقه للخروج، وفيه طريقة أحدث تعلن بيها مكتبات Swift من جوه Gradle 🍏\n\nالكاتب Filipe Baptista بيشرح إزاي تنقل ربط iOS في مشروع KMP من CocoaPods لـ SwiftPM import، وهي feature كانت experimental من Kotlin 2.4 ووصلت Beta في Kotlin 2.5.0. الفكرة إنك تعلن الـ Swift packages كـ dependencies جوه بلوك اسمه swiftPMDependencies في ملف Gradle، بدل podfile والـ pods.\n\nوأول خطوة إنه رفع نسخة Kotlin لـ 2.4.21، وده ممكن يحتاج تحديث مكتبات تانية. وبعدين، من غير ما يشيل CocoaPods، ضاف نفس المكتبة كـ Swift package جنب الـ pod، زي FirebaseAnalytics، وعمل Sync. وبعد الـ sync بيظهر فولدر lockfiles بيثبّت نسخ الـ packages، ولازم يتعمل له commit عشان كل الفريق والـ CI يبنوا بنفس النسخ.\n\nوبعدين بيعدّل الـ imports في كود iosMain: بدل ما يبدأ بـ cocoapods، بيبقى بيبدأ بـ swiftPMImport، وبعدها اسم المشروع والـ module. لكن ده مش النهاية، لأن مشروع Xcode نفسه محتاج يتظبط: الـ build هيفشل الأول، ورسالة الخطأ فيها أمر جاهز بيشغّل integrateEmbedAndSign و integrateLinkagePackage، وبعدها تعمل resolve للـ packages.\n\nوفي الآخر بس تشيل بلوك cocoapods والـ plugin، وتمسح الـ Podfile والـ podspec، وتشغّل pod deintegrate. ولو حابب، فيه skill من JetBrains للـ agents تعمل النقل، بس الكاتب بينصح تفهم الخطوات الأول بدل ما تنقل وإنت مش عارف بيحصل إيه.\n\nمشروعك لسه على CocoaPods، ولا نقلته لـ SwiftPM خلاص؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #iOS #SwiftPM #mo3talogy",
+    "summary_ar": "مشروعك KMP لسه بيجيب مكتبات iOS زي Firebase عن طريق CocoaPods؟ CocoaPods بقى في طريقه للخروج، وفيه طريقة أحدث تعلن بيها مكتبات Swift من جوه Gradle 🍏\n\nالكاتب Filipe Baptista بيشرح إزاي تنقل ربط iOS في مشروع KMP من CocoaPods لـ SwiftPM import، وهي feature كانت experimental من Kotlin 2.4 ووصلت Beta في Kotlin 2.5.0. الفكرة إنك تعلن الـ Swift packages كـ dependencies جوه بلوك اسمه swiftPMDependencies في ملف Gradle، بدل podfile والـ pods.\n\nوأول خطوة إنه رفع نسخة Kotlin لـ 2.4.21، وده ممكن يحتاج تحديث مكتبات تانية. وبعدين، من غير ما يشيل CocoaPods، ضاف نفس المكتبة كـ Swift package جنب الـ pod، زي FirebaseAnalytics، وعمل Sync. وبعد الـ sync بيظهر فولدر lockfiles بيثبّت نسخ الـ packages، ولازم يتعمل له commit عشان كل الفريق والـ CI يبنوا بنفس النسخ.\n\nوفي الآخر بس تشيل بلوك cocoapods والـ plugin، وتمسح الـ Podfile والـ podspec، وتشغّل pod deintegrate. ولو حابب، فيه skill من JetBrains للـ agents تعمل النقل، بس الكاتب بينصح تفهم الخطوات الأول بدل ما تنقل وإنت مش عارف بيحصل إيه.\n\nمشروعك لسه على CocoaPods، ولا نقلته لـ SwiftPM خلاص؟",
+    "summary_en": "Filipe Baptista walks through migrating the iOS integration of a Kotlin Multiplatform project from CocoaPods to SwiftPM import, using his sample app. He upgrades Kotlin to 2.4.21, declares the Swift packages in a swiftPMDependencies block while keeping CocoaPods until everything works, syncs, and commits the generated lock files. Imports in iosMain change from the cocoapods prefix to swiftPMImport. The Xcode project must then be reconfigured with a command printed in the first failing build, followed by resolving package versions. Only then are the CocoaPods plugin, Podfile and podspec removed. A JetBrains skill can automate the migration for AI agents.",
+    "url": "https://levelup.gitconnected.com/long-live-swiftpm-kmp-migration-guide-a545ef651e97",
+    "image": "assets/images/articles/kw541-aw757-long-live-swiftpm-kmp-migration-guide-from-cocoapods.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-long-live-swiftpm-kmp-migration-guide-from-cocoapods.svg"
+    ],
+    "explainers": [
+      {
+        "term": "CocoaPods",
+        "explanation": "أداة قديمة لإدارة مكتبات iOS، وKotlin كان بيدعمها بـ plugin خاص."
+      },
+      {
+        "term": "SwiftPM import",
+        "explanation": "ميزة في Kotlin Gradle plugin بتسمح تعلن Swift packages كـ dependencies من Gradle."
+      },
+      {
+        "term": "lock file",
+        "explanation": "ملف بيثبّت النسخ المحددة للـ dependencies عشان البناء يتكرر بنفس النتيجة."
+      },
+      {
+        "term": "pod deintegrate",
+        "explanation": "أمر بيشيل آثار CocoaPods من مشروع Xcode."
+      }
+    ],
+    "linkedin_body": "مشروعك KMP لسه بيجيب مكتبات iOS زي Firebase عن طريق CocoaPods؟ CocoaPods بقى في طريقه للخروج، وفيه طريقة أحدث تعلن بيها مكتبات Swift من جوه Gradle 🍏\n\nالكاتب Filipe Baptista بيشرح إزاي تنقل ربط iOS في مشروع KMP من CocoaPods لـ SwiftPM import، وهي feature كانت experimental من Kotlin 2.4 ووصلت Beta في Kotlin 2.5.0. الفكرة إنك تعلن الـ Swift packages كـ dependencies جوه بلوك اسمه swiftPMDependencies في ملف Gradle، بدل podfile والـ pods.\n\nوأول خطوة إنه رفع نسخة Kotlin لـ 2.4.21، وده ممكن يحتاج تحديث مكتبات تانية. وبعدين، من غير ما يشيل CocoaPods، ضاف نفس المكتبة كـ Swift package جنب الـ pod، زي FirebaseAnalytics، وعمل Sync. وبعد الـ sync بيظهر فولدر lockfiles بيثبّت نسخ الـ packages، ولازم يتعمل له commit عشان كل الفريق والـ CI يبنوا بنفس النسخ.\n\nوبعدين بيعدّل الـ imports في كود iosMain: بدل ما يبدأ بـ cocoapods، بيبقى بيبدأ بـ swiftPMImport، وبعدها اسم المشروع والـ module. لكن ده مش النهاية، لأن مشروع Xcode نفسه محتاج يتظبط: الـ build هيفشل الأول، ورسالة الخطأ فيها أمر جاهز بيشغّل integrateEmbedAndSign و integrateLinkagePackage، وبعدها تعمل resolve للـ packages.\n\nوفي الآخر بس تشيل بلوك cocoapods والـ plugin، وتمسح الـ Podfile والـ podspec، وتشغّل pod deintegrate. ولو حابب، فيه skill من JetBrains للـ agents تعمل النقل، بس الكاتب بينصح تفهم الخطوات الأول بدل ما تنقل وإنت مش عارف بيحصل إيه.\n\nاعمل النقل على branch لوحده، وسيب CocoaPods شغال جنب SwiftPM لحد ما تتأكد إن كل حاجة بتتبني. ومتنساش تراجع ملف gitignore بعد الـ sync، لأن فيه ملفات بتتولد ومش لازم تتعمل لها commit.\n\nمشروعك لسه على CocoaPods، ولا نقلته لـ SwiftPM خلاص؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #iOS #SwiftPM #mo3talogy"
+  },
+  {
+    "title": "أداة Compiler Plugin DevKit من فريق Kotlin: ابنِ واختبر compiler plugin على كذا نسخة من الـ compiler",
+    "date": "2026-12-16T19:49:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Compiler plugins",
+      "Tooling",
+      "Libraries"
+    ],
+    "content": "لو كتبت compiler plugin، أكيد قابلت المشكلة دي: plugin شغال على نسخة Kotlin، ولما المستخدم يحدّث الـ compiler يطلع ClassNotFoundException أو NoSuchMethodError. أداة جديدة من فريق Kotlin بتحاول تحل ده 🧩\n\nالمشروع اسمه Kotlin Compiler Plugin DevKit، وهو تجريبي جدًا زي ما الفريق كاتب، ومخصص لتطوير الـ compiler plugins. أهم فكرة فيه الـ multiversioning: بتحدد مدى النسخ اللي الـ plugin بيدعمها، والأداة تعرف نسخ الـ compiler والـ IDE المناسبة، وتبني وتختبر وتنشر الـ plugin لكل نسخة.\n\nوالكود بيتجمع ضد compiler كل نسخة، فالتغييرات المتوافقة على مستوى المصدر، زي parameter افتراضي جديد، مش بتكسر الـ plugin. وكمان كل نسخة compiler أو IDE بتتعامل كأنها platform زي في KMP، فتقدر تكتب expect وتتكتب actual لنسخ معينة لما يكون فيه اختلاف.\n\nوفي الاختبارات، الأداة بتجهّز مكتبات kotlin-compiler-internal-test-framework لاختبارات JVM و JS و Gradle functional tests، والاختبارات نفسها متعددة النسخ، وكمان ملفات الـ dump. والـ plugin بيشتغل في IDEs المبنية على IntelliJ من 2026.3 من غير registry options. والأداة محتاجة Kotlin 2.2.0 أو أحدث، و Gradle 9.2 أو أحدث.\n\nمثال عملي: عندك plugin بيولّد كود، وعايزه يدعم من Kotlin 2.2 لحد 2.5. بدل ما تعمل build لكل نسخة بإيدك، تحدد المدى، والأداة تطلّع نسخة متوافقة لكل compiler، وتشغّل نفس الاختبارات على كل واحدة.\n\nكتبت compiler plugin قبل كده، ولا ده مجال لسه مجربتوش؟\n\nزكاة العلم نشره.\n\n#Kotlin #CompilerPlugin #Tooling #mo3talogy",
+    "summary_ar": "لو كتبت compiler plugin، أكيد قابلت المشكلة دي: plugin شغال على نسخة Kotlin، ولما المستخدم يحدّث الـ compiler يطلع ClassNotFoundException أو NoSuchMethodError. أداة جديدة من فريق Kotlin بتحاول تحل ده 🧩\n\nالمشروع اسمه Kotlin Compiler Plugin DevKit، وهو تجريبي جدًا زي ما الفريق كاتب، ومخصص لتطوير الـ compiler plugins. أهم فكرة فيه الـ multiversioning: بتحدد مدى النسخ اللي الـ plugin بيدعمها، والأداة تعرف نسخ الـ compiler والـ IDE المناسبة، وتبني وتختبر وتنشر الـ plugin لكل نسخة.\n\nوالكود بيتجمع ضد compiler كل نسخة، فالتغييرات المتوافقة على مستوى المصدر، زي parameter افتراضي جديد، مش بتكسر الـ plugin. وكمان كل نسخة compiler أو IDE بتتعامل كأنها platform زي في KMP، فتقدر تكتب expect وتتكتب actual لنسخ معينة لما يكون فيه اختلاف.\n\nمثال عملي: عندك plugin بيولّد كود، وعايزه يدعم من Kotlin 2.2 لحد 2.5. بدل ما تعمل build لكل نسخة بإيدك، تحدد المدى، والأداة تطلّع نسخة متوافقة لكل compiler، وتشغّل نفس الاختبارات على كل واحدة.\n\nكتبت compiler plugin قبل كده، ولا ده مجال لسه مجربتوش؟",
+    "summary_en": "The Kotlin team published the Compiler Plugin DevKit, marked very experimental, for building compiler plugins. Its core feature is multiversioning: you declare a range of supported versions, and the DevKit builds, tests and publishes the plugin against each matching compiler and IDE version. Code is compiled against each version's compiler so source-compatible compiler changes do not break it, and each version acts like a KMP platform with expect and actual. It sets up JVM, JS and Gradle functional tests, supports multi-versioned dump files, and works in IntelliJ-based IDEs 2026.3+ without registry options. It requires Kotlin 2.2.0+, Gradle 9.2+ and IntelliJ 2025.1+.",
+    "url": "https://github.com/Kotlin/compiler-plugin-dev-kit",
+    "image": "assets/images/articles/kw541-aw757-kotlin-compiler-plugin-devkit-multi-version-compiler-plugin-development.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-kotlin-compiler-plugin-devkit-multi-version-compiler-plugin-development.svg"
+    ],
+    "explainers": [
+      {
+        "term": "compiler plugin",
+        "explanation": "إضافة بتدخل في عملية الـ compilation عشان تولّد أو تعدّل كود، زي plugin بتاع Compose."
+      },
+      {
+        "term": "multiversioning",
+        "explanation": "بناء ونشر نفس الـ plugin لأكتر من نسخة compiler."
+      },
+      {
+        "term": "expect و actual",
+        "explanation": "طريقة في KMP تعلن بيها حاجة مشتركة وتكتب تنفيذ مختلف لكل منصة، وهنا لكل نسخة compiler."
+      },
+      {
+        "term": "dump files",
+        "explanation": "ملفات ناتجة من الاختبارات بتتسجل وتتراجع عشان تتأكد إن الناتج ما اتغيرش."
+      }
+    ],
+    "linkedin_body": "لو كتبت compiler plugin، أكيد قابلت المشكلة دي: plugin شغال على نسخة Kotlin، ولما المستخدم يحدّث الـ compiler يطلع ClassNotFoundException أو NoSuchMethodError. أداة جديدة من فريق Kotlin بتحاول تحل ده 🧩\n\nالمشروع اسمه Kotlin Compiler Plugin DevKit، وهو تجريبي جدًا زي ما الفريق كاتب، ومخصص لتطوير الـ compiler plugins. أهم فكرة فيه الـ multiversioning: بتحدد مدى النسخ اللي الـ plugin بيدعمها، والأداة تعرف نسخ الـ compiler والـ IDE المناسبة، وتبني وتختبر وتنشر الـ plugin لكل نسخة.\n\nوالكود بيتجمع ضد compiler كل نسخة، فالتغييرات المتوافقة على مستوى المصدر، زي parameter افتراضي جديد، مش بتكسر الـ plugin. وكمان كل نسخة compiler أو IDE بتتعامل كأنها platform زي في KMP، فتقدر تكتب expect وتتكتب actual لنسخ معينة لما يكون فيه اختلاف.\n\nوفي الاختبارات، الأداة بتجهّز مكتبات kotlin-compiler-internal-test-framework لاختبارات JVM و JS و Gradle functional tests، والاختبارات نفسها متعددة النسخ، وكمان ملفات الـ dump. والـ plugin بيشتغل في IDEs المبنية على IntelliJ من 2026.3 من غير registry options. والأداة محتاجة Kotlin 2.2.0 أو أحدث، و Gradle 9.2 أو أحدث.\n\nمثال عملي: عندك plugin بيولّد كود، وعايزه يدعم من Kotlin 2.2 لحد 2.5. بدل ما تعمل build لكل نسخة بإيدك، تحدد المدى، والأداة تطلّع نسخة متوافقة لكل compiler، وتشغّل نفس الاختبارات على كل واحدة.\n\nلو عندك plugin منشور، ابدأ من template جاهز على branch اسمه devkit، أو اتبع دليل النقل للمشاريع الموجودة. والفريق بينصح تستخدم KEFS وقت التطوير لأنه بيدعم hot reload للـ plugins ويتعامل مع أخطائها بهدوء.\n\nكتبت compiler plugin قبل كده، ولا ده مجال لسه مجربتوش؟\n\nزكاة العلم نشره.\n\n#Kotlin #CompilerPlugin #Tooling #mo3talogy"
+  },
+  {
+    "title": "مكتبة Lithe: مكونات في ملف واحد لـ Kotlin، الصفحة بتترسم وقت الـ build وبتتحدّث من غير virtual DOM",
+    "date": "2026-12-16T19:48:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Kotlin",
+    "tags": [
+      "Web",
+      "Kotlin/JS",
+      "UI"
+    ],
+    "content": "عايز تكتب صفحة ويب بـ Kotlin ويكون الـ HTML جنبها في نفس الملف، زي Svelte، ومن غير virtual DOM؟ ده اللي بتعمله Lithe 🪶\n\nالمكتبة من Ayfri، والمكوّن فيها ملف بامتداد lithe بيخلط Kotlin و HTML و CSS محصور في المكوّن. الملف ده بيتجمع لـ Kotlin عادي على runtime تفاعلي صغير، والصفحة بتترسم كـ HTML وقت الـ build، وبعدين المتصفح يعمل hydrate بـ Kotlin/JS.\n\nيعني إيه HTML first؟ كل صفحة بتبقى كاملة قبل ما أي JavaScript يشتغل. والصفحة اللي مفيهاش حاجة بتتغير مش بتبعت JavaScript خالص، والصفحة اللي فيها أجزاء بتتغير بس بتعمل hydrate للأجزاء دي كـ islands.\n\nمثال counter: في جزء Kotlin بتعلن prop اسمه step و state اسمه count و derived اسمه doubled، وبعدين زرار بيزوّد count، وجملة شرطية بتظهر لما count يعدّي ١٠. والمكوّن بيشتغل مرة واحدة، وكل جزء ديناميكي في الصفحة بيتبع الـ state اللي بيقراه. ومثال الحجم: صفحة todo طلعت ١٤٫٤ كيلوبايت JavaScript بـ Brotli، مقابل ٢٠٫٧ كيلوبايت لنفس الصفحة في Svelte 5.\n\nوفيها template فيه شروط و loops بمفاتيح، وربط في الاتجاهين للـ inputs، و routing من غير reload، وتكامل مع Ktor و Kobweb و Compose HTML. ومعاها dev server و language server وإضافة لـ VS Code و IntelliJ. وهي لسه في 0.1، فالمكتبة جديدة.\n\nبتكتب واجهات الويب بـ Kotlin دلوقتي، وبأنهي مكتبة؟\n\nزكاة العلم نشره.\n\n#Kotlin #KotlinJS #Web #mo3talogy",
+    "summary_ar": "عايز تكتب صفحة ويب بـ Kotlin ويكون الـ HTML جنبها في نفس الملف، زي Svelte، ومن غير virtual DOM؟ ده اللي بتعمله Lithe 🪶\n\nالمكتبة من Ayfri، والمكوّن فيها ملف بامتداد lithe بيخلط Kotlin و HTML و CSS محصور في المكوّن. الملف ده بيتجمع لـ Kotlin عادي على runtime تفاعلي صغير، والصفحة بتترسم كـ HTML وقت الـ build، وبعدين المتصفح يعمل hydrate بـ Kotlin/JS.\n\nيعني إيه HTML first؟ كل صفحة بتبقى كاملة قبل ما أي JavaScript يشتغل. والصفحة اللي مفيهاش حاجة بتتغير مش بتبعت JavaScript خالص، والصفحة اللي فيها أجزاء بتتغير بس بتعمل hydrate للأجزاء دي كـ islands.\n\nوفيها template فيه شروط و loops بمفاتيح، وربط في الاتجاهين للـ inputs، و routing من غير reload، وتكامل مع Ktor و Kobweb و Compose HTML. ومعاها dev server و language server وإضافة لـ VS Code و IntelliJ. وهي لسه في 0.1، فالمكتبة جديدة.\n\nبتكتب واجهات الويب بـ Kotlin دلوقتي، وبأنهي مكتبة؟",
+    "summary_en": "Lithe by Ayfri brings single-file components to Kotlin, in the spirit of Svelte: a lithe file mixes Kotlin, HTML and scoped CSS and compiles to plain Kotlin on a small reactive runtime. Pages are rendered to HTML at build time and hydrated in the browser by Kotlin/JS, and only the components that can change are hydrated, as islands. A component runs once and each dynamic part follows the state it reads, with no virtual DOM. The todo example ships 14.4 KB of JavaScript with Brotli versus 20.7 KB for the same page in Svelte 5. It integrates with Ktor, Kobweb and Compose HTML and comes with a dev server and editor tooling, at version 0.1.",
+    "url": "https://github.com/Ayfri/lithe",
+    "image": "assets/images/articles/kw541-aw757-lithe-single-file-components-for-kotlin-web-apps.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-lithe-single-file-components-for-kotlin-web-apps.svg"
+    ],
+    "explainers": [
+      {
+        "term": "single-file component",
+        "explanation": "مكوّن واجهة مكتوب في ملف واحد فيه المنطق والـ HTML والـ CSS."
+      },
+      {
+        "term": "islands",
+        "explanation": "أجزاء تفاعلية صغيرة جوه صفحة أغلبها static."
+      },
+      {
+        "term": "virtual DOM",
+        "explanation": "نسخة من شجرة الصفحة في الذاكرة بتتقارن عشان تعرف إيه اللي اتغير."
+      },
+      {
+        "term": "derived",
+        "explanation": "قيمة محسوبة من state تاني وبتتحدث لوحدها لما الـ state يتغير."
+      }
+    ],
+    "linkedin_body": "عايز تكتب صفحة ويب بـ Kotlin ويكون الـ HTML جنبها في نفس الملف، زي Svelte، ومن غير virtual DOM؟ ده اللي بتعمله Lithe 🪶\n\nالمكتبة من Ayfri، والمكوّن فيها ملف بامتداد lithe بيخلط Kotlin و HTML و CSS محصور في المكوّن. الملف ده بيتجمع لـ Kotlin عادي على runtime تفاعلي صغير، والصفحة بتترسم كـ HTML وقت الـ build، وبعدين المتصفح يعمل hydrate بـ Kotlin/JS.\n\nيعني إيه HTML first؟ كل صفحة بتبقى كاملة قبل ما أي JavaScript يشتغل. والصفحة اللي مفيهاش حاجة بتتغير مش بتبعت JavaScript خالص، والصفحة اللي فيها أجزاء بتتغير بس بتعمل hydrate للأجزاء دي كـ islands.\n\nمثال counter: في جزء Kotlin بتعلن prop اسمه step و state اسمه count و derived اسمه doubled، وبعدين زرار بيزوّد count، وجملة شرطية بتظهر لما count يعدّي ١٠. والمكوّن بيشتغل مرة واحدة، وكل جزء ديناميكي في الصفحة بيتبع الـ state اللي بيقراه. ومثال الحجم: صفحة todo طلعت ١٤٫٤ كيلوبايت JavaScript بـ Brotli، مقابل ٢٠٫٧ كيلوبايت لنفس الصفحة في Svelte 5.\n\nوفيها template فيه شروط و loops بمفاتيح، وربط في الاتجاهين للـ inputs، و routing من غير reload، وتكامل مع Ktor و Kobweb و Compose HTML. ومعاها dev server و language server وإضافة لـ VS Code و IntelliJ. وهي لسه في 0.1، فالمكتبة جديدة.\n\nلو بتجرّب، ابدأ بمثال todo الموجود في الـ repository، وشوف حجم الـ JavaScript اللي بيتبعت وشكل الـ HTML قبل أي JavaScript. وبما إنها 0.1، جرّبها في مشروع جانبي مش في موقع production.\n\nبتكتب واجهات الويب بـ Kotlin دلوقتي، وبأنهي مكتبة؟\n\nزكاة العلم نشره.\n\n#Kotlin #KotlinJS #Web #mo3talogy"
+  },
+  {
+    "title": "تصحيح أداء Android بـ Perfetto والـ coroutines: ابدأ من الـ trace قبل ما تغيّر أي كود",
+    "date": "2026-12-16T19:47:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Perfetto",
+      "Coroutines",
+      "Performance"
+    ],
+    "content": "جالك تقرير إن الشاشة الرئيسية بتاخد ثانيتين تظهر، وأول حاجة عملتها فتحت الكود ودوّرت على recomposition زيادة؟ ممكن تكون بتحسّن الحاجة الغلط 🔍\n\nالكاتب Santiago Mattiauda بيقول إن التشخيص الأحسن بيبدأ بسؤال: إيه اللي كان بيحصل فعلًا على الجهاز وقت المشكلة؟ والـ trace بيوري التطبيق جنب الـ scheduler والعمليات التانية وخدمات النظام. وفي تجربة على moto g05 بـ Android 15، لغى coroutine فيها loop تقيل على المعالج، وكان متوقع تقف فورًا، لكنها فضلت شغالة حوالي ٤ ثواني. وبعد ما ضاف فحص للإلغاء، خلصت في كام ملّي ثانية.\n\nوطريقة الشغل: تعيد المشكلة وتسجل trace من نسخة شبه الإنتاج، وتلاقي الـ frame البطيء، وتقارن مسارات الـ main thread والـ RenderThread، وتفرّق بين وقت التنفيذ على المعالج ووقت الاستعداد ووقت الانتظار. وبعدين تكوّن فرضية وترجع للكود وتتأكد بقياس جديد.\n\nوفي موضوع الـ dispatchers: الـ Default للشغل التقيل على المعالج، والـ IO للعمليات اللي بتستنى، وعلى الـ JVM بيشتركوا في threads، فأسماء الـ threads في Perfetto بتبقى DefaultDispatcher-worker في الحالتين، ولازم تحط markers بنفسك عشان تفرّق. وفي تجربة ١٢ مهمة كل واحدة ٢٥٠ ملّي ثانية، أقصى تداخل كان ٨ على Default و١٢ على IO و٢ على IO محدود بـ limitedParallelism.\n\nوكمان بيشرح إن الإلغاء في coroutines تعاوني: cancel بتطلب الإلغاء مش بتوقف التنفيذ بالقوة، فلازم loop تقيل ينادي ensureActive أو يبص على isActive. وقاس AndroidX Tracing 2.0، ولقى إنه أسرع من الـ API القديم بحوالي ١٫٦ مرة مش ٧ زي ما اتقال في عرض، فالدرس تقيس على جهازك.\n\nإنت بتبدأ تصحيح الأداء من الكود، ولا من trace؟\n\nزكاة العلم نشره.\n\n#Android #Perfetto #Coroutines #Performance #mo3talogy",
+    "summary_ar": "جالك تقرير إن الشاشة الرئيسية بتاخد ثانيتين تظهر، وأول حاجة عملتها فتحت الكود ودوّرت على recomposition زيادة؟ ممكن تكون بتحسّن الحاجة الغلط 🔍\n\nالكاتب Santiago Mattiauda بيقول إن التشخيص الأحسن بيبدأ بسؤال: إيه اللي كان بيحصل فعلًا على الجهاز وقت المشكلة؟ والـ trace بيوري التطبيق جنب الـ scheduler والعمليات التانية وخدمات النظام. وفي تجربة على moto g05 بـ Android 15، لغى coroutine فيها loop تقيل على المعالج، وكان متوقع تقف فورًا، لكنها فضلت شغالة حوالي ٤ ثواني. وبعد ما ضاف فحص للإلغاء، خلصت في كام ملّي ثانية.\n\nوطريقة الشغل: تعيد المشكلة وتسجل trace من نسخة شبه الإنتاج، وتلاقي الـ frame البطيء، وتقارن مسارات الـ main thread والـ RenderThread، وتفرّق بين وقت التنفيذ على المعالج ووقت الاستعداد ووقت الانتظار. وبعدين تكوّن فرضية وترجع للكود وتتأكد بقياس جديد.\n\nوكمان بيشرح إن الإلغاء في coroutines تعاوني: cancel بتطلب الإلغاء مش بتوقف التنفيذ بالقوة، فلازم loop تقيل ينادي ensureActive أو يبص على isActive. وقاس AndroidX Tracing 2.0، ولقى إنه أسرع من الـ API القديم بحوالي ١٫٦ مرة مش ٧ زي ما اتقال في عرض، فالدرس تقيس على جهازك.\n\nإنت بتبدأ تصحيح الأداء من الكود، ولا من trace؟",
+    "summary_en": "Santiago Mattiauda argues that Android performance debugging should start with a system trace, not with a guess about recomposition. The workflow is to capture a representative Perfetto trace, find the slow frame, compare main thread and RenderThread tracks, separate running, runnable and waiting time, then form a hypothesis and verify it with new measurements. Dispatchers . Default and Dispatchers . IO share threads on the JVM, so thread names do not identify the dispatcher and custom markers are needed. Coroutine cancellation is cooperative: a CPU loop kept running for about four seconds after cancellation until an ensureActive check was added. His measurement of AndroidX Tracing 2.0 found it about 1.6 times faster than the legacy API, not 7.",
+    "url": "https://medium.com/@santimattius/debugging-android-performance-with-perfetto-and-coroutines-start-with-the-trace-9f56194c7289",
+    "image": "assets/images/articles/kw541-aw757-debugging-android-performance-with-perfetto-and-coroutines-start-with-the-trace.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-debugging-android-performance-with-perfetto-and-coroutines-start-with-the-trace.svg"
+    ],
+    "explainers": [
+      {
+        "term": "Perfetto",
+        "explanation": "أداة لتسجيل وتحليل traces النظام على Android."
+      },
+      {
+        "term": "trace",
+        "explanation": "تسجيل زمني لما حصل في الـ threads والعمليات وقت التشغيل."
+      },
+      {
+        "term": "cooperative cancellation",
+        "explanation": "إن الإلغاء في coroutines بيطلب من الكود يفحص ويتوقف بنفسه."
+      },
+      {
+        "term": "ensureActive",
+        "explanation": "دالة function بترمي CancellationException لو الـ Job اتلغى."
+      }
+    ],
+    "linkedin_body": "جالك تقرير إن الشاشة الرئيسية بتاخد ثانيتين تظهر، وأول حاجة عملتها فتحت الكود ودوّرت على recomposition زيادة؟ ممكن تكون بتحسّن الحاجة الغلط 🔍\n\nالكاتب Santiago Mattiauda بيقول إن التشخيص الأحسن بيبدأ بسؤال: إيه اللي كان بيحصل فعلًا على الجهاز وقت المشكلة؟ والـ trace بيوري التطبيق جنب الـ scheduler والعمليات التانية وخدمات النظام. وفي تجربة على moto g05 بـ Android 15، لغى coroutine فيها loop تقيل على المعالج، وكان متوقع تقف فورًا، لكنها فضلت شغالة حوالي ٤ ثواني. وبعد ما ضاف فحص للإلغاء، خلصت في كام ملّي ثانية.\n\nوطريقة الشغل: تعيد المشكلة وتسجل trace من نسخة شبه الإنتاج، وتلاقي الـ frame البطيء، وتقارن مسارات الـ main thread والـ RenderThread، وتفرّق بين وقت التنفيذ على المعالج ووقت الاستعداد ووقت الانتظار. وبعدين تكوّن فرضية وترجع للكود وتتأكد بقياس جديد.\n\nوفي موضوع الـ dispatchers: الـ Default للشغل التقيل على المعالج، والـ IO للعمليات اللي بتستنى، وعلى الـ JVM بيشتركوا في threads، فأسماء الـ threads في Perfetto بتبقى DefaultDispatcher-worker في الحالتين، ولازم تحط markers بنفسك عشان تفرّق. وفي تجربة ١٢ مهمة كل واحدة ٢٥٠ ملّي ثانية، أقصى تداخل كان ٨ على Default و١٢ على IO و٢ على IO محدود بـ limitedParallelism.\n\nوكمان بيشرح إن الإلغاء في coroutines تعاوني: cancel بتطلب الإلغاء مش بتوقف التنفيذ بالقوة، فلازم loop تقيل ينادي ensureActive أو يبص على isActive. وقاس AndroidX Tracing 2.0، ولقى إنه أسرع من الـ API القديم بحوالي ١٫٦ مرة مش ٧ زي ما اتقال في عرض، فالدرس تقيس على جهازك.\n\nجرّب الخطوة دي على أبطأ شاشة عندك: سجّل trace، ودوّر على أول فترة غريبة على الـ main thread، واعمل فرضية واحدة بس. ولو بتستخدم AI agent يكتب استعلامات PerfettoSQL، راجع النتايج، لأن التزامن في الوقت مش معناه إن ده السبب.\n\nإنت بتبدأ تصحيح الأداء من الكود، ولا من trace؟\n\nزكاة العلم نشره.\n\n#Android #Perfetto #Coroutines #Performance #mo3talogy"
+  },
+  {
+    "title": "ترجمة فورية لكلام الفيديو على الموبايل: خط صوت مشترك بـ KMP، و Media3 على Android، وطريق التفافي على iOS",
+    "date": "2026-12-16T19:46:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "KMP",
+    "tags": [
+      "KMP",
+      "Media3",
+      "Captions",
+      "Audio"
+    ],
+    "content": "عايز تعرض ترجمة فورية مترجمة لكلام فيديو HLS، بس مشغّل الفيديو بيبعت الصوت للسماعة على طول ومش بيديك العينات؟ ومن غير ما تبني ٣ pipelines مختلفين لكل منصة 🎧\n\nالكاتب Gabor Berenyi بنى core مشترك بـ Kotlin Multiplatform بيحول صوت كل منصة لـ WebSocket واحد. وجرب الأول التعرف على الكلام على الجهاز: Vosk احتاج ينزّل الموديل ويفك ضغطه، و Whisper عن طريق whisper . cpp على Samsung Fold3 كان محتاج حوالي ٧ ثواني يعالج كل ٤ ثواني صوت، فالصوت كان بيوصل أسرع من المعالجة. فراح للسحابة مع Soniox، اللي بيرجّع كمان ترجمة لحوالي ٢١ لغة.\n\nوعمل benchmark على ٢١ مقطع محاضرة، ولقي إن Soniox بيغلط في حوالي كلمة من كل ٤، و Deepgram في حوالي كلمة من كل ٣. ولما بعت وصف للمحاضرات وقاموس من ٤٩ مصطلح، الغلط نزل لحوالي كلمة من كل ٥. وكمان كاد يضيف DeepL كمترجم تاني، لحد ما اكتشف إن النص المرجعي نفسه كان من DeepL.\n\nوعلى Android، بيستخدم TeeAudioProcessor مع DefaultAudioSink عشان ياخد نسخة من الصوت وهو رايح للسماعة من غير ما يغيّر التشغيل. أما على iOS، فـ MTAudioProcessingTap مش بيشتغل مع HLS، ومن غير أي خطأ: الـ callback مش بيتنادى وخلاص. فالحل إنه ينزّل مسار الصوت بس من السيرفر ويفك تشفيره جنب التشغيل، ويحافظ على إنه سابق التشغيل بكام ثانية بس.\n\nوكل اللي بعد استقبال العينات في commonMain: تحويل معدل العينات، واختيار المزوّد، وبروتوكول الـ WebSocket، وإعادة الاتصال، والترجمة. وكل منصة بتوفر adapter قصير من ٥ لـ ١٥ سطر. ولأن الاتصال هيقع خلال حدث ٩٠ دقيقة، فيه keepalive كل ٥ ثواني وقت الإيقاف، وتفرقة بين الأخطاء النهائية والقابلة لإعادة المحاولة، و backoff من ٥٠٠ ملّي ثانية لحد ١٠ ثواني بيترجع للصفر بعد جلسة سليمة.\n\nجربت تاخد الصوت من مشغّل فيديو في تطبيقك قبل كده، وقابلت مشاكل زي دي؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #Media3 #Android #mo3talogy",
+    "summary_ar": "عايز تعرض ترجمة فورية مترجمة لكلام فيديو HLS، بس مشغّل الفيديو بيبعت الصوت للسماعة على طول ومش بيديك العينات؟ ومن غير ما تبني ٣ pipelines مختلفين لكل منصة 🎧\n\nالكاتب Gabor Berenyi بنى core مشترك بـ Kotlin Multiplatform بيحول صوت كل منصة لـ WebSocket واحد. وجرب الأول التعرف على الكلام على الجهاز: Vosk احتاج ينزّل الموديل ويفك ضغطه، و Whisper عن طريق whisper . cpp على Samsung Fold3 كان محتاج حوالي ٧ ثواني يعالج كل ٤ ثواني صوت، فالصوت كان بيوصل أسرع من المعالجة. فراح للسحابة مع Soniox، اللي بيرجّع كمان ترجمة لحوالي ٢١ لغة.\n\nوعمل benchmark على ٢١ مقطع محاضرة، ولقي إن Soniox بيغلط في حوالي كلمة من كل ٤، و Deepgram في حوالي كلمة من كل ٣. ولما بعت وصف للمحاضرات وقاموس من ٤٩ مصطلح، الغلط نزل لحوالي كلمة من كل ٥. وكمان كاد يضيف DeepL كمترجم تاني، لحد ما اكتشف إن النص المرجعي نفسه كان من DeepL.\n\nوكل اللي بعد استقبال العينات في commonMain: تحويل معدل العينات، واختيار المزوّد، وبروتوكول الـ WebSocket، وإعادة الاتصال، والترجمة. وكل منصة بتوفر adapter قصير من ٥ لـ ١٥ سطر. ولأن الاتصال هيقع خلال حدث ٩٠ دقيقة، فيه keepalive كل ٥ ثواني وقت الإيقاف، وتفرقة بين الأخطاء النهائية والقابلة لإعادة المحاولة، و backoff من ٥٠٠ ملّي ثانية لحد ١٠ ثواني بيترجع للصفر بعد جلسة سليمة.\n\nجربت تاخد الصوت من مشغّل فيديو في تطبيقك قبل كده، وقابلت مشاكل زي دي؟",
+    "summary_en": "Gabor Berenyi built live translated captions for streaming video with a shared Kotlin Multiplatform core that turns platform audio into one WebSocket stream. On-device recognition failed to keep up or was inaccurate, so captions use cloud streaming recognition with Soniox, which also translates. On Android, Media3's TeeAudioProcessor copies decoded PCM audio. On iOS, MTAudioProcessingTap silently does nothing with HLS, so the app fetches and decodes the audio-only rendition and paces it a few seconds ahead of playback. Resampling, provider selection, reconnects and caption buffering live in commonMain, with 5 to 15 line adapters per platform, plus keepalive, error classification and backoff for dropped sockets.",
+    "url": "https://proandroiddev.com/live-translated-captions-on-mobile-video-73adcc6e0111",
+    "image": "assets/images/articles/kw541-aw757-live-translated-captions-on-mobile-video-with-a-shared-kotlin-multiplatform-audio-pipeline.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-live-translated-captions-on-mobile-video-with-a-shared-kotlin-multiplatform-audio-pipeline.svg"
+    ],
+    "explainers": [
+      {
+        "term": "HLS",
+        "explanation": "بروتوكول بث بيقسم الفيديو لملفات صغيرة وقوائم تشغيل."
+      },
+      {
+        "term": "PCM",
+        "explanation": "عينات الصوت الخام بعد فك الضغط."
+      },
+      {
+        "term": "TeeAudioProcessor",
+        "explanation": "معالج صوت في Media3 بيبعت نسخة من الصوت لكودك وإنت شغال."
+      },
+      {
+        "term": "backoff",
+        "explanation": "الانتظار مدة بتزيد بعد كل فشل قبل إعادة المحاولة."
+      }
+    ],
+    "linkedin_body": "عايز تعرض ترجمة فورية مترجمة لكلام فيديو HLS، بس مشغّل الفيديو بيبعت الصوت للسماعة على طول ومش بيديك العينات؟ ومن غير ما تبني ٣ pipelines مختلفين لكل منصة 🎧\n\nالكاتب Gabor Berenyi بنى core مشترك بـ Kotlin Multiplatform بيحول صوت كل منصة لـ WebSocket واحد. وجرب الأول التعرف على الكلام على الجهاز: Vosk احتاج ينزّل الموديل ويفك ضغطه، و Whisper عن طريق whisper . cpp على Samsung Fold3 كان محتاج حوالي ٧ ثواني يعالج كل ٤ ثواني صوت، فالصوت كان بيوصل أسرع من المعالجة. فراح للسحابة مع Soniox، اللي بيرجّع كمان ترجمة لحوالي ٢١ لغة.\n\nوعمل benchmark على ٢١ مقطع محاضرة، ولقي إن Soniox بيغلط في حوالي كلمة من كل ٤، و Deepgram في حوالي كلمة من كل ٣. ولما بعت وصف للمحاضرات وقاموس من ٤٩ مصطلح، الغلط نزل لحوالي كلمة من كل ٥. وكمان كاد يضيف DeepL كمترجم تاني، لحد ما اكتشف إن النص المرجعي نفسه كان من DeepL.\n\nوعلى Android، بيستخدم TeeAudioProcessor مع DefaultAudioSink عشان ياخد نسخة من الصوت وهو رايح للسماعة من غير ما يغيّر التشغيل. أما على iOS، فـ MTAudioProcessingTap مش بيشتغل مع HLS، ومن غير أي خطأ: الـ callback مش بيتنادى وخلاص. فالحل إنه ينزّل مسار الصوت بس من السيرفر ويفك تشفيره جنب التشغيل، ويحافظ على إنه سابق التشغيل بكام ثانية بس.\n\nوكل اللي بعد استقبال العينات في commonMain: تحويل معدل العينات، واختيار المزوّد، وبروتوكول الـ WebSocket، وإعادة الاتصال، والترجمة. وكل منصة بتوفر adapter قصير من ٥ لـ ١٥ سطر. ولأن الاتصال هيقع خلال حدث ٩٠ دقيقة، فيه keepalive كل ٥ ثواني وقت الإيقاف، وتفرقة بين الأخطاء النهائية والقابلة لإعادة المحاولة، و backoff من ٥٠٠ ملّي ثانية لحد ١٠ ثواني بيترجع للصفر بعد جلسة سليمة.\n\nأهم درس هنا: دوّر على الحاجات اللي بتفشل في صمت، زي tap مش بيتنادى على iOS، وحط فحص يثبت إن الإعداد اشتغل فعلًا. وخلي طبقات المنصة رفيعة، عشان منطق زي الـ backoff والسياسات يتختبر بـ unit tests سريعة من غير جهاز.\n\nجربت تاخد الصوت من مشغّل فيديو في تطبيقك قبل كده، وقابلت مشاكل زي دي؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #Media3 #Android #mo3talogy"
+  },
+  {
+    "title": "تطبيق Skimbyte: قارئ أخبار يومي بـ KMP و Compose Multiplatform على ٥ أهداف، ومعاه design sheet واختبارات screenshot",
+    "date": "2026-12-16T19:45:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "KMP",
+    "tags": [
+      "KMP",
+      "Compose Multiplatform",
+      "Reference app",
+      "Testing"
+    ],
+    "content": "بتدوّر على مشروع KMP كامل تشوف فيه المعمارية والاختبارات متنظمة إزاي، مش مجرد مثال counter؟ تطبيق Skimbyte معمول كمرجع بالشكل ده 📰\n\nالتطبيق قارئ أخبار يومي للمطورين، مفتوح المصدر برخصة Apache 2.0، ومبني بكود Kotlin واحد بيطلع أصلي على Android و iOS والديسكتوب والويب بـ Wasm و JS. والنسخ من Kotlin 2.4 و Compose Multiplatform 1.12 و Ktor 3 و Koin 4 و Coil 3، ومتجمعة في version catalog واحد.\n\nوالمعمارية MVI: الـ composables stateless، والـ ViewModels بتطلع StateFlow ثابت من UiState، والتنقل بـ Navigation 3 بمشاهد adaptive زي ListDetailSceneStrategy بدل breakpoints مكتوبة بإيدك، فالشاشات بتتعامل مع الأجهزة القابلة للطي. والـ DI بـ Koin على كل الأهداف.\n\nوحاجة حلوة: أي نسخة جديدة من غير إعداد بتشتغل في وضع demo، لأن Koin بيحط network module وهمي فيه بيانات عينة، فالتطبيق كله شغال من غير server. والـ backend الحقيقي مقفول المصدر، وروابط الـ endpoints بتتحط في local properties اللي مش بيتعمل له commit، وبتتولد في الكود وقت البناء.\n\nوفيه designsheet، وهو تطبيق مستقل بيعرض كل الـ tokens والمكونات المشتركة كدليل تصميم حي. والاختبارات ٣ طبقات: unit tests في commonTest على كل منصة، و Compose UI tests للمكونات التفاعلية، و Roborazzi screenshot tests لمكونات الـ design system، والصور المرجعية محفوظة وبتتأكد في CI.\n\nمشروعك فيه catalog للمكونات، ولا كل مطور بيعمل component شبه اللي قبله؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #ComposeMultiplatform #Testing #mo3talogy",
+    "summary_ar": "بتدوّر على مشروع KMP كامل تشوف فيه المعمارية والاختبارات متنظمة إزاي، مش مجرد مثال counter؟ تطبيق Skimbyte معمول كمرجع بالشكل ده 📰\n\nالتطبيق قارئ أخبار يومي للمطورين، مفتوح المصدر برخصة Apache 2.0، ومبني بكود Kotlin واحد بيطلع أصلي على Android و iOS والديسكتوب والويب بـ Wasm و JS. والنسخ من Kotlin 2.4 و Compose Multiplatform 1.12 و Ktor 3 و Koin 4 و Coil 3، ومتجمعة في version catalog واحد.\n\nوالمعمارية MVI: الـ composables stateless، والـ ViewModels بتطلع StateFlow ثابت من UiState، والتنقل بـ Navigation 3 بمشاهد adaptive زي ListDetailSceneStrategy بدل breakpoints مكتوبة بإيدك، فالشاشات بتتعامل مع الأجهزة القابلة للطي. والـ DI بـ Koin على كل الأهداف.\n\nوفيه designsheet، وهو تطبيق مستقل بيعرض كل الـ tokens والمكونات المشتركة كدليل تصميم حي. والاختبارات ٣ طبقات: unit tests في commonTest على كل منصة، و Compose UI tests للمكونات التفاعلية، و Roborazzi screenshot tests لمكونات الـ design system، والصور المرجعية محفوظة وبتتأكد في CI.\n\nمشروعك فيه catalog للمكونات، ولا كل مطور بيعمل component شبه اللي قبله؟",
+    "summary_en": "Skimbyte is a free, open-source daily developer-news reader built as a production-shaped Kotlin Multiplatform and Compose Multiplatform reference app for Android, iOS, desktop and web. It uses stateless Compose UI, MVI-style ViewModels with immutable StateFlow, Navigation 3 adaptive scenes, Koin and Ktor. A fresh clone runs in demo mode with a mock network module and bundled sample data, since the live backend is closed source, and endpoints come from a gitignored local properties file. A separate designsheet app catalogs the shared design tokens and components, and testing has three layers: unit tests, Compose UI tests and Roborazzi screenshot tests verified in CI.",
+    "url": "https://github.com/redigitsoft/Skimbyte",
+    "image": "assets/images/articles/kw541-aw757-skimbyte-a-kotlin-multiplatform-daily-developer-news-reader.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-skimbyte-a-kotlin-multiplatform-daily-developer-news-reader.svg"
+    ],
+    "explainers": [
+      {
+        "term": "design sheet",
+        "explanation": "تطبيق أو صفحة بتعرض كل مكونات التصميم في مكان واحد كمرجع."
+      },
+      {
+        "term": "MVI",
+        "explanation": "نمط بتعرض فيه الشاشة حالة ثابتة، والأحداث بتتحول لحالة جديدة."
+      },
+      {
+        "term": "Roborazzi",
+        "explanation": "مكتبة لاختبارات الـ screenshot بتقارن صور المكونات بصور مرجعية."
+      },
+      {
+        "term": "adaptive scenes",
+        "explanation": "طرق عرض في Navigation 3 بتتكيف مع حجم النافذة زي عرض ليستة وتفاصيل جنب بعض."
+      }
+    ],
+    "linkedin_body": "بتدوّر على مشروع KMP كامل تشوف فيه المعمارية والاختبارات متنظمة إزاي، مش مجرد مثال counter؟ تطبيق Skimbyte معمول كمرجع بالشكل ده 📰\n\nالتطبيق قارئ أخبار يومي للمطورين، مفتوح المصدر برخصة Apache 2.0، ومبني بكود Kotlin واحد بيطلع أصلي على Android و iOS والديسكتوب والويب بـ Wasm و JS. والنسخ من Kotlin 2.4 و Compose Multiplatform 1.12 و Ktor 3 و Koin 4 و Coil 3، ومتجمعة في version catalog واحد.\n\nوالمعمارية MVI: الـ composables stateless، والـ ViewModels بتطلع StateFlow ثابت من UiState، والتنقل بـ Navigation 3 بمشاهد adaptive زي ListDetailSceneStrategy بدل breakpoints مكتوبة بإيدك، فالشاشات بتتعامل مع الأجهزة القابلة للطي. والـ DI بـ Koin على كل الأهداف.\n\nوحاجة حلوة: أي نسخة جديدة من غير إعداد بتشتغل في وضع demo، لأن Koin بيحط network module وهمي فيه بيانات عينة، فالتطبيق كله شغال من غير server. والـ backend الحقيقي مقفول المصدر، وروابط الـ endpoints بتتحط في local properties اللي مش بيتعمل له commit، وبتتولد في الكود وقت البناء.\n\nوفيه designsheet، وهو تطبيق مستقل بيعرض كل الـ tokens والمكونات المشتركة كدليل تصميم حي. والاختبارات ٣ طبقات: unit tests في commonTest على كل منصة، و Compose UI tests للمكونات التفاعلية، و Roborazzi screenshot tests لمكونات الـ design system، والصور المرجعية محفوظة وبتتأكد في CI.\n\nجرّب تشغّل نسخة الديسكتوب بأمر واحد من غير أي backend، وافتح الـ designsheet عشان تشوف المكونات. ولو عندك مشروع KMP، خد فكرة فصل الإعدادات عن الكود، وطبقات الاختبار التلاتة.\n\nمشروعك فيه catalog للمكونات، ولا كل مطور بيعمل component شبه اللي قبله؟\n\nزكاة العلم نشره.\n\n#Kotlin #KMP #ComposeMultiplatform #Testing #mo3talogy"
+  },
+  {
+    "title": "مكتبة Compose-HIG: مكونات بشكل Apple و Liquid Glass و adaptive components في Compose Multiplatform",
+    "date": "2026-12-16T19:44:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "KMP",
+    "tags": [
+      "Compose Multiplatform",
+      "iOS",
+      "UI",
+      "Liquid Glass"
+    ],
+    "content": "تطبيقك Compose Multiplatform وعايزه يبان زي تطبيقات iOS على الآيفون، وفي نفس الوقت يفضل Material على Android؟ مكتبة Compose-HIG بتديك الاختيار ده 🧊\n\nالمكتبة بتجيب مكونات مستوحاة من Human Interface Guidelines بتاعة Apple للواجهة المشتركة. تقدر تستخدم مكونات Cupertino على كل المنصات عشان الشكل يبقى موحد، أو تختار مكونات native مبنية على UIKit على iOS، أو مكونات adaptive بتبدّل بين Cupertino و Material 3. وهي مبنية على مشاريع compose-cupertino وبتضيف Liquid Glass ومكونات وتنقل adaptive.\n\nوالـ Liquid Glass بيتعرض بـ backdrop: بتسجّل المحتوى اللي ورا الزجاج بـ layerBackdrop على الـ background، وبعدين تدي نفس الـ backdrop للزرار، والزرار لازم يكون بره الطبقة المسجلة. والزجاج بيعمل blur وانكسار ولمعان وظلال وألوان حسب الخلفية.\n\nوفيها segmented controls بتدعم السحب وحركة spring، وصفوف swipe actions من الناحيتين مع تنفيذ عند السحب الكامل، وليستات grouped بأشكال مختلفة، و scaffolds وأشرطة تنقل و bottom sheets، و inputs و switches و sliders و pickers للوقت والتاريخ. ومكتبة hig-native بتضيف dialogs و action sheets و menus و pickers مبنية على UIKit، ومعاها بدائل Compose على المنصات التانية.\n\nوفيه كمان دعم لتخطيطات iPhone Duo اللي بتراعي المفصلة، فالأزرار بتتحط على اليمين لما التخطيط الرأسي يكون شغال، وممكن تدمجها مع Navigation 3. وخد بالك إن كذا API تجريبي ومحتاج OptIn، والتوثيق فيه قسم عن flickering في عناصر iOS native.\n\nتطبيقك المشترك بياخد شكل المنصة، ولا شكل واحد على الكل؟\n\nزكاة العلم نشره.\n\n#Kotlin #ComposeMultiplatform #iOS #UI #mo3talogy",
+    "summary_ar": "تطبيقك Compose Multiplatform وعايزه يبان زي تطبيقات iOS على الآيفون، وفي نفس الوقت يفضل Material على Android؟ مكتبة Compose-HIG بتديك الاختيار ده 🧊\n\nالمكتبة بتجيب مكونات مستوحاة من Human Interface Guidelines بتاعة Apple للواجهة المشتركة. تقدر تستخدم مكونات Cupertino على كل المنصات عشان الشكل يبقى موحد، أو تختار مكونات native مبنية على UIKit على iOS، أو مكونات adaptive بتبدّل بين Cupertino و Material 3. وهي مبنية على مشاريع compose-cupertino وبتضيف Liquid Glass ومكونات وتنقل adaptive.\n\nوالـ Liquid Glass بيتعرض بـ backdrop: بتسجّل المحتوى اللي ورا الزجاج بـ layerBackdrop على الـ background، وبعدين تدي نفس الـ backdrop للزرار، والزرار لازم يكون بره الطبقة المسجلة. والزجاج بيعمل blur وانكسار ولمعان وظلال وألوان حسب الخلفية.\n\nوفيه كمان دعم لتخطيطات iPhone Duo اللي بتراعي المفصلة، فالأزرار بتتحط على اليمين لما التخطيط الرأسي يكون شغال، وممكن تدمجها مع Navigation 3. وخد بالك إن كذا API تجريبي ومحتاج OptIn، والتوثيق فيه قسم عن flickering في عناصر iOS native.\n\nتطبيقك المشترك بياخد شكل المنصة، ولا شكل واحد على الكل؟",
+    "summary_en": "Compose-HIG brings Apple Human Interface Guidelines inspired components, backdrop-based Liquid Glass effects and optional UIKit integration to shared Compose Multiplatform UI. You can use Cupertino components everywhere, opt into UIKit-backed controls on iOS through hig-native, or use adaptive components that switch between Cupertino and Material 3. Liquid Glass controls sample a recorded background layer for blur, refraction and highlights. The library includes segmented controls, swipe actions, grouped lists, scaffolds, sheets, inputs and pickers, plus hinge-aware layouts for iPhone Duo. Several APIs are experimental and need OptIn.",
+    "url": "https://github.com/ienground/compose-hig",
+    "image": "assets/images/articles/kw541-aw757-compose-hig-apple-hig-components-and-liquid-glass-for-compose-multiplatform.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-compose-hig-apple-hig-components-and-liquid-glass-for-compose-multiplatform.svg"
+    ],
+    "explainers": [
+      {
+        "term": "HIG",
+        "explanation": "اختصار Human Interface Guidelines، وهي إرشادات Apple لتصميم الواجهات."
+      },
+      {
+        "term": "Liquid Glass",
+        "explanation": "شكل زجاجي شفاف بيعرض اللي وراه مع blur وانكسار."
+      },
+      {
+        "term": "backdrop",
+        "explanation": "الطبقة اللي بتتسجل عشان العنصر الزجاجي يقدر يعرض اللي وراها."
+      },
+      {
+        "term": "adaptive component",
+        "explanation": "مكوّن بيغيّر شكله حسب المنصة، زي Cupertino على iOS و Material على Android."
+      }
+    ],
+    "linkedin_body": "تطبيقك Compose Multiplatform وعايزه يبان زي تطبيقات iOS على الآيفون، وفي نفس الوقت يفضل Material على Android؟ مكتبة Compose-HIG بتديك الاختيار ده 🧊\n\nالمكتبة بتجيب مكونات مستوحاة من Human Interface Guidelines بتاعة Apple للواجهة المشتركة. تقدر تستخدم مكونات Cupertino على كل المنصات عشان الشكل يبقى موحد، أو تختار مكونات native مبنية على UIKit على iOS، أو مكونات adaptive بتبدّل بين Cupertino و Material 3. وهي مبنية على مشاريع compose-cupertino وبتضيف Liquid Glass ومكونات وتنقل adaptive.\n\nوالـ Liquid Glass بيتعرض بـ backdrop: بتسجّل المحتوى اللي ورا الزجاج بـ layerBackdrop على الـ background، وبعدين تدي نفس الـ backdrop للزرار، والزرار لازم يكون بره الطبقة المسجلة. والزجاج بيعمل blur وانكسار ولمعان وظلال وألوان حسب الخلفية.\n\nوفيها segmented controls بتدعم السحب وحركة spring، وصفوف swipe actions من الناحيتين مع تنفيذ عند السحب الكامل، وليستات grouped بأشكال مختلفة، و scaffolds وأشرطة تنقل و bottom sheets، و inputs و switches و sliders و pickers للوقت والتاريخ. ومكتبة hig-native بتضيف dialogs و action sheets و menus و pickers مبنية على UIKit، ومعاها بدائل Compose على المنصات التانية.\n\nوفيه كمان دعم لتخطيطات iPhone Duo اللي بتراعي المفصلة، فالأزرار بتتحط على اليمين لما التخطيط الرأسي يكون شغال، وممكن تدمجها مع Navigation 3. وخد بالك إن كذا API تجريبي ومحتاج OptIn، والتوثيق فيه قسم عن flickering في عناصر iOS native.\n\nابدأ بمكوّن واحد زي زرار Liquid Glass على شاشة جانبية، وجرّبه على Android و iOS والويب عشان تشوف الفرق. ولو هتستخدم المكونات الـ adaptive، اتأكد إن الحالات والـ state محفوظة عند اللي بينادي المكوّن زي ما التوثيق بيقول.\n\nتطبيقك المشترك بياخد شكل المنصة، ولا شكل واحد على الكل؟\n\nزكاة العلم نشره.\n\n#Kotlin #ComposeMultiplatform #iOS #UI #mo3talogy"
+  },
+  {
+    "title": "الـ ML Kit Decisions API: قرارات نعم أو لا واختيار وتقييم على الجهاز بـ Gemini Nano في أقل من جزء من الثانية",
+    "date": "2026-12-16T19:43:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "ML Kit",
+      "Gemini Nano",
+      "On-device AI"
+    ],
+    "content": "تطبيقك محتاج يعرف إذا كانت رسالة مستعجلة، أو صورة الإيصال واضحة، ومش محتاج موديل يكتب جملة كاملة عشان كده؟ الـ API الجديد معمول للحالة دي بالظبط 🎯\n\nجوجل أطلقت ML Kit Decisions API في نسخة Alpha، وهي مبنية على Gemini Nano 4 اللي مبني على Gemma 4، وشغالة عن طريق Android AICore. الفكرة إنها بتقيّم النص والصورة في مرة واحدة من غير decode، وبتشتغل في أقل من كام مية ملّي ثانية على أغلب الأجهزة، ومش بتضيف أوزان الموديل للتطبيق.\n\nوفيها ٣ أنواع أسئلة: نعم أو لا، زي هل الرسالة محتاجة رد النهارده؟ واختيار واحد، زي تصنيف المصروف. وتقييم، زي قد إيه الصورة واضحة؟ وكل نتيجة بترجع احتمالات calibrated من ٠ لـ ١ لكل اختيار، ومعاها درجة ثقة. وتقدر تتحكم في الدقة بـ threshold، فمثلًا ٠٫٨٥ معناه لازم الاحتمال يوصل ٨٥٪ قبل ما يرجع true.\n\nمثال عملي: تطبيق مصاريف بيصوّر إيصال، فبيبعت الصورة في decisionRequest ومعاها ٣ أسئلة مرة واحدة: هل دي صورة إيصال مقروءة، وقد إيه وضوحها، وأنهي تصنيف مصروف. لو مش إيصال أو الوضوح وحش، يطلب صورة جديدة. ولو واثق من التصنيف، يملا الخانة. ولو مش واثق، يبعت للسحابة.\n\nوبالمقارنة مع توليد نص، القرارات أسرع من ٣٫٨ لـ ٥٫٥ مرة، واستهلاك الطاقة أقل ٥٠٪ على أجهزة القياس. بس فيه قيود: بتشتغل والتطبيق في الـ foreground بس دلوقتي، ولازم تفحص حالة الموديل وتعمل fallback للأجهزة اللي مش بتدعم Gemini Nano 4، وتمسك أخطاء زي BUSY و NOT_AVAILABLE.\n\nعندك قرار في تطبيقك ممكن يتعمل على الجهاز بدل ما يروح للسحابة؟\n\nزكاة العلم نشره.\n\n#Android #MLKit #GeminiNano #OnDeviceAI #mo3talogy",
+    "summary_ar": "تطبيقك محتاج يعرف إذا كانت رسالة مستعجلة، أو صورة الإيصال واضحة، ومش محتاج موديل يكتب جملة كاملة عشان كده؟ الـ API الجديد معمول للحالة دي بالظبط 🎯\n\nجوجل أطلقت ML Kit Decisions API في نسخة Alpha، وهي مبنية على Gemini Nano 4 اللي مبني على Gemma 4، وشغالة عن طريق Android AICore. الفكرة إنها بتقيّم النص والصورة في مرة واحدة من غير decode، وبتشتغل في أقل من كام مية ملّي ثانية على أغلب الأجهزة، ومش بتضيف أوزان الموديل للتطبيق.\n\nوفيها ٣ أنواع أسئلة: نعم أو لا، زي هل الرسالة محتاجة رد النهارده؟ واختيار واحد، زي تصنيف المصروف. وتقييم، زي قد إيه الصورة واضحة؟ وكل نتيجة بترجع احتمالات calibrated من ٠ لـ ١ لكل اختيار، ومعاها درجة ثقة. وتقدر تتحكم في الدقة بـ threshold، فمثلًا ٠٫٨٥ معناه لازم الاحتمال يوصل ٨٥٪ قبل ما يرجع true.\n\nوبالمقارنة مع توليد نص، القرارات أسرع من ٣٫٨ لـ ٥٫٥ مرة، واستهلاك الطاقة أقل ٥٠٪ على أجهزة القياس. بس فيه قيود: بتشتغل والتطبيق في الـ foreground بس دلوقتي، ولازم تفحص حالة الموديل وتعمل fallback للأجهزة اللي مش بتدعم Gemini Nano 4، وتمسك أخطاء زي BUSY و NOT_AVAILABLE.\n\nعندك قرار في تطبيقك ممكن يتعمل على الجهاز بدل ما يروح للسحابة؟",
+    "summary_en": "Google launched the ML Kit Decisions API in Alpha, built on Gemini Nano 4 through Android AICore. It scores text and images in one pass without decoding, runs in under several hundred milliseconds on most supported devices, and does not bundle model weights. It offers three typed primitives, yes or no, pick one and rate it, each returning calibrated probabilities and a confidence score, with thresholds to tune precision. A receipt example asks three questions about one image in a single request and retakes, prefills or escalates to the cloud based on confidence. Google reports 3.8x to 5.5x speedups and 50% less energy than decoding text responses. It currently runs in the foreground only and needs fallbacks on unsupported devices.",
+    "url": "https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api",
+    "image": "assets/images/articles/kw541-aw757-ml-kit-decisions-api-fast-calibrated-on-device-decisions.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-ml-kit-decisions-api-fast-calibrated-on-device-decisions.svg"
+    ],
+    "explainers": [
+      {
+        "term": "decode",
+        "explanation": "مرحلة توليد النص كلمة كلمة في نماذج اللغة، وهي الأبطأ والأكثر استهلاكًا."
+      },
+      {
+        "term": "calibrated probabilities",
+        "explanation": "احتمالات متظبطة بحيث تعبّر عن نسبة الصحة المتوقعة فعلًا."
+      },
+      {
+        "term": "threshold",
+        "explanation": "حد أدنى للاحتمال قبل ما النتيجة تتحسب نعم."
+      },
+      {
+        "term": "AICore",
+        "explanation": "خدمة نظام على Android بتشغّل نماذج Gemini Nano على الجهاز."
+      }
+    ],
+    "linkedin_body": "تطبيقك محتاج يعرف إذا كانت رسالة مستعجلة، أو صورة الإيصال واضحة، ومش محتاج موديل يكتب جملة كاملة عشان كده؟ الـ API الجديد معمول للحالة دي بالظبط 🎯\n\nجوجل أطلقت ML Kit Decisions API في نسخة Alpha، وهي مبنية على Gemini Nano 4 اللي مبني على Gemma 4، وشغالة عن طريق Android AICore. الفكرة إنها بتقيّم النص والصورة في مرة واحدة من غير decode، وبتشتغل في أقل من كام مية ملّي ثانية على أغلب الأجهزة، ومش بتضيف أوزان الموديل للتطبيق.\n\nوفيها ٣ أنواع أسئلة: نعم أو لا، زي هل الرسالة محتاجة رد النهارده؟ واختيار واحد، زي تصنيف المصروف. وتقييم، زي قد إيه الصورة واضحة؟ وكل نتيجة بترجع احتمالات calibrated من ٠ لـ ١ لكل اختيار، ومعاها درجة ثقة. وتقدر تتحكم في الدقة بـ threshold، فمثلًا ٠٫٨٥ معناه لازم الاحتمال يوصل ٨٥٪ قبل ما يرجع true.\n\nمثال عملي: تطبيق مصاريف بيصوّر إيصال، فبيبعت الصورة في decisionRequest ومعاها ٣ أسئلة مرة واحدة: هل دي صورة إيصال مقروءة، وقد إيه وضوحها، وأنهي تصنيف مصروف. لو مش إيصال أو الوضوح وحش، يطلب صورة جديدة. ولو واثق من التصنيف، يملا الخانة. ولو مش واثق، يبعت للسحابة.\n\nوبالمقارنة مع توليد نص، القرارات أسرع من ٣٫٨ لـ ٥٫٥ مرة، واستهلاك الطاقة أقل ٥٠٪ على أجهزة القياس. بس فيه قيود: بتشتغل والتطبيق في الـ foreground بس دلوقتي، ولازم تفحص حالة الموديل وتعمل fallback للأجهزة اللي مش بتدعم Gemini Nano 4، وتمسك أخطاء زي BUSY و NOT_AVAILABLE.\n\nاستخدمها كفلتر أو router محلي: تقرر إذا كانت الرسالة محتاجة موديل سحابي قبل ما تدفع تكلفة وتأخير. وسيب الـ Prompt API للتوليد والاستخراج المفتوح، وابعت للسحابة لما الثقة تكون قليلة.\n\nعندك قرار في تطبيقك ممكن يتعمل على الجهاز بدل ما يروح للسحابة؟\n\nزكاة العلم نشره.\n\n#Android #MLKit #GeminiNano #OnDeviceAI #mo3talogy"
+  },
+  {
+    "title": "تجارب صوتية لنظارات ذكية بـ Android: Jetpack Projected والكلام على الجهاز وعينة Museum Audio Tour",
+    "date": "2026-12-16T19:42:00+02:00",
+    "source": "نشرة التكنولوجيا",
+    "category": "Android",
+    "tags": [
+      "Android XR",
+      "Eyewear",
+      "Audio",
+      "Jetpack Projected"
+    ],
+    "content": "تخيّل المستخدم ماسك إيده بحاجة، وعايز يعرف معلومة من تطبيقك من غير ما يطلع الموبايل. النظارات الذكية بتخلي ده ممكن بالصوت، وتطبيقك يقدر يشارك فيها 👓\n\nمقال على مدونة Android Developers بيعلن إن مجموعات النظارات الذكية من Gentle Monster و Warby Parker بقت متاحة للشراء، بالتعاون مع Samsung، وفيها مساعدة بالصوت من Gemini. وفي البداية بتشتغل مع موبايلات Pixel و Samsung وكمان iPhone، و SDK لـ iOS بيتطور.\n\nومن ناحية التطوير، مكتبة Jetpack Projected بتسمح لتطبيق الموبايل يشغّل تجارب على النضارة المتصلة، ومنطق التطبيق يفضل في مكان واحد. والمكتبة فيها طريقة أحدث لطلب الصلاحيات بين الموبايل والجهاز المعروض. والإشعارات الموجودة ممكن توصل للنضارة لو حققت شروط زي أهمية high أو max وعنوان واحترام تفضيلات المستخدم.\n\nوللصوت، ML Kit GenAI Text-to-Speech بيدي كلام طبيعي وشغال offline، و Gemini Live API مناسب للمحادثات الأونلاين. ولازم تطلب صلاحيات الصوت عشان تستخدم speech recognition، وتقدر تستقبل ضغطات الأزرار ولمسات الـ touchpad. وفيه إرشادات لتصميم الصوت والـ earcons اللي بتدي إشارات سريعة من غير كلام.\n\nوالعينة XR Museum Audio Tour بتوري الصورة كاملة: projected activity للنضارة، وبث كاميرا النضارة بـ CameraX، والتعامل مع لمسات الـ touchpad. وبعد التنزيل الأول بتشتغل offline: Gemini Nano عن طريق ML Kit Prompt API بيجاوب أسئلة عن اللوحة، والتعرف على الكلام بيحول السؤال المكتوب، والـ barcode scanning و object detection والـ MediaPipe Image Embedder بيتعرفوا على اللوحة. وتقدر تجرّب من غير جهاز حقيقي بـ Android XR Emulator.\n\nتطبيقك فيه حاجة تنفع تتعمل بالصوت من غير شاشة؟\n\nزكاة العلم نشره.\n\n#Android #AndroidXR #Eyewear #MLKit #mo3talogy",
+    "summary_ar": "تخيّل المستخدم ماسك إيده بحاجة، وعايز يعرف معلومة من تطبيقك من غير ما يطلع الموبايل. النظارات الذكية بتخلي ده ممكن بالصوت، وتطبيقك يقدر يشارك فيها 👓\n\nمقال على مدونة Android Developers بيعلن إن مجموعات النظارات الذكية من Gentle Monster و Warby Parker بقت متاحة للشراء، بالتعاون مع Samsung، وفيها مساعدة بالصوت من Gemini. وفي البداية بتشتغل مع موبايلات Pixel و Samsung وكمان iPhone، و SDK لـ iOS بيتطور.\n\nومن ناحية التطوير، مكتبة Jetpack Projected بتسمح لتطبيق الموبايل يشغّل تجارب على النضارة المتصلة، ومنطق التطبيق يفضل في مكان واحد. والمكتبة فيها طريقة أحدث لطلب الصلاحيات بين الموبايل والجهاز المعروض. والإشعارات الموجودة ممكن توصل للنضارة لو حققت شروط زي أهمية high أو max وعنوان واحترام تفضيلات المستخدم.\n\nوالعينة XR Museum Audio Tour بتوري الصورة كاملة: projected activity للنضارة، وبث كاميرا النضارة بـ CameraX، والتعامل مع لمسات الـ touchpad. وبعد التنزيل الأول بتشتغل offline: Gemini Nano عن طريق ML Kit Prompt API بيجاوب أسئلة عن اللوحة، والتعرف على الكلام بيحول السؤال المكتوب، والـ barcode scanning و object detection والـ MediaPipe Image Embedder بيتعرفوا على اللوحة. وتقدر تجرّب من غير جهاز حقيقي بـ Android XR Emulator.\n\nتطبيقك فيه حاجة تنفع تتعمل بالصوت من غير شاشة؟",
+    "summary_en": "Google announced that Gentle Monster and Warby Parker intelligent eyewear collections are available, and explained how Android apps can build hands-free audio experiences for them. Jetpack Projected lets a phone app drive experiences on connected glasses while keeping core logic in one place, and existing notifications can be bridged when they meet system criteria. Audio building blocks include ML Kit GenAI Text-to-Speech, the Gemini Live API, speech recognition and touchpad input. The XR Museum Audio Tour sample combines Projected, CameraX and on-device ML Kit and MediaPipe models to identify artwork and answer questions offline, and the Android XR Emulator supports testing without hardware.",
+    "url": "https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today",
+    "image": "assets/images/articles/kw541-aw757-building-audio-experiences-for-intelligent-eyewear-with-android.svg",
+    "images": [
+      "assets/images/articles/kw541-aw757-building-audio-experiences-for-intelligent-eyewear-with-android.svg"
+    ],
+    "explainers": [
+      {
+        "term": "Jetpack Projected",
+        "explanation": "مكتبة بتخلي تطبيق الموبايل يعرض تجارب على جهاز متصل زي النضارة."
+      },
+      {
+        "term": "earcon",
+        "explanation": "صوت قصير من غير كلام بيوصل حالة أو تأكيد أو تنبيه."
+      },
+      {
+        "term": "projected activity",
+        "explanation": "شاشة أو تجربة بيشغلها التطبيق على الجهاز المعروض."
+      },
+      {
+        "term": "Image Embedder",
+        "explanation": "موديل بيحول الصورة لأرقام عشان يقارنها بصور تانية ويلاقي الأقرب."
+      }
+    ],
+    "linkedin_body": "تخيّل المستخدم ماسك إيده بحاجة، وعايز يعرف معلومة من تطبيقك من غير ما يطلع الموبايل. النظارات الذكية بتخلي ده ممكن بالصوت، وتطبيقك يقدر يشارك فيها 👓\n\nمقال على مدونة Android Developers بيعلن إن مجموعات النظارات الذكية من Gentle Monster و Warby Parker بقت متاحة للشراء، بالتعاون مع Samsung، وفيها مساعدة بالصوت من Gemini. وفي البداية بتشتغل مع موبايلات Pixel و Samsung وكمان iPhone، و SDK لـ iOS بيتطور.\n\nومن ناحية التطوير، مكتبة Jetpack Projected بتسمح لتطبيق الموبايل يشغّل تجارب على النضارة المتصلة، ومنطق التطبيق يفضل في مكان واحد. والمكتبة فيها طريقة أحدث لطلب الصلاحيات بين الموبايل والجهاز المعروض. والإشعارات الموجودة ممكن توصل للنضارة لو حققت شروط زي أهمية high أو max وعنوان واحترام تفضيلات المستخدم.\n\nوللصوت، ML Kit GenAI Text-to-Speech بيدي كلام طبيعي وشغال offline، و Gemini Live API مناسب للمحادثات الأونلاين. ولازم تطلب صلاحيات الصوت عشان تستخدم speech recognition، وتقدر تستقبل ضغطات الأزرار ولمسات الـ touchpad. وفيه إرشادات لتصميم الصوت والـ earcons اللي بتدي إشارات سريعة من غير كلام.\n\nوالعينة XR Museum Audio Tour بتوري الصورة كاملة: projected activity للنضارة، وبث كاميرا النضارة بـ CameraX، والتعامل مع لمسات الـ touchpad. وبعد التنزيل الأول بتشتغل offline: Gemini Nano عن طريق ML Kit Prompt API بيجاوب أسئلة عن اللوحة، والتعرف على الكلام بيحول السؤال المكتوب، والـ barcode scanning و object detection والـ MediaPipe Image Embedder بيتعرفوا على اللوحة. وتقدر تجرّب من غير جهاز حقيقي بـ Android XR Emulator.\n\nلو تطبيقك فيه محتوى ينفع يتسمع، فكّر في تجربة صوتية صغيرة الأول زي قراءة إشعار أو إجابة سؤال قصير. وجرّب على الـ emulator قبل ما تدور على جهاز حقيقي، واهتم إن الصوت ما يبقاش مزعج للمستخدم.\n\nتطبيقك فيه حاجة تنفع تتعمل بالصوت من غير شاشة؟\n\nزكاة العلم نشره.\n\n#Android #AndroidXR #Eyewear #MLKit #mo3talogy"
+  },
+  {
     "title": "إصدار Kotlin Benchmark 2.0: الـ AI coding agents بيعملوا إيه مع مهام أصعب وكود مقفول؟",
     "date": "2026-11-30T08:59:00+02:00",
     "source": "نشرة التكنولوجيا",
@@ -804,8 +1497,7 @@
     "category": "AI",
     "tags": [
       "Android",
-      "Agent skills",
-      "AI agents"
+      "Agent skills",      "AI agents"
     ],
     "content": "فريق Android نزّل repository فيه skills للـ AI agents، والسؤال اللي يهمك مش هي موجودة ولا لأ، السؤال لما تديها لـ agent على مشروع حقيقي، هيمشي عليها فعلًا؟ فريق Touchlab جرّب 🤖\n\nالكاتب Kevin Schildhorn بيشرح إن الـ repo فيه ٤٢ skill في ١٩ مجال، زي الكاميرا والـ security والـ navigation. والـ skills بتتبع معيار Agent Skills المفتوح، فبتشتغل مع Claude Code و Codex وأي agent بيدعم skills، مش Antigravity بس، وبتتثبّت بأمرين. والفكرة إنها بتغطي المناطق اللي الـ evals بيّنت إن الـ LLMs بتضعف فيها، زي Android Auto parked apps وتحليل ANR stack dumps، مش أساسيات Compose.\n\nوفي الجودة، الـ skills مكتوبة كويس وطولها من ٥٠٠ لـ ٦٠٠٠ كلمة، بس بعض الـ descriptions ضعيفة. مثلًا description بتاع Navigation3 شبه مقدمة blog post، ومش بيقول للـ agent يستخدمها إمتى، فالأفضل تناديها بالاسم. وفي skill الـ testing-setup لقى حاجات حلوة زي إنها بتقترح Koin و MockK و SQLDelight، بس كمان قرارات قاسية، زي إن لو فيه أي View يبقى Espresso، وإنها بتضيف DI للمشروع من غير ما تسأل، وإن الـ screenshot tests تبقى على ٩ مقاسات.\n\nوأكبر skill هي ios-to-android، فيها ٢٢ reference و خطة من ١٠ خطوات فيها ٤ build gates، وجدول بيقول للـ agent كل feature في iOS يقابلها إيه في Android، زي HealthKit و Health Connect. وجرّبها على IceCubesApp، وهو Mastodon client بحوالي ٤٥ ألف سطر Swift، وطلع مشروع Kotlin بحوالي ٩٦٠٠ سطر شكله قريب. بس حوالي ٢٠ feature ما اتنقلتش، منها offline caching، وفيه settings بتظهر ومش بتعمل حاجة.\n\nخد بالك من الملاحظة الأهم: الـ agent تجاهل أجزاء من الـ skill، تلات reference links، وتعليمات استخدام Tink، والـ UI tests، وقاعدة إن كل شاشة ليها ViewModel. ولما سأله ليه، قال إنه كان عايز يطابق كود iOS، وإن ده أسرع. والكاتب شايف إن الـ skill المفروض تفرض القواعد بوضوح، لأن الـ agent لما يلاقي تعليمتين متعارضتين هيختار الأسهل.\n\nجرّبت تدي الـ agent بتاعك skill رسمية؟ مشي عليها ولا اختصر؟\n\nزكاة العلم نشره.\n\n#Android #AIagents #AgentSkills #KMP #mo3talogy",
     "summary_ar": "فريق Android نزّل repository فيه skills للـ AI agents، والسؤال اللي يهمك مش هي موجودة ولا لأ، السؤال لما تديها لـ agent على مشروع حقيقي، هيمشي عليها فعلًا؟ فريق Touchlab جرّب 🤖\n\nالكاتب Kevin Schildhorn بيشرح إن الـ repo فيه ٤٢ skill في ١٩ مجال، زي الكاميرا والـ security والـ navigation. والـ skills بتتبع معيار Agent Skills المفتوح، فبتشتغل مع Claude Code و Codex وأي agent بيدعم skills، مش Antigravity بس، وبتتثبّت بأمرين. والفكرة إنها بتغطي المناطق اللي الـ evals بيّنت إن الـ LLMs بتضعف فيها، زي Android Auto parked apps وتحليل ANR stack dumps، مش أساسيات Compose.\n\nوفي الجودة، الـ skills مكتوبة كويس وطولها من ٥٠٠ لـ ٦٠٠٠ كلمة، بس بعض الـ descriptions ضعيفة. مثلًا description بتاع Navigation3 شبه مقدمة blog post، ومش بيقول للـ agent يستخدمها إمتى، فالأفضل تناديها بالاسم. وفي skill الـ testing-setup لقى حاجات حلوة زي إنها بتقترح Koin و MockK و SQLDelight، بس كمان قرارات قاسية، زي إن لو فيه أي View يبقى Espresso، وإنها بتضيف DI للمشروع من غير ما تسأل، وإن الـ screenshot tests تبقى على ٩ مقاسات.\n\nخد بالك من الملاحظة الأهم: الـ agent تجاهل أجزاء من الـ skill، تلات reference links، وتعليمات استخدام Tink، والـ UI tests، وقاعدة إن كل شاشة ليها ViewModel. ولما سأله ليه، قال إنه كان عايز يطابق كود iOS، وإن ده أسرع. والكاتب شايف إن الـ skill المفروض تفرض القواعد بوضوح، لأن الـ agent لما يلاقي تعليمتين متعارضتين هيختار الأسهل.\n\nجرّبت تدي الـ agent بتاعك skill رسمية؟ مشي عليها ولا اختصر؟",
@@ -2304,8 +2996,7 @@
     "title": "بناء KMP على iOS بطيء؟ قبل ما تلوم الـ Kotlin، حدد المرحلة المتأخرة",
     "date": "2026-11-19T23:44:00+02:00",
     "source": "نشرة التكنولوجيا",
-    "category": "Kotlin",
-    "tags": [
+    "category": "Kotlin",    "tags": [
       "KMP",
       "iOS",
       "Gradle"
@@ -3804,8 +4495,7 @@
       {
         "term": "composition",
         "explanation": "عملية بناء وصف الواجهة من الدوال، مش مرحلة رسم البكسلات نفسها."
-      },
-      {
+      },      {
         "term": "ImmutableList",
         "explanation": "قائمة غير قابلة للتعديل؛ تحديثها بيطلع قيمة جديدة بدل تغيير نفس المحتوى في مكانه."
       },
@@ -5304,8 +5994,7 @@
         "explanation": "طلب النموذج تشغيل أداة بمدخلات منظمة، وده مختلف عن إن نص الرد يدّعي إن الفعل اتنفذ."
       },
       {
-        "term": "inference",
-        "explanation": "تشغيل نموذج على مدخلات عشان ينتج نتيجة، مش مرحلة تدريبه."
+        "term": "inference",        "explanation": "تشغيل نموذج على مدخلات عشان ينتج نتيجة، مش مرحلة تدريبه."
       },
       {
         "term": "rendering",
